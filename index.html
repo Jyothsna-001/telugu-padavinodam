@@ -57,7 +57,7 @@
       z-index: 1;
     }
 
-    /* Header & Dual Score Badges */
+    /* Header & Score Badges */
     header {
       text-align: center;
       background: var(--card-bg);
@@ -114,7 +114,7 @@
       border: 1px solid #99f6e4;
     }
 
-    /* Mobile & Desktop Clear Dual-Mode Switcher */
+    /* Dual-Mode Switcher */
     .mode-switcher {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -153,7 +153,7 @@
     .mode-tab-sub {
       font-size: 0.72rem;
       font-weight: 600;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .mode-tab.active-cw {
@@ -175,7 +175,7 @@
       box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
     }
 
-    /* Distinct Telugu Movies Quiz Card */
+    /* Cinema Crossword Accordion Card */
     .quiz-accordion {
       border-radius: 16px;
       overflow: hidden;
@@ -307,65 +307,35 @@
       font-weight: 700;
     }
 
-    .diff-easy { background: #dcfce7; color: #166534; }
     .diff-medium { background: #fef3c7; color: #92400e; }
     .diff-hard { background: #fee2e2; color: #991b1b; }
 
-    .quiz-question {
-      font-size: 1.03rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      line-height: 1.7;
+    .cinema-clues-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      line-height: 1.8;
     }
 
-    .quiz-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 500px) {
-      .quiz-options { grid-template-columns: 1fr; }
-    }
-
-    .option-btn {
-      padding: 11px 14px;
-      border: 1.5px solid #d1d5db;
-      border-radius: 10px;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 0.94rem;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--teal-accent);
-      background: var(--teal-light);
-    }
-
-    .option-btn.correct { background: #dcfce7; border-color: var(--success); color: var(--success); font-weight: 600; }
-    .option-btn.wrong { background: #fee2e2; border-color: var(--error); color: var(--error); }
-
-    .quiz-footer {
-      margin-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .cinema-clues-box h3 {
+      font-size: 0.95rem;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
     }
 
     .btn-next-quiz {
       background: var(--teal-accent);
       color: #fff;
       border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
       font-family: inherit;
       font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
-      display: none;
     }
 
     /* Integrated Aksharamitra Parrot Assistant Strip */
@@ -633,7 +603,7 @@
       cursor: pointer;
     }
 
-    /* Crossword Grid */
+    /* Shared Crossword Grid & Tray Styles */
     .grid-wrapper {
       display: flex;
       justify-content: center;
@@ -667,6 +637,12 @@
       box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
     }
 
+    .cinema-grid .cell:focus, .cinema-grid .cell.selected-cell {
+      border-color: var(--teal-accent);
+      background: #f0fdfa;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+    }
+
     .cell.drag-over {
       border-color: var(--parrot-green);
       background: var(--parrot-light);
@@ -684,7 +660,6 @@
       color: #92400e;
     }
 
-    /* Drag & Drop Syllable Tray */
     .drag-tray-box {
       background: #fffbeb;
       border: 1.5px dashed #f59e0b;
@@ -694,11 +669,20 @@
       text-align: center;
     }
 
+    .cinema-tray-box {
+      background: #f0fdfa;
+      border-color: #2dd4bf;
+    }
+
     .drag-tray-label {
       font-size: 0.82rem;
       font-weight: 600;
       color: #92400e;
       margin-bottom: 8px;
+    }
+
+    .cinema-tray-box .drag-tray-label {
+      color: var(--teal-dark);
     }
 
     .drag-tiles {
@@ -728,9 +712,17 @@
       transition: transform 0.12s ease, background 0.12s ease;
     }
 
+    .cinema-tray-box .syllable-tile {
+      border-color: #0f766e;
+    }
+
     .syllable-tile:hover {
       background: #fef3c7;
       transform: translateY(-2px);
+    }
+
+    .cinema-tray-box .syllable-tile:hover {
+      background: #ccfbf1;
     }
 
     .syllable-tile:active { cursor: grabbing; }
@@ -823,7 +815,7 @@
       min-height: 24px;
     }
 
-    /* Sticky Floating Quick-Switch Bar for Mobile Users */
+    /* Sticky Floating Mobile Pill */
     .mobile-floating-bar {
       position: fixed;
       bottom: 12px;
@@ -1039,23 +1031,23 @@
     <!-- Header -->
     <header>
       <h1>తెలుగు పద వినోదం</h1>
-      <p>సరదాగా తెలుగు పదాలు, పద్యాలు, సామెతలు నేర్చుకుందాం!</p>
+      <p>సరదాగా తెలుగు పదాలు, పద్యాలు, సామెతలు, సినిమా పదాలు నేర్చుకుందాం!</p>
       <div class="score-bar">
         <span class="badge badge-crossword">🏆 పద వినోదం: <strong id="cwScoreDisplay">50</strong></span>
         <span class="badge badge-level">⭐ స్థాయి: <strong id="levelDisplay">1</strong></span>
-        <span class="badge badge-quiz">🎬 సినిమా క్విజ్: <strong id="quizScoreDisplay">0</strong></span>
+        <span class="badge badge-quiz">🎬 సినిమా పద వినోదం: <strong id="quizScoreDisplay">0</strong></span>
       </div>
     </header>
 
-    <!-- Clear Two-Mode Switcher for Mobile & Desktop -->
+    <!-- Dual-Mode Switcher -->
     <nav class="mode-switcher" aria-label="Game Mode Switcher">
       <button class="mode-tab active-cw" id="tabMainGame">
         <span class="mode-tab-title">🧩 పద వినోదం</span>
-        <span class="mode-tab-sub">ప్రధాన ఆట • ప్రత్యేక స్కోర్</span>
+        <span class="mode-tab-sub">ప్రధాన క్రాస్‌వర్డ్ • ప్రత్యేక స్కోర్</span>
       </button>
       <button class="mode-tab quiz-highlight" id="tabCinemaQuiz">
-        <span class="mode-tab-title">🎬 సినిమా క్విజ్ (100)</span>
-        <span class="mode-tab-sub">ఆట విడుపుగా • వేరే స్కోర్</span>
+        <span class="mode-tab-title">🎬 సినిమా పద వినోదం</span>
+        <span class="mode-tab-sub">సినిమా క్రాస్‌వర్డ్ • లోతైన ఆలోచన</span>
       </button>
     </nav>
 
@@ -1083,50 +1075,63 @@
           </div>
         </div>
         <div class="parrot-speech" id="parrotSpeech">
-          నమస్కారం! మీకు 50 బోనస్ పాయింట్లు ఇవ్వబడ్డాయి. కింద ఉన్న అక్షరాలను గడులలోకి లాగి వదలండి. ఆట విడుపుగా మధ్యలో కావాలంటే 'తెలుగు సినిమా క్విజ్' కూడా ఆడుకోవచ్చు — మన అసలు ఆటను పాజ్ చేసి అది ఆడవచ్చు, రెండింటి స్కోర్ పాయింట్లు వేర్వేరుగా ఉంటాయి!
+          నమస్కారం! మీకు 50 బోనస్ పాయింట్లు ఇవ్వబడ్డాయి. కింద ఉన్న అక్షరాలను గడులలోకి లాగి వదలండి. ఆట విడుపుగా మధ్యలో కావాలంటే 'సినిమా పద వినోదం' (సినిమా క్రాస్‌వర్డ్) కూడా ఆడుకోవచ్చు — ఇందులో సులభమైన ప్రశ్నలు ఉండవు, అన్నీ లోతైన ఆలోచన పజిల్స్! మన అసలు ఆటకు ఎలాంటి ప్రభావం ఉండదు, రెండింటి స్కోర్లు వేర్వేరుగా ఉంటాయి!
         </div>
         <div class="parrot-ask-row">
-          <input type="text" id="parrotInput" placeholder="అక్షరమిత్రను అడగండి (ఉదా: సూచన, సినిమా క్విజ్)..." />
+          <input type="text" id="parrotInput" placeholder="అక్షరమిత్రను అడగండి (ఉదా: సూచన, సినిమా క్రాస్‌వర్డ్)..." />
           <button id="parrotAskBtn">అడుగు</button>
         </div>
       </div>
     </section>
 
-    <!-- Distinct Collapsible Telugu Movies Quiz Card -->
-    <section class="quiz-accordion" id="quizSectionCard" aria-label="Telugu Movies Quiz">
+    <!-- Collapsible Telugu Cinema Crossword Card (No Easy Questions — Deep & Analytical) -->
+    <section class="quiz-accordion" id="quizSectionCard" aria-label="Telugu Cinema Crossword">
       <button class="quiz-toggle-bar" id="quizToggleBtn" aria-expanded="false">
         <div class="quiz-bar-left">
-          <span class="quiz-bar-title">🎬 తెలుగు సినిమా క్విజ్ • 100 ప్రశ్నలు</span>
-          <span class="quiz-bar-sub">ఆట విడుపు విభాగం • సులభం • మధ్యస్థం • కఠినం • ప్రత్యేక స్కోర్</span>
+          <span class="quiz-bar-title">🎬 తెలుగు సినిమా పద వినోదం (Cinema Crossword)</span>
+          <span class="quiz-bar-sub">లోతైన ఆలోచన • మధ్యస్థం (+15) & కఠినం (+20) • ప్రత్యేక స్కోర్</span>
         </div>
-        <span class="quiz-toggle-pill" id="quizTogglePill">క్విజ్ తెరువు ▼</span>
+        <span class="quiz-toggle-pill" id="quizTogglePill">తెరువు ▼</span>
       </button>
 
       <div class="quiz-panel" id="quizPanel">
         <div class="quiz-info-banner">
-          ℹ️ ఈ సినిమా క్విజ్ పూర్తిగా ప్రత్యేకం! దీనివల్ల మీ పద వినోదం స్థాయికి లేదా పాయింట్లకు ఎలాంటి మార్పు ఉండదు — రెండింటి స్కోర్లు వేర్వేరుగా లెక్కించబడతాయి.
+          🧠 ఇక్కడ సులభమైన ప్రశ్నలు లేవు — కథాంశం, పాత్రల విశ్లేషణ, కళాత్మక నేపథ్యాల ఆధారంగా రూపొందించిన సినిమా క్రాస్‌వర్డ్ పజిల్స్ మాత్రమే! దీనివల్ల మీ ప్రధాన ఆట స్థాయికి మార్పు ఉండదు, స్కోరు వేరేగా లెక్కించబడుతుంది.
         </div>
 
         <div class="quiz-controls-row">
           <div class="quiz-filter-group" id="quizFilterGroup">
-            <button class="qfilter-btn active" data-diff="all">అన్నీ (100)</button>
-            <button class="qfilter-btn" data-diff="easy">సులభం (+10)</button>
+            <button class="qfilter-btn active" data-diff="all">అన్నీ లోతైనవి</button>
             <button class="qfilter-btn" data-diff="medium">మధ్యస్థం (+15)</button>
             <button class="qfilter-btn" data-diff="hard">కఠినం (+20)</button>
           </div>
-          <button class="qfilter-btn" id="shuffleQuizBtn" title="ప్రశ్నలను కలపండి">🔀 షఫుల్</button>
+          <button class="qfilter-btn" id="shuffleQuizBtn" title="పజిల్స్ కలపండి">🔀 షఫుల్</button>
         </div>
 
         <div class="quiz-meta">
-          <span id="quizProgress">ప్రశ్న 1 / 100</span>
-          <span id="quizDiffBadge" class="diff-tag diff-easy">సులభం • +10 పాయింట్లు</span>
+          <span id="cinemaPuzzleProgress">పజిల్ 1 / 8</span>
+          <span id="cinemaDiffBadge" class="diff-tag diff-medium">మధ్యస్థం • +15 పాయింట్లు</span>
         </div>
-        <div class="quiz-question" id="quizQuestion">Loading...</div>
-        <div class="quiz-options" id="quizOptions"></div>
-        <div class="quiz-footer">
-          <span class="quiz-feedback" id="quizFeedback" style="font-size:0.9rem;font-weight:600;"></span>
-          <button class="btn-next-quiz" id="nextQuizBtn">తదుపరి ప్రశ్న →</button>
+
+        <div class="grid-wrapper">
+          <div class="crossword-grid cinema-grid" id="cinemaGrid"></div>
         </div>
+
+        <div class="drag-tray-box cinema-tray-box">
+          <div class="drag-tray-label">
+            🖐️ సినిమా అక్షరాలను గడులలోకి లాగి వదలండి (Drag & Drop) లేదా గడిని ఎంచుకుని అక్షరంపై నొక్కండి:
+          </div>
+          <div class="drag-tiles" id="cinemaTilesContainer"></div>
+        </div>
+
+        <div class="cinema-clues-box" id="cinemaCluesBox"></div>
+
+        <div class="action-row">
+          <button class="btn-next-quiz" id="checkCinemaBtn">✔ తనిఖీ చేయి</button>
+          <button class="btn-secondary" id="clearCinemaBtn">↺ క్లియర్</button>
+          <button class="btn-secondary" id="nextCinemaBtn">తదుపరి పజిల్ →</button>
+        </div>
+        <div class="cw-status" id="cinemaStatus"></div>
       </div>
     </section>
 
@@ -1161,11 +1166,11 @@
         <div class="pause-overlay" id="pauseOverlay">
           <h3 style="color:#c2410c;">⏸ ఆట తాత్కాలికంగా నిలిపివేయబడింది (Paused)</h3>
           <p style="font-size:0.88rem;color:#4b5563;max-width:340px;">
-            మీరు ఇప్పుడు విభాగం మార్చుకోవచ్చు, మెనూకి వెళ్ళవచ్చు లేదా ఆట విడుపుగా ప్రత్యేక స్కోర్‌తో సినిమా క్విజ్ ఆడుకోవచ్చు!
+            మీరు ఇప్పుడు విభాగం మార్చుకోవచ్చు, మెనూకి వెళ్ళవచ్చు లేదా ఆట విడుపుగా లోతైన సినిమా క్రాస్‌వర్డ్ ఆడుకోవచ్చు!
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
             <button class="btn-primary" id="overlayResumeBtn">▶ ఆట కొనసాగించు</button>
-            <button class="btn-pause-quiz" id="pauseOpenQuizBtn">🎬 సినిమా క్విజ్ ఆడు</button>
+            <button class="btn-pause-quiz" id="pauseOpenQuizBtn">🎬 సినిమా క్రాస్‌వర్డ్ ఆడు</button>
             <button class="btn-menu" id="pauseOpenMenuBtn">🏠 మెనూ</button>
           </div>
         </div>
@@ -1198,10 +1203,10 @@
     </main>
   </div>
 
-  <!-- Sticky Floating Mobile Pill so users always see the separate Cinema Quiz -->
+  <!-- Sticky Floating Mobile Pill -->
   <div class="mobile-floating-bar" id="mobileFloatingBar">
-    <span>🎬 ఆట విడుపు కావాలా? (వేరే స్కోర్)</span>
-    <button class="mobile-floating-btn" id="floatingQuizBtn">సినిమా క్విజ్ ఆడు →</button>
+    <span>🎬 సినిమా క్రాస్‌వర్డ్ (వేరే స్కోర్)</span>
+    <button class="mobile-floating-btn" id="floatingQuizBtn">ఇప్పుడు ఆడు →</button>
   </div>
 
   <!-- 1. Opening Category Choice Modal -->
@@ -1211,7 +1216,7 @@
       <div class="bonus-pill">🎁 స్వాగత బహుమతి: 50 బోనస్ పాయింట్లు జమ అయ్యాయి!</div>
       <h2>తెలుగు పద వినోదానికి స్వాగతం!</h2>
       <p style="font-size: 0.88rem; color: var(--text-muted);">
-        విభాగం ఎంచుకోండి లేదా ఆట విడుపుగా ప్రత్యేక స్కోర్‌తో సినిమా క్విజ్ ఆడండి (మీ పాయింట్లు మరియు స్థాయి భద్రంగా ఉంటాయి):
+        విభాగం ఎంచుకోండి లేదా లోతైన సినిమా క్రాస్‌వర్డ్ ఆడండి (మీ పాయింట్లు మరియు స్థాయి భద్రంగా ఉంటాయి):
       </p>
       <div class="welcome-choices">
         <button class="welcome-choice-btn" data-start-cat="general">
@@ -1227,7 +1232,7 @@
           <span>ప్రారంభించు →</span>
         </button>
         <button class="welcome-quiz-btn" id="welcomeOpenQuizBtn">
-          <span>🎬 నేరుగా తెలుగు సినిమా క్విజ్ ఆడండి (వేరే స్కోర్)</span>
+          <span>🎬 తెలుగు సినిమా క్రాస్‌వర్డ్ (లోతైన ఆలోచన • వేరే స్కోర్)</span>
           <span>వెళ్ళండి →</span>
         </button>
       </div>
@@ -1382,15 +1387,15 @@
       "నమస్కారం! నేను అక్షరమిత్ర. మీకు 50 ప్రారంభ బోనస్ పాయింట్లు ఇవ్వబడ్డాయి. " +
       "కింద ఉన్న పూర్తి తెలుగు అక్షరాలను గడులలోకి లాగి వదలండి లేదా టైప్ చేయండి. " +
       "ప్రతి ప్రశ్నకు 2 సూచనలు ఉంటాయి, ఒక్కో సూచనకు 20 పాయింట్లు ఖర్చవుతాయి; 2 సూచనలు వాడిన తర్వాతే 'దాటవేయి' బటన్ పనిచేస్తుంది. " +
-      "అలాగే, ఆట విడుపుగా మధ్యలో కావాలంటే 'తెలుగు సినిమా క్విజ్' కూడా ఆడుకోవచ్చు! " +
-      "దీనివల్ల మన అసలు ఆటకు ఎలాంటి ప్రభావం ఉండదు — ప్రధాన ఆటను పాజ్ చేసి క్విజ్ ఆడుకోవచ్చు, రెండింటి స్కోర్ పాయింట్లు వేర్వేరుగా ఉంటాయి!";
+      "ఆట విడుపుగా మధ్యలో కావాలంటే 'సినిమా పద వినోదం' (సినిమా క్రాస్‌వర్డ్) కూడా ఆడుకోవచ్చు! " +
+      "ఇందులో సులభమైన ప్రశ్నలు ఉండవు — అన్నీ లోతైన ఆలోచనతో కూడిన సినిమా పజిల్స్. దీనివల్ల మన అసలు ఆటకు ఎలాంటి ప్రభావం ఉండదు, రెండింటి స్కోర్లు వేర్వేరుగా ఉంటాయి!";
 
     document.getElementById('voiceGuideBtn').addEventListener('click', () => {
       parrotSpeak(gameGuideText);
     });
 
     // ==========================================
-    // 3. VERIFIED PUZZLE BANK
+    // 3. MAIN CROSSWORD PUZZLE BANK
     // ==========================================
     const puzzleBank = {
       general: [
@@ -1537,7 +1542,7 @@
     };
 
     // ==========================================
-    // 4. STATE: 50 INITIAL BONUS POINTS, HINTS (2/2), SKIP LOCK
+    // 4. STATE: MAIN CROSSWORD & SEPARATE CINEMA CROSSWORD SCORE
     // ==========================================
     const HINT_COST = 20;
     const MAX_HINTS_PER_LEVEL = 2;
@@ -1555,6 +1560,7 @@
 
     let hintsRemaining = MAX_HINTS_PER_LEVEL;
     let selectedCellInput = null;
+    let selectedCinemaInput = null;
 
     const cwScoreDisplay = document.getElementById('cwScoreDisplay');
     const quizScoreDisplay = document.getElementById('quizScoreDisplay');
@@ -1628,7 +1634,7 @@
             selectedCellInput.style.borderColor = '#cbd5e1';
             selectedCellInput.style.background = '#ffffff';
           } else {
-            const firstEmpty = Array.from(document.querySelectorAll('.crossword-grid input.cell'))
+            const firstEmpty = Array.from(document.querySelectorAll('#crosswordGrid input.cell'))
               .find(inp => inp.value.trim() === '');
             if (firstEmpty) {
               firstEmpty.value = syl;
@@ -1671,7 +1677,7 @@
           if (cell.num) inp.placeholder = cell.num;
 
           inp.addEventListener('focus', () => {
-            document.querySelectorAll('.crossword-grid input.cell').forEach(c => c.classList.remove('selected-cell'));
+            document.querySelectorAll('#crosswordGrid input.cell').forEach(c => c.classList.remove('selected-cell'));
             inp.classList.add('selected-cell');
             selectedCellInput = inp;
           });
@@ -1744,7 +1750,7 @@
     function setQuizOpenState(open, shouldScroll = false) {
       quizPanel.classList.toggle('open', open);
       quizToggleBtn.setAttribute('aria-expanded', open);
-      quizTogglePill.textContent = open ? 'మూసివేయి ▲' : 'క్విజ్ తెరువు ▼';
+      quizTogglePill.textContent = open ? 'మూసివేయి ▲' : 'తెరువు ▼';
 
       if (open) {
         tabCinemaQuiz.classList.add('active-quiz');
@@ -1806,7 +1812,7 @@
         hasStartedGame = true;
       }
       setQuizOpenState(true, true);
-      parrotSpeak("స్వాగతం! ఇది ప్రత్యేక తెలుగు సినిమా క్విజ్ — మీ ప్రధాన ఆట స్కోర్‌కు ఎలాంటి మార్పు ఉండదు!");
+      parrotSpeak("స్వాగతం! ఇది లోతైన ఆలోచనతో కూడిన తెలుగు సినిమా క్రాస్‌వర్డ్ — మీ ప్రధాన ఆట స్కోర్‌కు ఎలాంటి మార్పు ఉండదు!");
     });
 
     // Pause / Resume Logic
@@ -1836,7 +1842,7 @@
     document.getElementById('overlayResumeBtn').addEventListener('click', () => setPausedState(false));
     document.getElementById('pauseOpenQuizBtn').addEventListener('click', () => {
       setQuizOpenState(true, true);
-      parrotSpeak("మీ ప్రధాన ఆట పాజ్‌లో ఉంది. ఇప్పుడు నిశ్చింతగా సినిమా క్విజ్ ఆడుకోండి!");
+      parrotSpeak("మీ ప్రధాన ఆట పాజ్‌లో ఉంది. ఇప్పుడు నిశ్చింతగా సినిమా క్రాస్‌వర్డ్ ఆడుకోండి!");
     });
 
     document.querySelectorAll('.cat-btn').forEach((btn) => {
@@ -1879,7 +1885,7 @@
       updateHeaderBadges();
       updateHintAndSkipButtons();
 
-      const emptyInputs = Array.from(document.querySelectorAll('.crossword-grid input.cell'))
+      const emptyInputs = Array.from(document.querySelectorAll('#crosswordGrid input.cell'))
         .filter(inp => inp.value.trim() !== inp.dataset.ans);
 
       if (emptyInputs.length > 0) {
@@ -1905,7 +1911,7 @@
     // 6. CHECK ANSWER (+50 PTS) & VOICE ANNOUNCEMENT ON NEXT LEVEL
     // ==========================================
     document.getElementById('checkCwBtn').addEventListener('click', () => {
-      const inputs = document.querySelectorAll('.crossword-grid input.cell');
+      const inputs = document.querySelectorAll('#crosswordGrid input.cell');
       let allCorrect = true;
 
       inputs.forEach((inp) => {
@@ -1954,7 +1960,7 @@
     });
 
     document.getElementById('clearCwBtn').addEventListener('click', () => {
-      document.querySelectorAll('.crossword-grid input.cell').forEach((inp) => {
+      document.querySelectorAll('#crosswordGrid input.cell').forEach((inp) => {
         inp.value = '';
         inp.classList.remove('hinted', 'selected-cell');
         inp.style.borderColor = '#cbd5e1';
@@ -2100,13 +2106,13 @@
 
       if (lower.includes('సూచన') || lower.includes('hint') || lower.includes('clue')) {
         useHint();
-      } else if (lower.includes('సినిమా') || lower.includes('movie') || lower.includes('quiz') || lower.includes('క్విజ్')) {
+      } else if (lower.includes('సినిమా') || lower.includes('movie') || lower.includes('quiz') || lower.includes('క్విజ్') || lower.includes('క్రాస్')) {
         setQuizOpenState(true, true);
-        parrotSpeak("ఇదిగో తెలుగు సినిమా క్విజ్! దీనివల్ల మన అసలు పద వినోదం ఆటకు ఎలాంటి ప్రభావం ఉండదు, రెండింటి స్కోర్లు వేర్వేరుగా ఉంటాయి!");
+        parrotSpeak("ఇదిగో లోతైన ఆలోచనతో కూడిన తెలుగు సినిమా క్రాస్‌వర్డ్! దీనివల్ల మన అసలు ఆటకు ఎలాంటి ప్రభావం ఉండదు, స్కోర్లు వేర్వేరుగా ఉంటాయి!");
       } else if (lower.includes('నియమ') || lower.includes('guide') || lower.includes('help')) {
         parrotSpeak(gameGuideText);
       } else {
-        parrotSpeak(`మీరు ప్రస్తుతం స్థాయి ${currentLevel} ఆడుతున్నారు. ఇంకా ${hintsRemaining} సూచనలు ఉన్నాయి — లేదా విరామం కావాలంటే సినిమా క్విజ్ ఆడుకోవచ్చు!`);
+        parrotSpeak(`మీరు ప్రస్తుతం స్థాయి ${currentLevel} ఆడుతున్నారు. ఇంకా ${hintsRemaining} సూచనలు ఉన్నాయి — లేదా విరామం కావాలంటే సినిమా క్రాస్‌వర్డ్ ఆడుకోవచ్చు!`);
       }
     }
 
@@ -2116,209 +2122,385 @@
     });
 
     // ==========================================
-    // 8. TELUGU MOVIES QUIZ — 100 QUESTIONS ACROSS 3 DIFFICULTIES
+    // 8. TELUGU CINEMA CROSSWORD (DEEP & THINKING ONLY — NO EASY QUESTIONS)
     // ==========================================
-    const movieQuestions = [
-      // --- EASY (1–35) ---
-      { diff: "easy", q: "‘బాహుబలి: ది బిగినింగ్’ సినిమాలో కట్టప్ప బాహుబలిని ఎందుకు చంపాడు అనే ప్రశ్నకు సమాధానం ఏ భాగంలో ఉంది?", options: ["బాహుబలి 2", "ఆర్.ఆర్.ఆర్", "మగధీర", "ఈగ"], answer: 0 },
-      { diff: "easy", q: "‘అల వైకుంఠపురములో’ సినిమాకు సంగీతం అందించిన దర్శకుడు ఎవరు?", options: ["దేవి శ్రీ ప్రసాద్", "ఎస్.ఎస్. తమన్", "ఎం.ఎం. కీరవాణి", "మణిశర్మ"], answer: 1 },
-      { diff: "easy", q: "‘మాయాబజార్’ సినిమాలో ఘటోత్కచుడి పాత్రలో నటించిన మహానటుడు ఎవరు?", options: ["ఎన్.టి. రామారావు", "అక్కినేని నాగేశ్వరరావు", "ఎస్.వి. రంగారావు", "రేలంగి"], answer: 2 },
-      { diff: "easy", q: "‘నాటు నాటు’ పాటకు ఆస్కార్ అవార్డు గెలుచుకున్న తెలుగు చిత్రం ఏది?", options: ["పుష్ప", "RRR (ఆర్.ఆర్.ఆర్)", "కల్కి 2898 AD", "సలార్"], answer: 1 },
-      { diff: "easy", q: "‘పోకిరి’ సినిమాలో మహేష్ బాబు పాత్ర పేరు ఏమిటి?", options: ["పండు", "సీను", "బన్నీ", "చందు"], answer: 0 },
-      { diff: "easy", q: "‘మగధీర’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["త్రివిక్రమ్", "ఎస్.ఎస్. రాజమౌళి", "సుకుమార్", "కొరటాల శివ"], answer: 1 },
-      { diff: "easy", q: "‘అర్జున్ రెడ్డి’ చిత్రంలో ప్రధాన పాత్ర పోషించిన నటుడు ఎవరు?", options: ["నితిన్", "విజయ్ దేవరకొండ", "నాని", "శర్వానంద్"], answer: 1 },
-      { diff: "easy", q: "‘సీతారామం’ చిత్రంలో హీరోయిన్ పాత్ర పేరు ఏమిటి?", options: ["సీత / నూర్జహాన్", "రుక్మిణి", "భానుమతి", "అరుంధతి"], answer: 0 },
-      { diff: "easy", q: "‘పుష్ప: ది రైజ్’ లో పుష్పరాజ్ పలికే ప్రసిద్ధ డైలాగ్ ఏది?", options: ["తగ్గేదే లే", "నేను సిద్ధం", "సూపర్", "చూద్దాం"], answer: 0 },
-      { diff: "easy", q: "‘శంకరాభరణం’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["కె. విశ్వనాథ్", "దాసరి నారాయణరావు", "బాపు", "జంధ్యాల"], answer: 0 },
-      { diff: "easy", q: "‘ఈగ’ సినిమాలో విలన్ పాత్ర పోషించిన నటుడు ఎవరు?", options: ["ప్రకాష్ రాజ్", "సుదీప్", "జగపతి బాబు", "సంపత్"], answer: 1 },
-      { diff: "easy", q: "‘రంగస్థలం’ చిత్రంలో చిట్టిబాబు పాత్ర పోషించిన నటుడు ఎవరు?", options: ["రామ్ చరణ్", "అల్లు అర్జున్", "జూనియర్ ఎన్టీఆర్", "ప్రభాస్"], answer: 0 },
-      { diff: "easy", q: "‘జెర్సీ’ తెలుగు సినిమాలో క్రికెటర్ పాత్రలో నటించినవారు ఎవరు?", options: ["వరుణ్ తేజ్", "నాని", "నిఖిల్", "అఖిల్"], answer: 1 },
-      { diff: "easy", q: "‘మహానటి’ చిత్రం ఎవరి జీవిత కథ ఆధారంగా తెరకెక్కింది?", options: ["సావిత్రి", "భానుమతి", "జమున", "శారద"], answer: 0 },
-      { diff: "easy", q: "‘బాహుబలి’ సిరీస్‌లో మహిష్మతి రాజమాత ఎవరు?", options: ["దేవసేన", "శివగామి", "అవంతిక", "మాలతి"], answer: 1 },
-      { diff: "easy", q: "‘అతడు’ చిత్రానికి దర్శకుడు ఎవరు?", options: ["పూరి జగన్నాథ్", "త్రివిక్రమ్ శ్రీనివాస్", "కృష్ణవంశీ", "శేఖర్ కమ్ముల"], answer: 0 },
-      { diff: "easy", q: "‘హ్యాపీ డేస్’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["శేఖర్ కమ్ముల", "తరుణ్ భాస్కర్", "వివేక్ ఆత్రేయ", "నాగ్ అశ్విన్"], answer: 0 },
-      { diff: "easy", q: "‘మిర్చి’ చిత్రంలో ప్రభాస్ పాత్ర పేరు ఏమిటి?", options: ["జై", "రిషి", "దేవ", "విక్రమ్"], answer: 0 },
-      { diff: "easy", q: "‘ఎవడే సుబ్రహ్మణ్యం’ చిత్రానికి దర్శకుడు ఎవరు?", options: ["నాగ్ అశ్విన్", "సందీప్ రెడ్డి వంగా", "శివ నిర్వాణ", "హను రాఘవపూడి"], answer: 0 },
-      { diff: "easy", q: "‘గీత గోవిందం’ లో హీరోయిన్ పాత్ర పేరు ఏమిటి?", options: ["గీత", "మధు", "దివ్య", "ఆరాధ్య"], answer: 0 },
-      { diff: "easy", q: "‘సరిలేరు నీకెవ్వరు’ చిత్రంలో మహేష్ బాబు ఏ వృత్తిలో కనిపిస్తారు?", options: ["ఆర్మీ మేజర్", "డాక్టర్", "టీచర్", "ఇంజనీర్"], answer: 0 },
-      { diff: "easy", q: "‘నువ్వు నాకు నచ్చావ్’ సినిమాలో హాస్య పాత్రలో అలరించిన నటుడు ఎవరు?", options: ["సునీల్", "బ్రహ్మానందం", "అలీ", "వేణు మాధవ్"], answer: 0 },
-      { diff: "easy", q: "‘దృశ్యం’ తెలుగు రీమేక్‌లో ప్రధాన పాత్ర పోషించిన నటుడు ఎవరు?", options: ["వెంకటేష్", "చిరంజీవి", "బాలకృష్ణ", "నాగార్జున"], answer: 0 },
-      { diff: "easy", q: "‘మనం’ సినిమాలో అక్కినేని కుటుంబంలోని ఏ ముగ్గురు తరాలు నటించారు?", options: ["ఏఎన్ఆర్, నాగార్జున, నాగ చైతన్య", "ఏఎన్ఆర్, సుమంత్, సుశాంత్", "నాగార్జున, చైతన్య, అఖిల్", "ఏఎన్ఆర్, నాగార్జున, అఖిల్"], answer: 0 },
-      { diff: "easy", q: "‘కేజీఎఫ్’ (KGF) సినిమాలో హీరో పాత్ర పేరు ఏమిటి?", options: ["రాకీ", "విరాట్", "కార్తీక్", "సూర్య"], answer: 0 },
-      { diff: "easy", q: "‘భల్లాలదేవ’ పాత్రలో నటించిన నటుడు ఎవరు?", options: ["రానా దగ్గుబాటి", "సత్యరాజ్", "నాజర్", "సుబ్బరాజు"], answer: 0 },
-      { diff: "easy", q: "‘ఆర్.ఆర్.ఆర్’ లో అల్లూరి సీతారామరాజు పాత్ర పోషించినవారు ఎవరు?", options: ["రామ్ చరణ్", "జూనియర్ ఎన్టీఆర్", "ప్రభాస్", "రామ్ పోతినేని"], answer: 0 },
-      { diff: "easy", q: "‘ఆర్.ఆర్.ఆర్’ లో కొమురం భీమ్ పాత్ర పోషించినవారు ఎవరు?", options: ["జూనియర్ ఎన్టీఆర్", "రామ్ చరణ్", "గోపిచంద్", "విశాల్"], answer: 0 },
-      { diff: "easy", q: "‘పెళ్లి చూపులు’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["తరుణ్ భాస్కర్", "రాహుల్ రవీంద్రన్", "అథర్వ", "ప్రవీణ్ సత్తారు"], answer: 0 },
-      { diff: "easy", q: "‘సై’ సినిమా ఏ క్రీడ నేపథ్యంలో సాగుతుంది?", options: ["రగ్బీ", "క్రికెట్", "కబడ్డీ", "ఫుట్‌బాల్"], answer: 0 },
-      { diff: "easy", q: "‘అరుంధతి’ చిత్రంలో అనుష్క శెట్టి ద్విపాత్రాభినయం చేసిన పాత్రలలో ఒకటి ఏది?", options: ["అరుంధతి", "రుద్రమ", "దేవసేన", "పద్మావతి"], answer: 0 },
-      { diff: "easy", q: "‘మ్యూజికల్ మాస్ట్రో’ అని ప్రసిద్ధి చెందిన తెలుగు సంగీత దర్శకుడు ఎవరు?", options: ["ఇళయరాజా", "చక్రి", "ఆర్.పి. పట్నాయక్", "కీరవాణి"], answer: 0 },
-      { diff: "easy", q: "‘ఖైదీ నంబర్ 150’ చిత్రంలో హీరో ఎవరు?", options: ["చిరంజీవి", "పవన్ కళ్యాణ్", "రామ్ చరణ్", "సాయి ధరమ్ తేజ్"], answer: 0 },
-      { diff: "easy", q: "‘జల్సా’ చిత్రానికి దర్శకుడు ఎవరు?", options: ["త్రివిక్రమ్ శ్రీనివాస్", "పూరి జగన్నాథ్", "వి.వి. వినాయక్", "కరుణాకరన్"], answer: 0 },
-      { diff: "easy", q: "‘కల్కి 2898 AD’ లో భైరవ పాత్ర పోషించిన నటుడు ఎవరు?", options: ["ప్రభాస్", "అమితాబ్ బచ్చన్", "కమల్ హాసన్", "దుల్కర్ సల్మాన్"], answer: 0 },
-
-      // --- MEDIUM (36–70) ---
-      { diff: "medium", q: "‘మాయాబజార్’ సినిమాకు దర్శకత్వం వహించినవారు ఎవరు?", options: ["కె.వి. రెడ్డి", "ఎల్.వి. ప్రసాద్", "బి.ఎన్. రెడ్డి", "ఆదుర్తి సుబ్బారావు"], answer: 0 },
-      { diff: "medium", q: "‘సాగర సంగమం’ చిత్రంలో కమల్ హాసన్ పాత్ర పేరు ఏమిటి?", options: ["బాలు", "శేఖర్", "రవి", "ఆనంద్"], answer: 0 },
-      { diff: "medium", q: "‘స్వర్ణకమలం’ చిత్రంలో వెంకటేష్ పాత్ర ఏ కళకు సంబంధించినది?", options: ["కూచిపూడి నృత్యం", "వీణ వాద్యం", "చిత్రలేఖనం", "హరికథ"], answer: 0 },
-      { diff: "medium", q: "‘ఆనందో బ్రహ్మ’ హారర్ కామెడీ చిత్రానికి దర్శకుడు ఎవరు?", options: ["మహి వి. రాఘవ్", "మారుతి", "అనిల్ రావిపూడి", "వెంకీ కుడుముల"], answer: 0 },
-      { diff: "medium", q: "‘ఏ మాయ చేశావే’ చిత్రానికి సంగీతం అందించినవారు ఎవరు?", options: ["ఏ.ఆర్. రెహమాన్", "హారిస్ జయరాజ్", "యువన్ శంకర్ రాజా", "మిక్కీ జె. మేయర్"], answer: 0 },
-      { diff: "medium", q: "‘ప్రస్థానం’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["దేవా కట్టా", "క్రిష్ జాగర్లమూడి", "సంకల్ప్ రెడ్డి", "ప్రశాంత్ వర్మ"], answer: 0 },
-      { diff: "medium", q: "‘గౌతమీపుత్ర శాతకర్ణి’ లో శాతకర్ణి పాత్ర పోషించిన నటుడు ఎవరు?", options: ["నందమూరి బాలకృష్ణ", "కృష్ణంరాజు", "నాగార్జున", "శ్రీకాంత్"], answer: 0 },
-      { diff: "medium", q: "‘మల్లేశం’ చిత్రం ఎవరి జీవిత కథ ఆధారంగా రూపొందింది?", options: ["చింతకింది మల్లేశం", "కాళోజీ నారాయణరావు", "దాశరథి", "గద్దర్"], answer: 0 },
-      { diff: "medium", q: "‘కేరాఫ్ కంచరపాలెం’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["వెంకటేష్ మహా", "వివేక్ ఆత్రేయ", "స్వరూప్ ఆర్.ఎస్.జె", "సాయి రాజేష్"], answer: 0 },
-      { diff: "medium", q: "‘మత్తు వదలరా’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["రితేష్ రాణా", "శైలేష్ కొలను", "వశిష్ఠ", "చందు మొండేటి"], answer: 0 },
-      { diff: "medium", q: "‘అంతఃపురం’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["కృష్ణవంశీ", "రామ్ గోపాల్ వర్మ", "తేజ", "గుణశేఖర్"], answer: 0 },
-      { diff: "medium", q: "‘గుణశేఖర్’ దర్శకత్వం వహించిన పౌరాణిక/చారిత్రక చిత్రం ఏది?", options: ["రుద్రమదేవి", "అనుభవం", "నిన్నే పెళ్లాడతా", "మృగరాజు"], answer: 0 },
-      { diff: "medium", q: "‘శివ’ (1989) సినిమా ద్వారా తెలుగు సినిమా ట్రెండ్ మార్చిన దర్శకుడు ఎవరు?", options: ["రామ్ గోపాల్ వర్మ", "మణిరత్నం", "వంశీ", "భారతీరాజా"], answer: 0 },
-      { diff: "medium", q: "‘స్వాతి ముత్యం’ చిత్రానికి దర్శకుడు ఎవరు?", options: ["కె. విశ్వనాథ్", "జంధ్యాల", "వంశీ", "సింగీతం శ్రీనివాసరావు"], answer: 0 },
-      { diff: "medium", q: "‘ఆహా నా పెళ్ళంట’ కామెడీ క్లాసిక్ దర్శకుడు ఎవరు?", options: ["జంధ్యాల", "రవిరాజా పినిశెట్టి", "ఎస్.వి. కృష్ణారెడ్డి", "కోదండరామిరెడ్డి"], answer: 0 },
-      { diff: "medium", q: "‘లేడీస్ టైలర్’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["వంశీ", "బాపు", "జంధ్యాల", "ముత్యాల సుబ్బయ్య"], answer: 0 },
-      { diff: "medium", q: "‘మాయాబజార్’ లో శశిరేఖ పాత్ర పోషించిన నటి ఎవరు?", options: ["సావిత్రి", "కృష్ణకుమారి", "సూర్యకాంతం", "అంజలీదేవి"], answer: 0 },
-      { diff: "medium", q: "‘మాయాబజార్’ లో సూర్యకాంతం పాత్రకు ప్రత్యేక గుర్తింపు తెచ్చిన నటి ఎవరు?", options: ["సూర్యకాంతం", "ఛాయాదేవి", "పుష్పవల్లి", "వాణిశ్రీ"], answer: 0 },
-      { diff: "medium", q: "‘భైరవ ద్వీపం’ లో పద్మావతి పాత్ర పోషించిన నటి ఎవరు?", options: ["రోజా", "రమ్యకృష్ణ", "మీనా", "సౌందర్య"], answer: 0 },
-      { diff: "medium", q: "‘అమ్మోరు’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["కోడి రామకృష్ణ", "రాఘవేంద్రరావు", "బి. గోపాల్", "ఎ. కరుణాకరన్"], answer: 0 },
-      { diff: "medium", q: "‘అన్నమయ్య’ చిత్రంలో అన్నమాచార్య పాత్ర పోషించిన నటుడు ఎవరు?", options: ["నాగార్జున", "చిరంజీవి", "బాలకృష్ణ", "జగపతి బాబు"], answer: 0 },
-      { diff: "medium", q: "‘శ్రీరామదాసు’ చిత్రానికి సంగీతం అందించినవారు ఎవరు?", options: ["ఎం.ఎం. కీరవాణి", "ఇళయరాజా", "మణిశర్మ", "విద్యాసాగర్"], answer: 0 },
-      { diff: "medium", q: "‘ఛత్రపతి’ చిత్రానికి దర్శకుడు ఎవరు?", options: ["ఎస్.ఎస్. రాజమౌళి", "వి.వి. వినాయక్", "సురేందర్ రెడ్డి", "బోయపాటి శ్రీను"], answer: 0 },
-      { diff: "medium", q: "‘ఆర్య’ (2004) చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["సుకుమార్", "దేవి శ్రీ ప్రసాద్", "దిల్ రాజు", "భాస్కర్"], answer: 0 },
-      { diff: "medium", q: "‘బొమ్మరిల్లు’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["భాస్కర్", "కరుణాకరన్", "శేఖర్ కమ్ముల", "త్రివిక్రమ్"], answer: 0 },
-      { diff: "medium", q: "‘నువ్వే కావాలి’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["కె. విజయభాస్కర్", "రాజేంద్ర ప్రసాద్", "శ్రీను వైట్ల", "హరీష్ శంకర్"], answer: 0 },
-      { diff: "medium", q: "‘ఆనందం’ (2001) చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["శ్రీను వైట్ల", "వై.వి.ఎస్. చౌదరి", "ఎ.ఎస్. రవికుమార్", "ప్రభాస్ శీను"], answer: 0 },
-      { diff: "medium", q: "‘మన్మథుడు’ చిత్రంలో నాగార్జున పాత్ర పేరు ఏమిటి?", options: ["అభిరామ్", "రామ్", "కృష్ణ", "వివేక్"], answer: 0 },
-      { diff: "medium", q: "‘మళ్ళీ రావా’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["గౌతమ్ తిన్ననూరి", "శివ నిర్వాణ", "నందిని రెడ్డి", "అజయ్ భూపతి"], answer: 0 },
-      { diff: "medium", q: "‘పిల్ల జమీందార్’ చిత్రంలో హీరో ఎవరు?", options: ["నాని", "సిద్ధార్థ్", "నవీన్ పోలిశెట్టి", "విశ్వక్ సేన్"], answer: 0 },
-      { diff: "medium", q: "‘జాతి రత్నాలు’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["అనుదీప్ కె.వి", "రాహుల్ సంకృత్యాన్", "ప్రవీణ్ కండ్రేగుల", "వెంకీ అట్లూరి"], answer: 0 },
-      { diff: "medium", q: "‘హనుమాన్’ (2024) చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["ప్రశాంత్ వర్మ", "సుజీత్", "కార్తీక్ వర్మ", "శైలేష్ కొలను"], answer: 0 },
-      { diff: "medium", q: "‘సలార్: పార్ట్ 1 – సీజ్‌ఫైర్’ దర్శకుడు ఎవరు?", options: ["ప్రశాంత్ నీల్", "కొరటాల శివ", "హరీష్ శంకర్", "బోయపాటి శ్రీను"], answer: 0 },
-      { diff: "medium", q: "‘లక్కీ భాస్కర్’ చిత్రంలో ప్రధాన పాత్ర పోషించిన నటుడు ఎవరు?", options: ["దుల్కర్ సల్మాన్", "మాధవన్", "ధనుష్", "కార్తీ"], answer: 0 },
-      { diff: "medium", q: "‘దసరా’ చిత్రం ఏ నేపథ్యంలో రూపొందింది?", options: ["సింగరేణి బొగ్గు గనుల గ్రామం", "తీర ప్రాంత మత్స్యకారులు", "కొండ ప్రాంత గిరిజనులు", "నగర ఐటీ కారిడార్"], answer: 0 },
-
-      // --- HARD (71–100) ---
-      { diff: "hard", q: "‘మల్లీశ్వరి’ (1951) చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["బి.ఎన్. రెడ్డి", "కె.వి. రెడ్డి", "ఆదుర్తి సుబ్బారావు", "ఘంటసాల"], answer: 0 },
-      { diff: "hard", q: "‘పాతాళ భైరవి’ (1951) చిత్రానికి సంగీతం అందించినవారు ఎవరు?", options: ["ఘంటసాల", "పెండ్యాల", "ఎస్. రాజేశ్వరరావు", "మాస్టర్ వేణు"], answer: 0 },
-      { diff: "hard", q: "‘దేవదాసు’ (1953) తెలుగు క్లాసిక్‌కు దర్శకుడు ఎవరు?", options: ["వేదాంతం రాఘవయ్య", "బి.ఎన్. రెడ్డి", "సి. పుల్లయ్య", "జి. రామినీడు"], answer: 0 },
-      { diff: "hard", q: "‘గుండమ్మ కథ’ (1962) చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["కమలాకర కామేశ్వరరావు", "కె.వి. రెడ్డి", "పి. పుల్లయ్య", "అక్కినేని"], answer: 0 },
-      { diff: "hard", q: "‘నర్తనశాల’ (1963) లో బృహన్నల పాత్రలో నటించిన మహానటుడు ఎవరు?", options: ["ఎన్.టి. రామారావు", "ఎస్.వి. రంగారావు", "కాంతారావు", "జగ్గయ్య"], answer: 0 },
-      { diff: "hard", q: "‘సీతాకల్యాణం’ (1976) చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["బాపు", "దాసరి నారాయణరావు", "కె. రాఘవేంద్రరావు", "వి. మధుసూదనరావు"], answer: 0 },
-      { diff: "hard", q: "‘శంకరాభరణం’ లో ‘ఓంకార నాదాను’ పాటకు గాయకుడు ఎవరు?", options: ["ఎస్.పి. బాలసుబ్రహ్మణ్యం", "ఘంటసాల", "పి.బి. శ్రీనివాస్", "మంగళంపల్లి బాలమురళీకృష్ణ"], answer: 0 },
-      { diff: "hard", q: "‘సిరివెన్నెల’ (1986) చిత్రంలో వేణువు వాయించే కథానాయకుడిగా నటించినవారు ఎవరు?", options: ["సర్వదమన్ డి. బెనర్జీ", "చిరంజీవి", "చంద్రమోహన్", "నరేష్"], answer: 0 },
-      { diff: "hard", q: "‘రుద్రవీణ’ చిత్రంలో భిక్షాపతి పాత్ర పోషించిన నటుడు ఎవరు?", options: ["చిరంజీవి", "బాలకృష్ణ", "నాగార్జున", "వెంకటేష్"], answer: 0 },
-      { diff: "hard", q: "‘ఆదిత్య 369’ టైమ్ మెషిన్ పేరు ఏమిటి?", options: ["టైమ్ మెషిన్ (ఆదిత్య 369)", "కాలాగ్ని", "సూర్యరథం", "కాలచక్రం"], answer: 0 },
-      { diff: "hard", q: "‘భైరవ ద్వీపం’ లో ఏ రాజు ఆజ్ఞ మేరకు కథానాయకుడు ప్రయాణం చేస్తాడు?", options: ["శ్రీకృష్ణదేవరాయలు", "ప్రతాపరుద్రుడు", "విక్రమాదిత్యుడు", "హర్షవర్ధనుడు"], answer: 0 },
-      { diff: "hard", q: "‘నిన్నే పెళ్లాడతా’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["కృష్ణవంశీ", "రామ్ గోపాల్ వర్మ", "వి.వి. వినాయక్", "పూరి జగన్నాథ్"], answer: 0 },
-      { diff: "hard", q: "‘ఆది’ చిత్రంలో విలన్ కుటుంబం నేపథ్యం ఏ జిల్లాకు సంబంధించింది?", options: ["రాయలసీమ (కడప/కర్నూలు నేపథ్యం)", "శ్రీకాకుళం", "తూర్పు గోదావరి", "నిజామాబాద్"], answer: 0 },
-      { diff: "hard", q: "‘ఛత్రపతి’ లో శివాజీ తల్లి పేరు ఏమిటి?", options: ["రాజ్యలక్ష్మి", "పార్వతి", "సుమిత్ర", "యశోద"], answer: 0 },
-      { diff: "hard", q: "‘విక్రమార్కుడు’ (2006) చిత్రానికి కథ అందించిన రచయిత ఎవరు?", options: ["కె.వి. విజయేంద్ర ప్రసాద్", "సత్యానంద్", "పరుచూరి బ్రదర్స్", "చిన్ని కృష్ణ"], answer: 0 },
-      { diff: "hard", q: "‘వేదం’ చిత్రంలో ఎన్ని ప్రధాన కథాంశాలు/పాత్రలు సమాంతరంగా సాగుతాయి?", options: ["5 ప్రధాన పాత్రలు/కథలు", "2 పాత్రలు", "3 పాత్రలు", "7 పాత్రలు"], answer: 0 },
-      { diff: "hard", q: "‘అంతరిక్షం 9000 KMPH’ ఏ నేపథ్యంలో తెరకెక్కిన తెలుగు చిత్రం?", options: ["అంతరిక్షం / స్పేస్ స్టేషన్", "సముద్ర గర్భం", "ఎడారి రేసింగ్", "రైల్వే దోపిడీ"], answer: 0 },
-      { diff: "hard", q: "‘మహానటి’ లో సావిత్రి చిన్ననాటి పాత్రలో నటించిన బాలనటి ఎవరు?", options: ["సాయి తేజస్విని (బాలనటి పాత్ర)", "బేబీ షామిలి", "బేబీ అనికా", "బేబీ మీనా"], answer: 0 },
-      { diff: "hard", q: "‘రంగస్థలం’ లో సౌండ్ ఇంజనీర్ పాత్ర పోషించిన నటుడు ఎవరు?", options: ["ఆది పినిశెట్టి", "జగపతి బాబు", "ప్రకాష్ రాజ్", "నరేష్"], answer: 0 },
-      { diff: "hard", q: "‘జెర్సీ’ (2019) లో అర్జున్ కుమారుడి పాత్ర పేరు ఏమిటి?", options: ["సిద్ధార్థ్", "నన్ను (Nani)", "విహాన్", "రోహన్"], answer: 1 },
-      { diff: "hard", q: "‘అల వైకుంఠపురములో’ లో వాల్మీకి పాత్ర పోషించిన నటుడు ఎవరు?", options: ["మురళీ శర్మ", "సచిన్ ఖేడ్కర్", "రావు రమేష్", "సముద్రఖని"], answer: 0 },
-      { diff: "hard", q: "‘సీతారామం’ లో లెఫ్టినెంట్ రామ్ పాత్ర పోషించిన నటుడు ఎవరు?", options: ["దుల్కర్ సల్మాన్", "శర్వానంద్", "విశ్వక్ సేన్", "సిద్ధు జొన్నలగడ్డ"], answer: 0 },
-      { diff: "hard", q: "‘మంగళవారం’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["అజయ్ భూపతి", "శైలేష్ కొలను", "వెంకటేష్ మహా", "ప్రవీణ్ సత్తారు"], answer: 0 },
-      { diff: "hard", q: "‘టిల్లు స్క్వేర్’ చిత్రంలో లిల్లీ పాత్ర పోషించిన నటి ఎవరు?", options: ["అనుపమ పరమేశ్వరన్", "నేహా శెట్టి", "శ్రీలీల", "సంయుక్త"], answer: 0 },
-      { diff: "hard", q: "‘కమిటీ కుర్రోళ్ళు’ చిత్రానికి దర్శకత్వం వహించినవారు ఎవరు?", options: ["యదు వంశీ", "విజయ్ కనకమేడల", "హను రాఘవపూడి", "చందు మొండేటి"], answer: 0 },
-      { diff: "hard", q: "‘మత్తు వదలరా 2’ చిత్రంలో కామెడీ/థ్రిల్లర్ ద్వయంగా కనిపించే నటులు ఎవరు?", options: ["శ్రీ సింహా కోడూరి & సత్య", "అల్లరి నరేష్ & సునీల్", "వెన్నెల కిషోర్ & ప్రియదర్శి", "రాహుల్ రామకృష్ణ & కిరీటి"], answer: 0 },
-      { diff: "hard", q: "‘సర్కార్ వారి పాట’ చిత్రానికి సంగీతం అందించినవారు ఎవరు?", options: ["ఎస్.ఎస్. తమన్", "దేవి శ్రీ ప్రసాద్", "అనిరుధ్", "జి.వి. ప్రకాష్"], answer: 0 },
-      { diff: "hard", q: "‘విరాట పర్వం’ చారిత్రక నేపథ్యం ఏ ఉద్యమానికి సంబంధించినది?", options: ["తెలంగాణ రైతాంగ / విప్లవ ఉద్యమ నేపథ్యం", "స్వాతంత్ర్యానికి ముందు ఉప్పు సత్యాగ్రహం", "ఆంధ్ర రాష్ట్ర ఉద్యమం", "విశాలాంధ్ర ఉద్యమం"], answer: 0 },
-      { diff: "hard", q: "‘శ్యామ్ సింఘ రాయ్’ చిత్రంలో ప్రధాన పాత్ర పోషించిన నటుడు ఎవరు?", options: ["నాని", "రవి తేజ", "గోపిచంద్", "రామ్ పోతినేని"], answer: 0 },
-      { diff: "hard", q: "‘అఖండ’ చిత్రానికి సంగీతం అందించినవారు ఎవరు?", options: ["ఎస్.ఎస్. తమన్", "మణిశర్మ", "చక్రి", "కీరవాణి"], answer: 0 }
+    // diff: 'medium' (+15 pts), 'hard' (+20 pts)
+    const cinemaCrosswordBank = [
+      {
+        diff: "medium",
+        pts: 15,
+        cells: [
+          // Row 1: శం క రం [B] -> 1 Across: శంకరం (శాస్త్రీయ సంగీత విలువల ఘర్షణ నేపథ్యం)
+          { ans: "శం", num: "1" }, { ans: "క" }, { ans: "రం", num: "2" }, { blocked: true },
+          // Row 2: [B] [B] గం [B] -> 2 Down: రం గం (నాటక/కళా రంగం)
+          { blocked: true }, { blocked: true }, { ans: "గం" }, { blocked: true },
+          // Row 3: [B] మా య [B] -> 3 Across: మాయ (భ్రమ, నాటకీయ మలుపుల చిత్రం)
+          { blocked: true }, { ans: "మా", num: "3" }, { ans: "య" }, { blocked: true },
+          // Row 4: [B] జ ర్సీ [B] -> 4 Across: జర్సీ (త్యాగం, వయసు/కాలంతో పోరాటం)
+          { blocked: true }, { ans: "జ", num: "4" }, { ans: "ర్సీ" }, { blocked: true }
+        ],
+        distractors: ["క", "ల", "న"],
+        across: [
+          "1. సంప్రదాయ సంగీతానికి, ఆధునిక ధోరణులకు మధ్య జరిగే అంతర్గత సంఘర్షణను సున్నితంగా చూపిన క్లాసిక్ చిత్ర శీర్షిక (3 అక్షరాలు)",
+          "3. నిజం-భ్రమల మధ్య ప్రేక్షకుడిని నడిపించే నాటకీయ మలుపుల భావన (2 అక్షరాలు)",
+          "4. వయసు, అంచనాలు, త్యాగం మధ్య సాగే క్రీడా-భావోద్వేగ కథా చిత్రం (2 అక్షరాలు)"
+        ],
+        down: [
+          "2. కళాకారుడు తన ఆత్మగౌరవాన్ని నిలుపుకునే వేదిక / రంగస్థలం (2 అక్షరాలు)"
+        ]
+      },
+      {
+        diff: "medium",
+        pts: 15,
+        cells: [
+          // Row 1: వే దం [B] [B] -> 1 Across: వేదం (5 సమాంతర జీవితాల తత్వం)
+          { ans: "వే", num: "1" }, { ans: "దం" }, { blocked: true }, { blocked: true },
+          // Row 2: [B] [B] క థ [B] -> 2 Across: కథ (మానవ సంబంధాల అంతర్గత ప్రవాహం)
+          { blocked: true }, { blocked: true }, { ans: "క", num: "2" }, { ans: "థ" },
+          // Row 3: [B] [B] ల య [B] -> 2 Down: క ల య (సంగీత/జీవిత సమన్వయం)
+          { blocked: true }, { blocked: true }, { ans: "ల" }, { blocked: true },
+          // Row 4: [B] [B] వ నం [B] -> 3 Across: వనం (ప్రకృతి/అరణ్య నేపథ్య కథాంశం)
+          { blocked: true }, { blocked: true }, { ans: "వ", num: "3" }, { ans: "నం" }
+        ],
+        distractors: ["మ", "పా", "ర"],
+        across: [
+          "1. వేర్వేరు సామాజిక స్థితులలోని ఐదు పాత్రల నిర్ణయాలు చివరికి ఒకే మానవీయ బిందువు వద్ద కలిసే చిత్రం (2 అక్షరాలు)",
+          "2. పాత్రల బలహీనతలే కథను ముందుకు నడిపించే గాథా స్వరూపం (2 అక్షరాలు)",
+          "3. నాగరికత కోలాహలానికి దూరంగా ప్రకృతి/అరణ్య నేపథ్యంలో సాగే కథాంశం (2 అక్షరాలు)"
+        ],
+        down: [
+          "2. సంగీతంలోనూ, జీవిత సంబంధాలలోనూ అవసరమైన సమతుల్యత / లయ (2 అక్షరాలు)"
+        ]
+      },
+      {
+        diff: "medium",
+        pts: 15,
+        cells: [
+          // Row 1: మ నం [B] [B] -> 1 Across: మనం (మూడు తరాల ప్రేమ-పునర్జన్మ తత్వం)
+          { ans: "మ", num: "1" }, { ans: "నం" }, { blocked: true }, { blocked: true },
+          // Row 2: [B] [B] ఆ శ [B] -> 2 Across: ఆశ (నిరీక్షణ, లక్ష్య సాధన)
+          { blocked: true }, { blocked: true }, { ans: "ఆ", num: "2" }, { ans: "శ" },
+          // Row 3: [B] [B] గ మ్యం [B] -> 2 Down: ఆ గ మ్యం (ప్రయాణం చేరే అంతిమ గమ్యం)
+          { blocked: true }, { blocked: true }, { ans: "గ" }, { blocked: true },
+          // Row 4: [B] [B] మ్యం [B] -> 3 Across: మ్యం (గమ్య పదంలోని చివరి భాగం)
+          { blocked: true }, { blocked: true }, { ans: "మ్యం", num: "3" }, { blocked: true }
+        ],
+        distractors: ["క", "వి", "చ"],
+        across: [
+          "1. మూడు తరాల భావోద్వేగాలను, కాలపు మలుపులను కలగలిపి కుటుంబ బంధాల లోతును చూపిన చిత్రం (2 అక్షరాలు)",
+          "2. ప్రతి కష్టమైన ప్రయాణంలోనూ పాత్రను నిలబెట్టే అంతర్గత శక్తి (2 అక్షరాలు)",
+          "3. 'గమ్యం' పదంలోని ముగింపు అక్షరం (1 అక్షరం)"
+        ],
+        down: [
+          "2. సుదీర్ఘమైన ఆలోచనా ప్రయాణం చేరే అంతిమ గమ్యం (3 అక్షరాలు)"
+        ]
+      },
+      {
+        diff: "medium",
+        pts: 15,
+        cells: [
+          // Row 1: దృ శ్యం [B] [B] -> 1 Across: దృశ్యం (సాధారణ కుటుంబం ఎదుర్కొనే నైతిక-చట్టపరమైన చిక్కు)
+          { ans: "దృ", num: "1" }, { ans: "శ్యం" }, { blocked: true }, { blocked: true },
+          // Row 2: [B] [B] ని జం [B] -> 2 Across: నిజం (దాచిన రహస్యం vs వివేకం)
+          { blocked: true }, { blocked: true }, { ans: "ని", num: "2" }, { ans: "జం" },
+          // Row 3: [B] [B] య మ [B] -> 2 Down: ని య మ (న్యాయం/నియమం)
+          { blocked: true }, { blocked: true }, { ans: "య" }, { blocked: true },
+          // Row 4: [B] [B] మ [B] -> 3 Across: మ (నియమ పదంలోని తుది అక్షరం)
+          { blocked: true }, { blocked: true }, { ans: "మ", num: "3" }, { blocked: true }
+        ],
+        distractors: ["క", "త", "ప"],
+        across: [
+          "1. ఒక అసాధారణ ఘటన జరిగినప్పుడు, కుటుంబ రక్షణ కోసం చేసే ప్రతి చిన్న ఆలోచన కీలకంగా మారే థ్రిల్లర్ ఇతివృత్తం (2 అక్షరాలు)",
+          "2. కంటికి కనిపించేదానికంటే ఆలోచనలో దాగి ఉండే అసలు సత్యం (2 అక్షరాలు)",
+          "3. 'నియమ' లోని చివరి అక్షరం (1 అక్షరం)"
+        ],
+        down: [
+          "2. సాక్ష్యాలు, తర్కం, వివేకం మధ్య తూకం వేసే నియమ / న్యాయ సూత్రం (3 అక్షరాలు)"
+        ]
+      },
+      {
+        diff: "hard",
+        pts: 20,
+        cells: [
+          // Row 1: క లా పం [B] -> 1 Across: కలాపం (కాలగమన/కళాత్మక వ్యాపారం)
+          { ans: "క", num: "1" }, { ans: "లా" }, { ans: "పం", num: "2" }, { blocked: true },
+          // Row 2: [B] [B] ల [B] -> 2 Down: పం ల
+          { blocked: true }, { blocked: true }, { ans: "ల" }, { blocked: true },
+          // Row 3: [B] భా వం [B] -> 3 Across: భావం (అంతర్గత రసపోషణ)
+          { blocked: true }, { ans: "భా", num: "3" }, { ans: "వం" }, { blocked: true },
+          // Row 4: [B] త రం [B] -> 4 Across: తరం (కాలఘట్టాల మార్పు)
+          { blocked: true }, { ans: "త", num: "4" }, { ans: "రం" }, { blocked: true }
+        ],
+        distractors: ["మ", "స", "రు"],
+        across: [
+          "1. కళాత్మక సృజనలోని ఆలోచనా వ్యాపారం / కలాపం (3 అక్షరాలు)",
+          "3. మాటల కంటే మౌనంలో, దృశ్యంలో వ్యక్తమయ్యే అంతర్గత భావం (2 అక్షరాలు)",
+          "4. రెండు వేర్వేరు కాలఘట్టాల ఆలోచనా విధానాలను వేరు చేసే తరం (2 అక్షరాలు)"
+        ],
+        down: [
+          "2. కలాపం-ల-వం-రం నిలువు అక్షరాల సమూహం (3 అక్షరాలు)"
+        ]
+      },
+      {
+        diff: "hard",
+        pts: 20,
+        cells: [
+          // Row 1: వి వే కం [B] -> 1 Across: వివేకం (ఆవేశానికి బదులు ఆలోచనతో తీసుకునే నిర్ణయం)
+          { ans: "వి", num: "1" }, { ans: "వే" }, { ans: "కం", num: "2" }, { blocked: true },
+          // Row 2: [B] [B] ధా [B] -> 2 Down: కం ధా
+          { blocked: true }, { blocked: true }, { ans: "ధా" }, { blocked: true },
+          // Row 3: [B] మౌ నం [B] -> 3 Across: మౌనం (సంభాషణలో కంటే ఎక్కువ చెప్పే నిశ్శబ్దం)
+          { blocked: true }, { ans: "మౌ", num: "3" }, { ans: "నం" }, { blocked: true },
+          // Row 4: [B] స త్యం [B] -> 4 Across: సత్యం (కథాంశంలోని మౌలిక నిజం)
+          { blocked: true }, { ans: "స", num: "4" }, { ans: "త్యం" }, { blocked: true }
+        ],
+        distractors: ["క", "ర", "న"],
+        across: [
+          "1. క్లిష్టమైన నాటకీయ సన్నివేశంలో ఆవేశం కంటే ఆలోచనకు ప్రాధాన్యత ఇచ్చే వివేకం (3 అక్షరాలు)",
+          "3. మాటలు ఆగిపోయిన చోట పాత్రల కళ్ళు, నేపథ్యం మాట్లాడే మౌనం (2 అక్షరాలు)",
+          "4. అనేక పొరల విశ్లేషణ తర్వాత బయటపడే సత్యం (2 అక్షరాలు)"
+        ],
+        down: [
+          "2. కం-ధా-నం-త్యం నిలువు వరుసలోని ద్వితీయ అక్షరం (2 అక్షరాలు)"
+        ]
+      },
+      {
+        diff: "hard",
+        pts: 20,
+        cells: [
+          // Row 1: ర సా య నం [B] -> 1 Across: రసాయనం (పాత్రల మధ్య భావోద్వేగ మిశ్రమం)
+          { ans: "ర", num: "1" }, { ans: "సా" }, { ans: "య" }, { ans: "నం" },
+          // Row 2: [B] [B] క థా [B] -> 2 Across: కథా (కథాంశం)
+          { blocked: true }, { blocked: true }, { ans: "క", num: "2" }, { ans: "థా" },
+          // Row 3: [B] [B] ల య [B] -> 2 Down: క ల య
+          { blocked: true }, { blocked: true }, { ans: "ల" }, { blocked: true },
+          // Row 4: [B] [B] య [B] -> 3 Across: య
+          { blocked: true }, { blocked: true }, { ans: "య", num: "3" }, { blocked: true }
+        ],
+        distractors: ["మ", "పు", "ది"],
+        across: [
+          "1. వేర్వేరు మనస్తత్వాలు కలిసినప్పుడు తెరపై పుట్టే భావోద్వేగ రసాయనం (4 అక్షరాలు)",
+          "2. 'కథాంశం / కథానిక' లోని ప్రారంభ పదభాగం (2 అక్షరాలు)",
+          "3. 2 నిలువు పదంలోని తుది అక్షరం (1 అక్షరం)"
+        ],
+        down: [
+          "2. దృశ్య-శ్రవ్య సమన్వయంలో ఏర్పడే లయ (3 అక్షరాలు)"
+        ]
+      },
+      {
+        diff: "hard",
+        pts: 20,
+        cells: [
+          // Row 1: చ రి త్ర [B] -> 1 Across: చరిత్ర (కాలం నమోదు చేసిన గాథ)
+          { ans: "చ", num: "1" }, { ans: "రి" }, { ans: "త్ర", num: "2" }, { blocked: true },
+          // Row 2: [B] [B] మ [B] -> 2 Down: త్ర మ
+          { blocked: true }, { blocked: true }, { ans: "మ" }, { blocked: true },
+          // Row 3: [B] యు గం [B] -> 3 Across: యుగం (ఒక ప్రత్యేక శైలి/కాలం)
+          { blocked: true }, { ans: "యు", num: "3" }, { ans: "గం" }, { blocked: true },
+          // Row 4: [B] కా లం [B] -> 4 Across: కాలం (కథను నడిపించే అదృశ్య శక్తి)
+          { blocked: true }, { ans: "కా", num: "4" }, { ans: "లం" }, { blocked: true }
+        ],
+        distractors: ["ప", "న", "వి"],
+        across: [
+          "1. కల్పిత నాటకీయత వెనుక నిలిచిన వాస్తవ ఘటనల చరిత్ర (3 అక్షరాలు)",
+          "3. ఒక శైలి లేదా దర్శకత్వ విధానం ఒక తరాన్ని ప్రభావితం చేసిన యుగం (2 అక్షరాలు)",
+          "4. జ్ఞాపకాలను, మలుపులను నిర్దేశించే కాలం (2 అక్షరాలు)"
+        ],
+        down: [
+          "2. త్ర-మ-గం-లం నిలువు అక్షరాల భాగంలో రెండవది (2 అక్షరాలు)"
+        ]
+      }
     ];
 
-    const diffPoints = { easy: 10, medium: 15, hard: 20 };
-    const diffLabels = {
-      easy: { text: "సులభం • +10 పాయింట్లు", cls: "diff-easy" },
-      medium: { text: "మధ్యస్థం • +15 పాయింట్లు", cls: "diff-medium" },
-      hard: { text: "కఠినం • +20 పాయింట్లు", cls: "diff-hard" }
-    };
+    const cinemaGrid = document.getElementById('cinemaGrid');
+    const cinemaTilesContainer = document.getElementById('cinemaTilesContainer');
+    const cinemaCluesBox = document.getElementById('cinemaCluesBox');
+    const cinemaStatus = document.getElementById('cinemaStatus');
+    const cinemaPuzzleProgress = document.getElementById('cinemaPuzzleProgress');
+    const cinemaDiffBadge = document.getElementById('cinemaDiffBadge');
 
-    let activeQuizFilter = 'all';
-    let activeQuizPool = [...movieQuestions];
-    let currentQIndex = 0;
-    let answeredCurrent = false;
+    let activeCinemaFilter = 'all';
+    let activeCinemaPool = [...cinemaCrosswordBank];
+    let currentCinemaIdx = 0;
 
-    function applyQuizFilter(diff) {
-      activeQuizFilter = diff;
+    function applyCinemaFilter(diff) {
+      activeCinemaFilter = diff;
       document.querySelectorAll('.qfilter-btn[data-diff]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.diff === diff);
       });
-      activeQuizPool = diff === 'all'
-        ? [...movieQuestions]
-        : movieQuestions.filter(q => q.diff === diff);
-      currentQIndex = 0;
-      renderQuizQuestion();
+      activeCinemaPool = diff === 'all'
+        ? [...cinemaCrosswordBank]
+        : cinemaCrosswordBank.filter(p => p.diff === diff);
+      currentCinemaIdx = 0;
+      renderCinemaCrossword();
     }
 
     document.querySelectorAll('.qfilter-btn[data-diff]').forEach(btn => {
-      btn.addEventListener('click', () => applyQuizFilter(btn.dataset.diff));
+      btn.addEventListener('click', () => applyCinemaFilter(btn.dataset.diff));
     });
 
     document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
-      for (let i = activeQuizPool.length - 1; i > 0; i--) {
+      for (let i = activeCinemaPool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [activeQuizPool[i], activeQuizPool[j]] = [activeQuizPool[j], activeQuizPool[i]];
+        [activeCinemaPool[i], activeCinemaPool[j]] = [activeCinemaPool[j], activeCinemaPool[i]];
       }
-      currentQIndex = 0;
-      renderQuizQuestion();
+      currentCinemaIdx = 0;
+      renderCinemaCrossword();
     });
 
-    function renderQuizQuestion() {
-      answeredCurrent = false;
-      document.getElementById('quizFeedback').textContent = '';
-      document.getElementById('nextQuizBtn').style.display = 'none';
+    function renderCinemaTiles(puzzle) {
+      cinemaTilesContainer.innerHTML = '';
+      const answers = puzzle.cells.filter(c => !c.blocked).map(c => c.ans);
+      const combined = [...answers, ...(puzzle.distractors || [])];
 
-      const item = activeQuizPool[currentQIndex];
-      const pts = diffPoints[item.diff] || 10;
-      const metaDiff = diffLabels[item.diff] || diffLabels.easy;
+      for (let i = combined.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [combined[i], combined[j]] = [combined[j], combined[i]];
+      }
 
-      document.getElementById('quizProgress').textContent = `ప్రశ్న ${currentQIndex + 1} / ${activeQuizPool.length}`;
-      const diffBadge = document.getElementById('quizDiffBadge');
-      diffBadge.textContent = metaDiff.text;
-      diffBadge.className = `diff-tag ${metaDiff.cls}`;
+      combined.forEach((syl, index) => {
+        const tile = document.createElement('div');
+        tile.className = 'syllable-tile';
+        tile.textContent = syl;
+        tile.draggable = true;
+        tile.id = `cin-tile-${index}`;
 
-      document.getElementById('quizQuestion').textContent = item.q;
-      const optsDiv = document.getElementById('quizOptions');
-      optsDiv.innerHTML = '';
-
-      item.options.forEach((optText, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.textContent = optText;
-        btn.addEventListener('click', () => {
-          if (answeredCurrent) return;
-          answeredCurrent = true;
-          const allBtns = optsDiv.querySelectorAll('.option-btn');
-          allBtns.forEach((b, i) => {
-            b.disabled = true;
-            if (i === item.answer) b.classList.add('correct');
-          });
-          const fb = document.getElementById('quizFeedback');
-          if (idx === item.answer) {
-            quizScore += pts;
-            localStorage.setItem('tp_quiz_score', quizScore);
-            updateHeaderBadges();
-            fb.style.color = 'var(--success)';
-            fb.textContent = `🎉 సరైన సమాధానం! +${pts} పాయింట్లు`;
-          } else {
-            btn.classList.add('wrong');
-            fb.style.color = 'var(--error)';
-            fb.textContent = '❌ తప్పు సమాధానం!';
-          }
-          const nextBtn = document.getElementById('nextQuizBtn');
-          nextBtn.style.display = 'inline-block';
-          nextBtn.textContent = currentQIndex === activeQuizPool.length - 1 ? 'మళ్ళీ ఆడు ↻' : 'తదుపరి ప్రశ్న →';
+        tile.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', syl);
         });
-        optsDiv.appendChild(btn);
+
+        tile.addEventListener('click', () => {
+          if (selectedCinemaInput) {
+            selectedCinemaInput.value = syl;
+            selectedCinemaInput.style.borderColor = '#cbd5e1';
+            selectedCinemaInput.style.background = '#ffffff';
+          } else {
+            const firstEmpty = Array.from(document.querySelectorAll('#cinemaGrid input.cell'))
+              .find(inp => inp.value.trim() === '');
+            if (firstEmpty) {
+              firstEmpty.value = syl;
+              firstEmpty.focus();
+            }
+          }
+        });
+
+        cinemaTilesContainer.appendChild(tile);
       });
     }
 
-    document.getElementById('nextQuizBtn').addEventListener('click', () => {
-      currentQIndex = (currentQIndex + 1) % activeQuizPool.length;
-      renderQuizQuestion();
+    function renderCinemaCrossword() {
+      const p = activeCinemaPool[currentCinemaIdx];
+      selectedCinemaInput = null;
+      cinemaStatus.textContent = '';
+      cinemaGrid.innerHTML = '';
+
+      cinemaPuzzleProgress.textContent = `పజిల్ ${currentCinemaIdx + 1} / ${activeCinemaPool.length}`;
+      if (p.diff === 'hard') {
+        cinemaDiffBadge.textContent = `కఠినం • +${p.pts} పాయింట్లు`;
+        cinemaDiffBadge.className = 'diff-tag diff-hard';
+      } else {
+        cinemaDiffBadge.textContent = `మధ్యస్థం • +${p.pts} పాయింట్లు`;
+        cinemaDiffBadge.className = 'diff-tag diff-medium';
+      }
+
+      p.cells.forEach((cell) => {
+        if (cell.blocked) {
+          const div = document.createElement('div');
+          div.className = 'cell blocked';
+          cinemaGrid.appendChild(div);
+        } else {
+          const inp = document.createElement('input');
+          inp.className = 'cell';
+          inp.maxLength = 5;
+          inp.dataset.ans = cell.ans;
+          if (cell.num) inp.placeholder = cell.num;
+
+          inp.addEventListener('focus', () => {
+            document.querySelectorAll('#cinemaGrid input.cell').forEach(c => c.classList.remove('selected-cell'));
+            inp.classList.add('selected-cell');
+            selectedCinemaInput = inp;
+          });
+
+          inp.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            inp.classList.add('drag-over');
+          });
+
+          inp.addEventListener('dragleave', () => {
+            inp.classList.remove('drag-over');
+          });
+
+          inp.addEventListener('drop', (e) => {
+            e.preventDefault();
+            inp.classList.remove('drag-over');
+            const droppedSyl = e.dataTransfer.getData('text/plain');
+            if (droppedSyl) {
+              inp.value = droppedSyl;
+              inp.style.borderColor = '#cbd5e1';
+              inp.style.background = '#ffffff';
+            }
+          });
+
+          cinemaGrid.appendChild(inp);
+        }
+      });
+
+      renderCinemaTiles(p);
+
+      cinemaCluesBox.innerHTML = `
+        <h3>లోతైన సినిమా ఆధారాలు (Analytical Clues):</h3>
+        <div><strong>అడ్డం (Across):</strong></div>
+        ${p.across.map(c => `<div>${c}</div>`).join('')}
+        <div style="margin-top: 6px;"><strong>నిలువు (Down):</strong></div>
+        ${p.down.map(c => `<div>${c}</div>`).join('')}
+      `;
+    }
+
+    document.getElementById('checkCinemaBtn').addEventListener('click', () => {
+      const p = activeCinemaPool[currentCinemaIdx];
+      const inputs = document.querySelectorAll('#cinemaGrid input.cell');
+      let allCorrect = true;
+
+      inputs.forEach((inp) => {
+        if (inp.value.trim() === inp.dataset.ans) {
+          inp.style.borderColor = 'var(--success)';
+          inp.style.background = '#f0fdf4';
+        } else {
+          inp.style.borderColor = 'var(--error)';
+          inp.style.background = '#fef2f2';
+          allCorrect = false;
+        }
+      });
+
+      if (allCorrect) {
+        quizScore += p.pts;
+        localStorage.setItem('tp_quiz_score', quizScore);
+        updateHeaderBadges();
+        cinemaStatus.style.color = 'var(--success)';
+        cinemaStatus.textContent = `🎬 అద్భుతమైన విశ్లేషణ! +${p.pts} సినిమా పాయింట్లు జమ అయ్యాయి!`;
+      } else {
+        cinemaStatus.style.color = 'var(--error)';
+        cinemaStatus.textContent = 'కొన్ని అక్షరాలు సరిగ్గా లేవు — ఆధారాలను మళ్ళీ లోతుగా పరిశీలించండి!';
+      }
     });
 
-    renderQuizQuestion();
+    document.getElementById('clearCinemaBtn').addEventListener('click', () => {
+      document.querySelectorAll('#cinemaGrid input.cell').forEach((inp) => {
+        inp.value = '';
+        inp.classList.remove('selected-cell');
+        inp.style.borderColor = '#cbd5e1';
+        inp.style.background = '#ffffff';
+      });
+      selectedCinemaInput = null;
+      cinemaStatus.textContent = '';
+    });
+
+    document.getElementById('nextCinemaBtn').addEventListener('click', () => {
+      currentCinemaIdx = (currentCinemaIdx + 1) % activeCinemaPool.length;
+      renderCinemaCrossword();
+    });
+
+    renderCinemaCrossword();
     renderCrossword(true);
   </script>
 </body>
