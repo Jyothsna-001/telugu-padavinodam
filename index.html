@@ -3,877 +3,983 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akshara Motra — అక్షర మోత</title>
+  <title>Akshara Mitra — అక్షర మిత్ర | Telugu Crossword & Word Play</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #0b1021;
-      --card-bg: #141c38;
-      --card-border: #263363;
+      --bg-deep: #090d1e;
+      --card-bg: rgba(19, 27, 56, 0.88);
+      --card-border: rgba(245, 185, 66, 0.28);
       --gold: #f5b942;
-      --gold-glow: rgba(245, 185, 66, 0.25);
+      --gold-soft: rgba(245, 185, 66, 0.16);
       --teal: #2dd4bf;
       --coral: #fb7185;
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --tile-bg: #1e294f;
-      --tile-hover: #2b3a6e;
+      --text-muted: #cbd5e1;
+      --cell-bg: #162044;
+      --cell-active: #273875;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Poppins', 'Noto Sans Telugu', sans-serif;
-      background: radial-gradient(circle at top, #18234a 0%, var(--bg-dark) 75%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px;
+      padding: 18px;
+      /* Layered Telugu Crossword & Cultural Gold Pattern Background */
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(245, 185, 66, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(45, 212, 191, 0.14) 0%, transparent 45%),
+        linear-gradient(rgba(245, 185, 66, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 185, 66, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* Floating Decorative Telugu Letters in Menu Background */
+    .bg-aksharas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.08;
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 5rem;
+      user-select: none;
+    }
+    .bg-aksharas span { position: absolute; }
+    .bg-aksharas span:nth-child(1) { top: 8%; left: 6%; transform: rotate(-12deg); }
+    .bg-aksharas span:nth-child(2) { top: 18%; right: 8%; transform: rotate(14deg); }
+    .bg-aksharas span:nth-child(3) { bottom: 16%; left: 9%; transform: rotate(8deg); }
+    .bg-aksharas span:nth-child(4) { bottom: 10%; right: 7%; transform: rotate(-10deg); }
+    .bg-aksharas span:nth-child(5) { top: 52%; left: 3%; transform: rotate(-6deg); }
+    .bg-aksharas span:nth-child(6) { top: 48%; right: 4%; transform: rotate(11deg); }
 
     .app-shell {
       width: 100%;
-      max-width: 680px;
+      max-width: 820px;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Top Bar */
+    /* Header */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(20, 28, 56, 0.9);
+      background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 12px 18px;
+      border-radius: 18px;
+      padding: 14px 20px;
       margin-bottom: 18px;
-      backdrop-filter: blur(8px);
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--gold);
-      letter-spacing: 0.4px;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
-    .topbar-right {
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
     .score-pill {
-      background: rgba(245, 185, 66, 0.14);
+      background: var(--gold-soft);
       border: 1px solid var(--gold);
       color: var(--gold);
       font-weight: 700;
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.95rem;
-      box-shadow: 0 0 14px var(--gold-glow);
     }
 
-    .btn-menu {
-      background: var(--tile-bg);
+    .btn-nav {
+      background: #1d2852;
       color: var(--text-main);
-      border: 1px solid var(--card-border);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       padding: 7px 13px;
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.18s;
     }
+    .btn-nav:hover { border-color: var(--gold); background: #26356b; }
 
-    .btn-menu:hover {
-      background: var(--tile-hover);
-      border-color: var(--gold);
-    }
-
-    /* Cards & Screens */
-    .card {
+    /* Main Panel */
+    .panel {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    /* Home Menu */
-    .hero-text {
+    /* Menu Hero & Mode Cards */
+    .menu-hero {
       text-align: center;
       margin-bottom: 22px;
     }
-
-    .hero-text h1 {
-      font-size: 1.7rem;
+    .menu-hero h1 {
+      font-size: 1.9rem;
       color: var(--gold);
       margin-bottom: 6px;
     }
-
-    .hero-text p {
+    .menu-hero p {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
-    .mode-grid {
+    .menu-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
     }
 
-    .mode-card {
-      background: linear-gradient(135deg, #1a254b 0%, #131b36 100%);
-      border: 1px solid var(--card-border);
+    .menu-btn-card {
+      background: linear-gradient(135deg, rgba(30, 42, 84, 0.95) 0%, rgba(17, 24, 52, 0.95) 100%);
+      border: 1px solid rgba(245, 185, 66, 0.25);
       border-radius: 16px;
       padding: 18px 20px;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
     }
-
-    .mode-card:hover {
+    .menu-btn-card:hover {
       transform: translateY(-2px);
       border-color: var(--gold);
+      box-shadow: 0 10px 25px rgba(245, 185, 66, 0.15);
     }
+    .menu-btn-card h3 { font-size: 1.12rem; color: #fff; margin-bottom: 4px; }
+    .menu-btn-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; }
 
-    .mode-card h3 {
-      font-size: 1.12rem;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .mode-card p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .mode-badge {
-      background: rgba(45, 212, 191, 0.15);
-      color: var(--teal);
-      border: 1px solid rgba(45, 212, 191, 0.4);
-      padding: 5px 11px;
+    .pill-badge {
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
       white-space: nowrap;
+      background: rgba(45, 212, 191, 0.15);
+      color: var(--teal);
+      border: 1px solid rgba(45, 212, 191, 0.4);
     }
-
-    .mode-badge.gold {
-      background: rgba(245, 185, 66, 0.15);
+    .pill-badge.gold {
+      background: var(--gold-soft);
       color: var(--gold);
       border-color: rgba(245, 185, 66, 0.45);
     }
 
-    /* Jumble Tiles & Answer Slots */
-    .category-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+    /* Akshara Mitra Guide Section */
+    .guide-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
     }
-
-    .tag {
-      background: #1f2b57;
-      color: var(--teal);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .clue-box {
-      background: rgba(11, 16, 33, 0.65);
+    .guide-step {
+      background: rgba(11, 16, 36, 0.75);
       border-left: 4px solid var(--gold);
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-bottom: 18px;
-      font-size: 0.98rem;
-      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .guide-step h4 { color: var(--gold); font-size: 1rem; margin-bottom: 4px; }
+    .guide-step p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; }
+
+    /* Crossword Layout */
+    .cw-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-top: 12px;
+    }
+    @media (max-width: 680px) {
+      .cw-layout { grid-template-columns: 1fr; }
     }
 
-    .slots-label {
+    .cw-grid {
+      display: grid;
+      gap: 4px;
+      background: #0b1024;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(245, 185, 66, 0.25);
+      justify-content: center;
+    }
+
+    .cw-cell {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .cw-cell.block {
+      background: #070a17;
+      border: 1px solid #121936;
+    }
+
+    .cw-cell.active-cell {
+      background: var(--cell-bg);
+      border: 2px solid #394e94;
+      color: #fff;
+      cursor: pointer;
+    }
+    .cw-cell.active-cell.selected {
+      background: var(--cell-active);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.35);
+    }
+    .cw-cell.active-cell.solved-cell {
+      background: rgba(45, 212, 191, 0.2);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .cell-num {
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      font-size: 0.65rem;
+      color: var(--gold);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .clues-panel {
+      background: rgba(11, 16, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .clues-panel h4 {
+      color: var(--gold);
+      font-size: 0.92rem;
+      margin: 8px 0 6px;
+    }
+    .clue-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-bottom: 5px;
+      border: 1px solid transparent;
+    }
+    .clue-item.selected-clue {
+      background: rgba(245, 185, 66, 0.14);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* Akshara Tile Keyboard (For Crossword & Jumble) */
+    .tile-bank-label {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-bottom: 8px;
       text-align: center;
+      margin: 14px 0 8px;
     }
 
-    .answer-slots, .jumble-pool {
+    .tile-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      min-height: 62px;
+      gap: 8px;
       padding: 12px;
       border-radius: 14px;
-      margin-bottom: 16px;
-    }
-
-    .answer-slots {
-      background: rgba(11, 16, 33, 0.7);
-      border: 2px dashed #334480;
-    }
-
-    .jumble-pool {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(11, 16, 36, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      min-height: 62px;
     }
 
     .akshara-tile {
       font-family: 'Noto Sans Telugu', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      min-width: 54px;
-      height: 54px;
-      padding: 0 14px;
-      border-radius: 12px;
-      border: 2px solid #3a4d8f;
-      background: linear-gradient(180deg, #253469 0%, #19244b 100%);
-      color: #ffffff;
+      min-width: 50px;
+      height: 50px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 2px solid #3c5199;
+      background: linear-gradient(180deg, #243366 0%, #172145 100%);
+      color: #fff;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 0 #0d1329;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-      user-select: none;
+      transition: 0.12s;
     }
+    .akshara-tile:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-2px); }
+    .akshara-tile.placed { background: var(--gold); color: #090d1e; border-color: #ffe299; }
+    .akshara-tile.used { opacity: 0.25; pointer-events: none; }
 
-    .akshara-tile:hover:not(:disabled) {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-
-    .akshara-tile:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #0d1329;
-    }
-
-    .akshara-tile.placed {
-      background: linear-gradient(180deg, #f5b942 0%, #d9951e 100%);
-      color: #0b1021;
-      border-color: #ffe08a;
-      box-shadow: 0 4px 0 #8c5c08;
-    }
-
-    .akshara-tile.used {
-      opacity: 0.22;
-      cursor: default;
-      pointer-events: none;
-    }
-
-    .slot-placeholder {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
-      border: 1px dashed #3b4d8a;
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    /* Controls */
-    .controls-row {
+    .controls {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 14px;
     }
 
     .btn {
       padding: 10px 18px;
-      border-radius: 12px;
+      border-radius: 11px;
       font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
+      font-size: 0.9rem;
       border: none;
-      transition: 0.18s;
+      cursor: pointer;
     }
+    .btn-sec { background: #222f61; color: #fff; border: 1px solid #3a4f99; }
+    .btn-gold { background: var(--gold); color: #090d1e; }
+    .btn-teal { background: var(--teal); color: #052623; }
 
-    .btn-secondary {
-      background: #233061;
-      color: var(--text-main);
-      border: 1px solid #394c91;
-    }
-
-    .btn-secondary:hover {
-      background: #2e3f7d;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold) 0%, #e09619 100%);
-      color: #0b1021;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-teal {
-      background: var(--teal);
-      color: #062825;
-    }
-
-    /* Feedback Banner */
     .feedback {
       text-align: center;
       font-weight: 700;
-      margin-top: 14px;
-      min-height: 26px;
-      font-size: 0.98rem;
+      margin-top: 12px;
+      min-height: 24px;
+      font-size: 0.94rem;
     }
-
-    .feedback.success {
-      color: var(--teal);
-    }
-
-    .feedback.error {
-      color: var(--coral);
-    }
-
-    /* Main Level Quiz Options */
-    .options-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .option-btn {
-      background: var(--tile-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-family: 'Noto Sans Telugu', 'Poppins', sans-serif;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .option-btn:hover {
-      border-color: var(--gold);
-      background: var(--tile-hover);
-    }
+    .feedback.ok { color: var(--teal); }
+    .feedback.err { color: var(--coral); }
 
     /* Optional Post-Level Bonus Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 18, 0.84);
+      background: rgba(5, 8, 18, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
-      backdrop-filter: blur(5px);
+      z-index: 50;
+      backdrop-filter: blur(6px);
     }
-
-    .modal-card {
+    .modal-box {
       background: linear-gradient(180deg, #19244b 0%, #101730 100%);
       border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 24px;
+      border-radius: 20px;
+      padding: 22px;
       width: 100%;
       max-width: 540px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .bonus-pill {
-      background: var(--gold);
-      color: #0b1021;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-transform: uppercase;
     }
   </style>
 </head>
 <body>
+  <!-- Layered Cultural Akshara Background -->
+  <div class="bg-aksharas" aria-hidden="true">
+    <span>అ</span><span>క్ష</span><span>ర</span><span>మి</span><span>త్ర</span><span>తె</span>
+  </div>
+
   <div class="app-shell">
     <!-- Top Header -->
     <header class="topbar">
-      <div class="brand">
-        <span class="brand-title">అక్షర మోత • Akshara Motra</span>
-        <span class="brand-sub">Telugu Cinema & Word Play</span>
+      <div>
+        <div class="brand-title">అక్షర మిత్ర • Akshara Mitra</div>
+        <div class="brand-sub">తెలుగు పదకేళి & సినిమా క్రాస్‌వర్డ్ (Telugu Crossword)</div>
       </div>
-      <div class="topbar-right">
-        <div class="score-pill">⭐ <span id="totalScore">0</span></div>
-        <button id="menuBtn" class="btn-menu hidden" onclick="goHome()">⏸ Menu</button>
+      <div class="topbar-actions">
+        <div class="score-pill">⭐ <span id="scoreDisplay">0</span></div>
+        <button class="btn-nav" onclick="openGuide()">📖 Akshara Mitra Guide</button>
+        <button id="homeBtn" class="btn-nav hidden" onclick="showScreen('menuScreen')">⏸ Menu</button>
       </div>
     </header>
 
     <!-- 1. MAIN MENU SCREEN -->
-    <section id="homeScreen" class="card">
-      <div class="hero-text">
-        <h1>ఆట మొదలుపెడదామా?</h1>
-        <p>మీ ప్రోగ్రెస్ ఆటోమేటిక్‌గా సేవ్ అవుతుంది — ఎప్పుడైనా మోడ్ మార్చుకోవచ్చు.</p>
+    <section id="menuScreen" class="panel">
+      <div class="menu-hero">
+        <h1>అక్షర మిత్రకు స్వాగతం!</h1>
+        <p>మీ ఆట మధ్యలో ఆపి తిరిగి కొనసాగించవచ్చు (Pause & Resume Supported)</p>
       </div>
 
-      <div class="mode-grid">
-        <button class="mode-card" onclick="startMode('levels')">
+      <div class="menu-grid">
+        <button class="menu-btn-card" onclick="startCrosswordMode()">
           <div>
-            <h3>🎬 సినిమా & పద వినోదం (Levels)</h3>
-            <p>ప్రతి లెవెల్ పూర్తయ్యాక +50 పాయింట్ల ఆప్షనల్ "పద గజిబిజి" బోనస్ ఛాలెంజ్ వస్తుంది.</p>
+            <h3>🧩 తెలుగు క్రాస్‌వర్డ్ (Crossword Levels)</h3>
+            <p>అడ్డం & నిలువు ఆధారాలతో తెలుగు పదాల క్రాస్‌వర్డ్ పూర్తి చేయండి. ప్రతి లెవెల్ తర్వాత +50 పాయింట్ల ఆప్షనల్ "పద గజిబిజి" బోనస్ వస్తుంది.</p>
           </div>
-          <span id="levelsBadge" class="mode-badge">Level 1</span>
+          <span id="cwLevelBadge" class="pill-badge">Level 1</span>
         </button>
 
-        <button class="mode-card" onclick="startMode('jumble')">
+        <button class="menu-btn-card" onclick="startStandaloneJumble()">
           <div>
             <h3>🔀 పద గజిబిజి (Akshara Jumble Only)</h3>
-            <p>తారుమారైన తెలుగు అక్షరాలను సరిచేసి అసలు పదాన్ని కనిపెట్టండి. ప్రతి సరైన పదానికి +50 పాయింట్లు!</p>
+            <p>తారుమారైన తెలుగు అక్షరాలను సరిచేసి అసలు సినిమా లేదా తెలుగు పదాన్ని కనిపెట్టండి (+50 Points).</p>
           </div>
-          <span id="jumbleBadge" class="mode-badge gold">+50 Pts / Word</span>
+          <span class="pill-badge gold">Standalone • +50 Pts</span>
+        </button>
+
+        <button class="menu-btn-card" onclick="openGuide()">
+          <div>
+            <h3>📖 Akshara Mitra Guide (ఆట నియమాలు)</h3>
+            <p>క్రాస్‌వర్డ్ గ్రిడ్ ఎలా నింపాలి, అక్షర టైల్స్ ఎలా వాడాలి, మరియు +50 బోనస్ పాయింట్లు ఎలా పొందాలో తెలుసుకోండి.</p>
+          </div>
+          <span class="pill-badge">How to Play</span>
         </button>
       </div>
     </section>
 
-    <!-- 2. MAIN LEVEL MODE SCREEN -->
-    <section id="levelsScreen" class="card hidden">
-      <div class="category-bar">
-        <span id="levelTag" class="tag">Level 1</span>
-        <span style="font-size: 0.82rem; color: var(--text-muted);">+20 Points</span>
+    <!-- 2. AKSHARA MITRA GUIDE SCREEN -->
+    <section id="guideScreen" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="color:var(--gold);">📖 Akshara Mitra Guide — ఆట నియమాలు</h2>
+        <button class="btn btn-sec" onclick="showScreen('menuScreen')">⬅ Back to Menu</button>
       </div>
-      <div id="levelQuestion" class="clue-box"></div>
-      <div id="levelOptions" class="options-list"></div>
-      <div id="levelFeedback" class="feedback"></div>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <h4>1. తెలుగు క్రాస్‌వర్డ్ గ్రిడ్ (Crossword Puzzle)</h4>
+          <p>కుడివైపు ఉన్న <strong>అడ్డం (Across)</strong> లేదా <strong>నిలువు (Down)</strong> క్లూపై క్లిక్ చేయండి. కింద ఉన్న తెలుగు అక్షర టైల్స్ (Akshara Tiles) నొక్కి గ్రిడ్ గడులను నింపండి. గుణింతాలు & ఒత్తులు కలిసే ఒకే టైల్‌గా ఉంటాయి.</p>
+        </div>
+        <div class="guide-step">
+          <h4>2. ఆప్షనల్ +50 బోనస్ ఛాలెంజ్ (Post-Level Jumble)</h4>
+          <p>ప్రతి క్రాస్‌వర్డ్ లెవెల్ పూర్తయిన తర్వాత ఒక తారుమారైన (Gibberish/Jumbled) తెలుగు పదం పాప్-అప్ అవుతుంది. దాన్ని సాల్వ్ చేస్తే <strong>+50 అదనపు పాయింట్లు</strong> వస్తాయి — లేదా బలవంతం లేకుండా <strong>Skip → Next Level</strong> నొక్కవచ్చు.</p>
+        </div>
+        <div class="guide-step">
+          <h4>3. ప్రత్యేక పద గజిబిజి విభాగం (Standalone Jumble Category)</h4>
+          <p>కేవలం తారుమారైన పదాలను మాత్రమే ఆడాలనుకుంటే మెనూలో <strong>పద గజిబిజి (Akshara Jumble Only)</strong> ఎంచుకోండి. ప్రతి సరైన పదానికి +50 పాయింట్లు లభిస్తాయి.</p>
+        </div>
+        <div class="guide-step">
+          <h4>4. Pause & Resume (ఎప్పుడైనా మోడ్ మార్చుకోండి)</h4>
+          <p>పైన ఉన్న <strong>⏸ Menu</strong> బటన్ నొక్కితే మీ ప్రస్తుత క్రాస్‌వర్డ్ గ్రిడ్, స్కోరు, మరియు జంబుల్ ప్రోగ్రెస్ అలాగే భద్రంగా ఉంటాయి.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- 3. STANDALONE AKSHARA JUMBLE SCREEN -->
-    <section id="jumbleScreen" class="card hidden">
-      <div class="category-bar">
-        <span id="jumbleCategoryTag" class="tag">తెలుగు సినిమా</span>
-        <span style="font-size: 0.82rem; color: var(--gold); font-weight: 700;">+50 Points</span>
+    <!-- 3. MAIN CROSSWORD SCREEN -->
+    <section id="crosswordScreen" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span id="cwTitle" style="font-weight:700; color:var(--gold); font-size:1.05rem;">Level 1 — తెలుగు క్రాస్‌వర్డ్</span>
+        <span style="font-size:0.82rem; color:var(--teal);">క్రాస్‌వర్డ్ పూర్తి చేస్తే +100 Pts</span>
       </div>
 
-      <div id="jumbleClue" class="clue-box"></div>
-
-      <div class="slots-label">సరైన క్రమంలో అక్షరాలను అమర్చండి (Tap tiles below)</div>
-      <div id="standaloneSlots" class="answer-slots"></div>
-      <div id="standalonePool" class="jumble-pool"></div>
-
-      <div class="controls-row">
-        <button class="btn btn-secondary" onclick="standaloneGame.shufflePool()">🔀 Shuffle</button>
-        <button class="btn btn-secondary" onclick="standaloneGame.clearAnswer()">↩ Clear</button>
-        <button class="btn btn-primary" onclick="standaloneGame.checkAnswer()">✔ Check Word</button>
-        <button class="btn btn-secondary" onclick="nextStandaloneJumble()">Next ➡</button>
+      <div class="cw-layout">
+        <div id="cwGrid" class="cw-grid"></div>
+        <div class="clues-panel">
+          <h4>➡ అడ్డం (Across)</h4>
+          <div id="acrossClues"></div>
+          <h4>⬇ నిలువు (Down)</h4>
+          <div id="downClues"></div>
+        </div>
       </div>
 
-      <div id="standaloneFeedback" class="feedback"></div>
+      <div class="tile-bank-label">ఎంచుకున్న గడిలో అక్షరం ఉంచడానికి కింది టైల్ నొక్కండి (Tap a tile to fill selected cell)</div>
+      <div id="cwTileBank" class="tile-row"></div>
+
+      <div class="controls">
+        <button class="btn btn-sec" onclick="clearSelectedCell()">⌫ Clear Cell</button>
+        <button class="btn btn-sec" onclick="hintCrosswordCell()">💡 Hint (-10 Pts)</button>
+        <button class="btn btn-gold" onclick="checkCrossword()">✔ Check Crossword</button>
+      </div>
+      <div id="cwFeedback" class="feedback"></div>
+    </section>
+
+    <!-- 4. STANDALONE AKSHARA JUMBLE SCREEN -->
+    <section id="jumbleScreen" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span id="jCatTag" class="pill-badge">తెలుగు సినిమా</span>
+        <span style="color:var(--gold); font-weight:700; font-size:0.86rem;">+50 Points</span>
+      </div>
+      <div id="jClueBox" class="guide-step" style="margin-bottom:14px;"></div>
+
+      <div class="tile-bank-label">సరైన క్రమంలో అక్షరాలను అమర్చండి</div>
+      <div id="jSlots" class="tile-row" style="border-style:dashed; margin-bottom:12px;"></div>
+      <div id="jPool" class="tile-row"></div>
+
+      <div class="controls">
+        <button class="btn btn-sec" onclick="standaloneJumble.shuffle()">🔀 Shuffle</button>
+        <button class="btn btn-sec" onclick="standaloneJumble.clear()">↩ Clear</button>
+        <button class="btn btn-gold" onclick="standaloneJumble.check()">✔ Check (+50)</button>
+        <button class="btn btn-sec" onclick="nextStandaloneJumble()">Next ➡</button>
+      </div>
+      <div id="jFeedback" class="feedback"></div>
     </section>
   </div>
 
-  <!-- 4. OPTIONAL POST-LEVEL BONUS JUMBLE POP-UP -->
+  <!-- 5. OPTIONAL POST-LEVEL +50 JUMBLE BONUS MODAL -->
   <div id="bonusModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <span class="bonus-pill">🎁 Optional Bonus • +50 Points</span>
-        <span id="bonusCatTag" class="tag">పద గజిబిజి</span>
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span class="pill-badge gold">🎁 Optional Bonus • +50 Points</span>
+        <span id="bCatTag" class="pill-badge">పద గజిబిజి</span>
       </div>
-
-      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">
-        లెవెల్ పూర్తయింది! ఈ గజిబిజి పదాన్ని సాల్వ్ చేసి అదనంగా <strong>50 పాయింట్లు</strong> గెలుచుకోండి లేదా నేరుగా తర్వాతి లెవెల్‌కు వెళ్లండి.
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">
+        క్రాస్‌వర్డ్ లెవెల్ పూర్తయింది! ఈ గజిబిజి పదాన్ని సాల్వ్ చేసి <strong>+50 అదనపు పాయింట్లు</strong> పొందండి లేదా నేరుగా తర్వాతి లెవెల్‌కు వెళ్లండి.
       </p>
+      <div id="bClueBox" class="guide-step" style="margin-bottom:12px;"></div>
+      <div id="bSlots" class="tile-row" style="border-style:dashed; margin-bottom:10px;"></div>
+      <div id="bPool" class="tile-row"></div>
 
-      <div id="bonusClue" class="clue-box"></div>
-      <div id="bonusSlots" class="answer-slots"></div>
-      <div id="bonusPool" class="jumble-pool"></div>
-
-      <div class="controls-row">
-        <button class="btn btn-secondary" onclick="bonusGame.shufflePool()">🔀 Shuffle</button>
-        <button class="btn btn-secondary" onclick="bonusGame.clearAnswer()">↩ Clear</button>
-        <button class="btn btn-primary" onclick="bonusGame.checkAnswer()">✔ Solve (+50)</button>
-        <button class="btn btn-teal" onclick="skipBonusToNextLevel()">Skip → Next Level</button>
+      <div class="controls">
+        <button class="btn btn-sec" onclick="bonusJumble.shuffle()">🔀 Shuffle</button>
+        <button class="btn btn-sec" onclick="bonusJumble.clear()">↩ Clear</button>
+        <button class="btn btn-gold" onclick="bonusJumble.check()">✔ Solve (+50)</button>
+        <button class="btn btn-teal" onclick="skipBonus()">Skip → Next Level</button>
       </div>
-
-      <div id="bonusFeedback" class="feedback"></div>
+      <div id="bFeedback" class="feedback"></div>
     </div>
   </div>
 
   <script>
     // =========================================================
-    // 1. TELUGU GRAPHEME SPLITTER (Keeps Guninthalu & Vathulu Intact)
+    // 1. TELUGU AKSHARA SPLITTER (Preserves Guninthalu & Vathulu)
     // =========================================================
-    const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter
+    const seg = typeof Intl !== 'undefined' && Intl.Segmenter
       ? new Intl.Segmenter('te', { granularity: 'grapheme' })
       : null;
 
-    function splitTeluguAksharas(word) {
+    function splitAksharas(word) {
       const clean = word.trim();
-      if (segmenter) {
-        return Array.from(segmenter.segment(clean), s => s.segment).filter(ch => ch.trim() !== '');
+      if (seg) {
+        return Array.from(seg.segment(clean), s => s.segment).filter(c => c.trim() !== '');
       }
-      // Fallback regex for Telugu syllable clusters
-      const matches = clean.match(/[\u0C00-\u0C7F][\u0C3E-\u0C4D\u0C55-\u0C56\u0C01-\u0C03]*(?:\u0C4D[\u0C15-\u0C39][\u0C3E-\u0C4D\u0C55-\u0C56\u0C01-\u0C03]*)*/g);
-      return matches || clean.split('');
+      return clean.match(/[\u0C00-\u0C7F][\u0C3E-\u0C4D\u0C55-\u0C56\u0C01-\u0C03]*(?:\u0C4D[\u0C15-\u0C39][\u0C3E-\u0C4D\u0C55-\u0C56\u0C01-\u0C03]*)*/g) || clean.split('');
     }
 
-    function createScrambledTiles(aksharas) {
-      if (aksharas.length < 2) return [...aksharas];
-      const arr = [...aksharas];
-      let attempts = 0;
+    function scrambleAksharas(list) {
+      if (list.length < 2) return [...list];
+      const copy = [...list];
+      let tries = 0;
       do {
-        for (let i = arr.length - 1; i > 0; i--) {
+        for (let i = copy.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
+          [copy[i], copy[j]] = [copy[j], copy[i]];
         }
-        attempts++;
-      } while (arr.join('') === aksharas.join('') && attempts < 15);
-      return arr;
+        tries++;
+      } while (copy.join('') === list.join('') && tries < 15);
+      return copy;
     }
 
     // =========================================================
-    // 2. CURATED WORD & LEVEL BANKS
+    // 2. CROSSWORD LEVELS DATA (Akshara-Cell Grids)
     // =========================================================
-    const JUMBLE_BANK = [
-      { id: 'j1', category: 'తెలుగు సినిమా', word: 'పోకిరి', clue: 'మహేష్ బాబు బ్లాక్‌బస్టర్: "ఒక్కసారి కమిట్ అయితే నా మాట నేనే వినను"' },
-      { id: 'j2', category: 'తెలుగు సినిమా', word: 'మగధీర', clue: 'కాలభైరవ & మిత్రవింద పునర్జన్మల కథ' },
-      { id: 'j3', category: 'తెలుగు సినిమా', word: 'అతడు', clue: 'పార్థు & పూరి కల్ట్ క్లాసిక్ ఫ్యామిలీ థ్రిల్లర్' },
-      { id: 'j4', category: '90s నోస్టాల్జియా', word: 'చందమామ', clue: '90s పిల్లల ఇష్టమైన కథల పుస్తకం' },
-      { id: 'j5', category: 'తెలుగు సినిమా', word: 'బాహుబలి', clue: 'మాహిష్మతి సామ్రాజ్యపు వీరుడు' },
-      { id: 'j6', category: 'అందమైన తెలుగు పదం', word: 'సిరివెన్నెల', clue: 'చల్లని వెన్నెల / ప్రముఖ సినీ గేయ రచయిత పేరు' },
-      { id: 'j7', category: 'తెలుగు సినిమా', word: 'బొమ్మరిల్లు', clue: '"అంతా మీరే చేశారు నాన్నా..." ఎమోషనల్ క్లైమాక్స్ చిత్రం' },
-      { id: 'j8', category: '90s నోస్టాల్జియా', word: 'గోలీసోడా', clue: 'చిన్నప్పుడు వేసవి సెలవుల్లో తాగే తీపి సోడా' },
-      { id: 'j9', category: 'తెలుగు సినిమా', word: 'అలవైకుంఠపురములో', clue: 'బంటు & సామజవరగమన సూపర్ హిట్ చిత్రం' },
-      { id: 'j10', category: 'అందమైన తెలుగు పదం', word: 'మధురస్మృతి', clue: 'తీపి జ్ఞాపకం (Sweet Memory)' },
-      { id: 'j11', category: 'తెలుగు సినిమా', word: 'మాయాబజార్', clue: 'తెలుగు సినీ చరిత్రలో అజరామరమైన పౌరాణిక చిత్రం' },
-      { id: 'j12', category: '90s నోస్టాల్జియా', word: 'అష్టాచమ్మా', clue: 'చింతపిక్కలు లేదా గవ్వలతో ఆడే సంప్రదాయ ఆట' }
-    ];
-
-    const LEVELS_BANK = [
+    const CROSSWORD_LEVELS = [
       {
-        level: 1,
-        question: '"జగదేకవీరుడు అతిలోకసుందరి" చిత్రంలో చిరంజీవి పాత్ర పేరు ఏమిటి?',
-        options: ['రాజు', 'శంకర్', 'కృష్ణ', 'విజయ్'],
-        answer: 'రాజు'
+        title: 'Level 1 — తెలుగు సినిమా & 90s క్లాసిక్స్',
+        rows: 5,
+        cols: 5,
+        // Grid of Telugu syllables (null = black block)
+        solution: [
+          ['మ', 'గ', 'ధీ', 'ర', null],
+          [null, null, null, 'మ', null],
+          ['చం', 'ద', 'మా', 'మ', null],
+          [null, null, null, 'ణ', null],
+          [null, null, null, null, null]
+        ],
+        numbers: { '0,0': 1, '0,3': 2, '2,0': 3 },
+        clues: [
+          { num: 1, dir: 'across', row: 0, col: 0, len: 4, text: '1. కాలభైరవ & మిత్రవింద పునర్జన్మల చిత్రం (4 అక్షరాలు)' },
+          { num: 3, dir: 'across', row: 2, col: 0, len: 4, text: '3. 90s పిల్లల ఇష్టమైన కథల మాసపత్రిక (4 అక్షరాలు)' },
+          { num: 2, dir: 'down', row: 0, col: 3, len: 4, text: '2. బాపుతో కలిసి ఎన్నో అద్భుత చిత్రాలు అందించిన రచయిత (4 అక్షరాలు)' }
+        ]
       },
       {
-        level: 2,
-        question: '"నువ్వు నాకు నచ్చావ్" సినిమాలో వెంకటేష్ పాత్ర పేరు ఏంటి?',
-        options: ['వెంకీ', 'రామ్', 'కార్తీక్', 'బాలు'],
-        answer: 'వెంకీ'
-      },
-      {
-        level: 3,
-        question: 'తెలుగులో "చందమామ" మాసపత్రికను స్థాపించిన ప్రముఖులు ఎవరు?',
-        options: ['చక్రపాణి & నాగిరెడ్డి', 'బాపు & రమణ', 'విశ్వనాథ్', 'ఆత్రేయ'],
-        answer: 'చక్రపాణి & నాగిరెడ్డి'
-      },
-      {
-        level: 4,
-        question: '"ఆనంద్" చిత్రంలో "మంచి కాఫీ లాంటి సినిమా" అనే ట్యాగ్‌లైన్ దర్శకుడు ఎవరు?',
-        options: ['శేఖర్ కమ్ముల', 'త్రివిక్రమ్', 'రాజమౌళి', 'పూరి జగన్నాథ్'],
-        answer: 'శేఖర్ కమ్ముల'
-      },
-      {
-        level: 5,
-        question: '"శంకరాభరణం" చిత్రానికి సంగీతం అందించిన దిగ్గజ సంగీత దర్శకుడు ఎవరు?',
-        options: ['కె.వి. మహదేవన్', 'ఇళయరాజా', 'ఎం.ఎం. కీరవాణి', 'మణిశర్మ'],
-        answer: 'కె.వి. మహదేవన్'
+        title: 'Level 2 — మధురమైన తెలుగు పదాలు',
+        rows: 5,
+        cols: 5,
+        solution: [
+          ['బా', 'హు', 'బ', 'లి', null],
+          [null, null, null, 'ల', null],
+          ['సి', 'రి', 'వె', 'న్నె', 'ల'],
+          [null, null, null, 'య', null],
+          [null, null, null, 'ము', null]
+        ],
+        numbers: { '0,0': 1, '0,3': 2, '2,0': 3 },
+        clues: [
+          { num: 1, dir: 'across', row: 0, col: 0, len: 4, text: '1. మాహిష్మతి సామ్రాజ్యపు వీరుడు (4 అక్షరాలు)' },
+          { num: 3, dir: 'across', row: 2, col: 0, len: 5, text: '3. చల్లని వెన్నెల / ప్రముఖ సినీ గేయ రచయిత (5 అక్షరాలు)' },
+          { num: 2, dir: 'down', row: 0, col: 3, len: 5, text: '2. నివాస స్థలం / ఇల్లుకు మరో పేరు (5 అక్షరాలు)' }
+        ]
       }
     ];
 
     // =========================================================
-    // 3. APP STATE (With Pause & Resume Support)
+    // 3. JUMBLE (GIBBERISH) WORD BANK
+    // =========================================================
+    const JUMBLE_WORDS = [
+      { id: 'w1', cat: 'తెలుగు సినిమా', word: 'పోకిరి', clue: 'మహేష్ బాబు బ్లాక్‌బస్టర్: "ఒక్కసారి కమిట్ అయితే..."' },
+      { id: 'w2', cat: 'తెలుగు సినిమా', word: 'అతడు', clue: 'పార్థు & పూరి కల్ట్ క్లాసిక్ ఫ్యామిలీ థ్రిల్లర్' },
+      { id: 'w3', cat: '90s నోస్టాల్జియా', word: 'గోలీసోడా', clue: 'వేసవి సెలవుల్లో తాగే తీపి గాజు సీసా సోడా' },
+      { id: 'w4', cat: 'తెలుగు సినిమా', word: 'బొమ్మరిల్లు', clue: '"అంతా మీరే చేశారు నాన్నా..." ఎమోషనల్ క్లైమాక్స్ చిత్రం' },
+      { id: 'w5', cat: 'తెలుగు సినిమా', word: 'మాయాబజార్', clue: 'తెలుగు సినీ చరిత్రలో అజరామరమైన పౌరాణిక చిత్రం' },
+      { id: 'w6', cat: '90s నోస్టాల్జియా', word: 'అష్టాచమ్మా', clue: 'గవ్వలు లేదా చింతపిక్కలతో ఆడే సంప్రదాయ ఆట' }
+    ];
+
+    // =========================================================
+    // 4. STATE & NAVIGATION (Pause & Resume)
     // =========================================================
     const state = {
       score: 0,
-      currentLevelIdx: 0,
-      standaloneIdx: 0,
-      usedBonusIds: new Set(),
-      activeMode: 'home'
+      cwLevelIdx: 0,
+      cwUserGrid: null,
+      selectedCell: null, // { r, c }
+      activeDir: 'across',
+      cwSolved: false,
+      jIdx: 0,
+      usedBonusIds: new Set()
     };
 
-    function updateScoreUI(delta = 0) {
-      state.score += delta;
-      document.getElementById('totalScore').textContent = state.score;
-      document.getElementById('levelsBadge').textContent = `Level ${(state.currentLevelIdx % LEVELS_BANK.length) + 1}`;
+    function addScore(pts) {
+      state.score += pts;
+      document.getElementById('scoreDisplay').textContent = state.score;
+      document.getElementById('cwLevelBadge').textContent = `Level ${(state.cwLevelIdx % CROSSWORD_LEVELS.length) + 1}`;
     }
 
-    function goHome() {
-      state.activeMode = 'home';
-      document.getElementById('homeScreen').classList.remove('hidden');
-      document.getElementById('levelsScreen').classList.add('hidden');
-      document.getElementById('jumbleScreen').classList.add('hidden');
+    function showScreen(id) {
+      ['menuScreen', 'guideScreen', 'crosswordScreen', 'jumbleScreen'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
       document.getElementById('bonusModal').classList.add('hidden');
-      document.getElementById('menuBtn').classList.add('hidden');
-      updateScoreUI(0);
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById('homeBtn').classList.toggle('hidden', id === 'menuScreen');
     }
 
-    function startMode(mode) {
-      state.activeMode = mode;
-      document.getElementById('homeScreen').classList.add('hidden');
-      document.getElementById('menuBtn').classList.remove('hidden');
+    function openGuide() {
+      showScreen('guideScreen');
+    }
 
-      if (mode === 'levels') {
-        document.getElementById('levelsScreen').classList.remove('hidden');
-        document.getElementById('jumbleScreen').classList.add('hidden');
-        renderLevel();
-      } else if (mode === 'jumble') {
-        document.getElementById('jumbleScreen').classList.remove('hidden');
-        document.getElementById('levelsScreen').classList.add('hidden');
-        if (!standaloneGame.currentItem) {
-          loadStandaloneJumble();
+    // =========================================================
+    // 5. CROSSWORD ENGINE
+    // =========================================================
+    function startCrosswordMode() {
+      showScreen('crosswordScreen');
+      const lvl = CROSSWORD_LEVELS[state.cwLevelIdx % CROSSWORD_LEVELS.length];
+      if (!state.cwUserGrid) {
+        initCrosswordLevel(lvl);
+      } else {
+        renderCrossword(lvl);
+      }
+    }
+
+    function initCrosswordLevel(lvl) {
+      state.cwSolved = false;
+      state.cwUserGrid = lvl.solution.map(row => row.map(cell => (cell ? '' : null)));
+      // Select first available cell
+      outer: for (let r = 0; r < lvl.rows; r++) {
+        for (let c = 0; c < lvl.cols; c++) {
+          if (lvl.solution[r][c]) {
+            state.selectedCell = { r, c };
+            break outer;
+          }
         }
       }
+      document.getElementById('cwFeedback').textContent = '';
+      renderCrossword(lvl);
+    }
+
+    function renderCrossword(lvl) {
+      document.getElementById('cwTitle').textContent = lvl.title;
+      const gridEl = document.getElementById('cwGrid');
+      gridEl.style.gridTemplateColumns = `repeat(${lvl.cols}, 52px)`;
+      gridEl.innerHTML = '';
+
+      for (let r = 0; r < lvl.rows; r++) {
+        for (let c = 0; c < lvl.cols; c++) {
+          const sol = lvl.solution[r][c];
+          const cellDiv = document.createElement('div');
+          if (!sol) {
+            cellDiv.className = 'cw-cell block';
+          } else {
+            const isSel = state.selectedCell && state.selectedCell.r === r && state.selectedCell.c === c;
+            cellDiv.className = `cw-cell active-cell ${isSel ? 'selected' : ''} ${state.cwSolved ? 'solved-cell' : ''}`;
+            const num = lvl.numbers[`${r},${c}`];
+            if (num) {
+              const span = document.createElement('span');
+              span.className = 'cell-num';
+              span.textContent = num;
+              cellDiv.appendChild(span);
+            }
+            const valSpan = document.createElement('span');
+            valSpan.textContent = state.cwUserGrid[r][c] || '';
+            cellDiv.appendChild(valSpan);
+            cellDiv.onclick = () => {
+              state.selectedCell = { r, c };
+              renderCrossword(lvl);
+            };
+          }
+          gridEl.appendChild(cellDiv);
+        }
+      }
+
+      // Render Clues
+      const acrossEl = document.getElementById('acrossClues');
+      const downEl = document.getElementById('downClues');
+      acrossEl.innerHTML = '';
+      downEl.innerHTML = '';
+
+      lvl.clues.forEach(clue => {
+        const div = document.createElement('div');
+        div.className = 'clue-item';
+        div.textContent = clue.text;
+        div.onclick = () => {
+          state.activeDir = clue.dir;
+          state.selectedCell = { r: clue.row, c: clue.col };
+          renderCrossword(lvl);
+        };
+        (clue.dir === 'across' ? acrossEl : downEl).appendChild(div);
+      });
+
+      // Render Scrambled Akshara Tile Bank for this Crossword
+      const allTiles = [];
+      lvl.solution.forEach(row => row.forEach(cell => { if (cell) allTiles.push(cell); }));
+      // Deterministic mix per level so tiles don't jump while typing
+      const bankEl = document.getElementById('cwTileBank');
+      bankEl.innerHTML = '';
+      const sortedBank = [...allTiles].sort();
+      sortedBank.forEach(akshara => {
+        const btn = document.createElement('button');
+        btn.className = 'akshara-tile';
+        btn.textContent = akshara;
+        btn.onclick = () => placeAksharaInCell(akshara);
+        bankEl.appendChild(btn);
+      });
+    }
+
+    function placeAksharaInCell(akshara) {
+      if (state.cwSolved || !state.selectedCell) return;
+      const lvl = CROSSWORD_LEVELS[state.cwLevelIdx % CROSSWORD_LEVELS.length];
+      const { r, c } = state.selectedCell;
+      state.cwUserGrid[r][c] = akshara;
+
+      // Advance cursor automatically along active direction
+      if (state.activeDir === 'across' && c + 1 < lvl.cols && lvl.solution[r][c + 1]) {
+        state.selectedCell = { r, c: c + 1 };
+      } else if (state.activeDir === 'down' && r + 1 < lvl.rows && lvl.solution[r + 1][c]) {
+        state.selectedCell = { r: r + 1, c };
+      }
+      renderCrossword(lvl);
+    }
+
+    function clearSelectedCell() {
+      if (state.cwSolved || !state.selectedCell) return;
+      const lvl = CROSSWORD_LEVELS[state.cwLevelIdx % CROSSWORD_LEVELS.length];
+      const { r, c } = state.selectedCell;
+      state.cwUserGrid[r][c] = '';
+      renderCrossword(lvl);
+    }
+
+    function hintCrosswordCell() {
+      if (state.cwSolved || !state.selectedCell) return;
+      const lvl = CROSSWORD_LEVELS[state.cwLevelIdx % CROSSWORD_LEVELS.length];
+      const { r, c } = state.selectedCell;
+      state.cwUserGrid[r][c] = lvl.solution[r][c];
+      addScore(-10);
+      renderCrossword(lvl);
+    }
+
+    function checkCrossword() {
+      if (state.cwSolved) return;
+      const lvl = CROSSWORD_LEVELS[state.cwLevelIdx % CROSSWORD_LEVELS.length];
+      let allMatch = true;
+      for (let r = 0; r < lvl.rows; r++) {
+        for (let c = 0; c < lvl.cols; c++) {
+          if (lvl.solution[r][c] && state.cwUserGrid[r][c] !== lvl.solution[r][c]) {
+            allMatch = false;
+          }
+        }
+      }
+
+      const fb = document.getElementById('cwFeedback');
+      if (allMatch) {
+        state.cwSolved = true;
+        addScore(100);
+        fb.textContent = '🎉 అద్భుతం! క్రాస్‌వర్డ్ పూర్తయింది! (+100 Points)';
+        fb.className = 'feedback ok';
+        renderCrossword(lvl);
+        setTimeout(() => openOptionalBonusModal(), 900);
+      } else {
+        fb.textContent = 'కొన్ని గడులు ఇంకా సరిపోలలేదు — మళ్లీ పరిశీలించండి!';
+        fb.className = 'feedback err';
+      }
     }
 
     // =========================================================
-    // 4. REUSABLE AKSHARA JUMBLE ENGINE
+    // 6. AKSHARA JUMBLE CONTROLLER (Standalone + Bonus Modal)
     // =========================================================
-    class JumbleController {
-      constructor({ slotsElId, poolElId, feedbackElId, onSolved }) {
-        this.slotsEl = document.getElementById(slotsElId);
-        this.poolEl = document.getElementById(poolElId);
-        this.feedbackEl = document.getElementById(feedbackElId);
-        this.onSolved = onSolved;
-        this.currentItem = null;
-        this.targetAksharas = [];
-        this.poolTiles = []; // { id, text, used }
-        this.placedTiles = []; // array of poolTile objects
-        this.solved = false;
+    class AksharaJumble {
+      constructor({ slotsId, poolId, fbId, onWin }) {
+        this.slotsEl = document.getElementById(slotsId);
+        this.poolEl = document.getElementById(poolId);
+        this.fbEl = document.getElementById(fbId);
+        this.onWin = onWin;
+        this.target = [];
+        this.pool = [];
+        this.placed = [];
+        this.done = false;
       }
 
-      loadWord(item) {
-        this.currentItem = item;
-        this.targetAksharas = splitTeluguAksharas(item.word);
-        const scrambled = createScrambledTiles(this.targetAksharas);
-        this.poolTiles = scrambled.map((text, idx) => ({ id: idx, text, used: false }));
-        this.placedTiles = [];
-        this.solved = false;
-        this.feedbackEl.textContent = '';
-        this.feedbackEl.className = 'feedback';
+      load(item) {
+        this.target = splitAksharas(item.word);
+        this.pool = scrambleAksharas(this.target).map((text, idx) => ({ id: idx, text, used: false }));
+        this.placed = [];
+        this.done = false;
+        this.fbEl.textContent = '';
         this.render();
       }
 
-      pickTile(tileId) {
-        if (this.solved) return;
-        const tile = this.poolTiles.find(t => t.id === tileId);
+      pick(id) {
+        if (this.done) return;
+        const tile = this.pool.find(t => t.id === id);
         if (!tile || tile.used) return;
         tile.used = true;
-        this.placedTiles.push(tile);
-        this.feedbackEl.textContent = '';
+        this.placed.push(tile);
         this.render();
-
-        // Auto-check when all slots are filled
-        if (this.placedTiles.length === this.targetAksharas.length) {
-          this.checkAnswer();
-        }
+        if (this.placed.length === this.target.length) this.check();
       }
 
-      removePlacedAt(slotIndex) {
-        if (this.solved) return;
-        const removed = this.placedTiles.splice(slotIndex, 1)[0];
-        if (removed) {
-          removed.used = false;
-          this.feedbackEl.textContent = '';
-          this.render();
-        }
-      }
-
-      clearAnswer() {
-        if (this.solved) return;
-        this.placedTiles.forEach(t => (t.used = false));
-        this.placedTiles = [];
-        this.feedbackEl.textContent = '';
+      unpick(idx) {
+        if (this.done) return;
+        const [removed] = this.placed.splice(idx, 1);
+        if (removed) removed.used = false;
+        this.fbEl.textContent = '';
         this.render();
       }
 
-      shufflePool() {
-        if (this.solved) return;
-        for (let i = this.poolTiles.length - 1; i > 0; i--) {
+      clear() {
+        if (this.done) return;
+        this.placed.forEach(t => (t.used = false));
+        this.placed = [];
+        this.fbEl.textContent = '';
+        this.render();
+      }
+
+      shuffle() {
+        if (this.done) return;
+        for (let i = this.pool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [this.poolTiles[i], this.poolTiles[j]] = [this.poolTiles[j], this.poolTiles[i]];
+          [this.pool[i], this.pool[j]] = [this.pool[j], this.pool[i]];
         }
         this.render();
       }
 
-      checkAnswer() {
-        if (this.solved) return;
-        const formed = this.placedTiles.map(t => t.text).join('');
-        const expected = this.targetAksharas.join('');
-
-        if (formed === expected) {
-          this.solved = true;
-          this.feedbackEl.textContent = `🎉 అద్భుతం! "${expected}" సరైన సమాధానం! (+50 Points)`;
-          this.feedbackEl.className = 'feedback success';
-          updateScoreUI(50);
-          if (this.onSolved) this.onSolved(this.currentItem);
-        } else if (this.placedTiles.length < this.targetAksharas.length) {
-          this.feedbackEl.textContent = 'అన్ని అక్షరాలను అమర్చండి!';
-          this.feedbackEl.className = 'feedback error';
-        } else {
-          this.feedbackEl.textContent = 'సరైన క్రమం కాదు — మళ్లీ ప్రయత్నించండి!';
-          this.feedbackEl.className = 'feedback error';
+      check() {
+        if (this.done) return;
+        const attempt = this.placed.map(t => t.text).join('');
+        const expected = this.target.join('');
+        if (attempt === expected) {
+          this.done = true;
+          addScore(50);
+          this.fbEl.textContent = `🎉 సరైన పదం "${expected}"! (+50 Points)`;
+          this.fbEl.className = 'feedback ok';
+          if (this.onWin) this.onWin();
+        } else if (this.placed.length === this.target.length) {
+          this.fbEl.textContent = 'సరైన క్రమం కాదు — మళ్లీ ప్రయత్నించండి!';
+          this.fbEl.className = 'feedback err';
         }
       }
 
       render() {
-        // Render Answer Slots
         this.slotsEl.innerHTML = '';
-        for (let i = 0; i < this.targetAksharas.length; i++) {
-          const placed = this.placedTiles[i];
-          if (placed) {
-            const btn = document.createElement('button');
-            btn.className = 'akshara-tile placed';
-            btn.textContent = placed.text;
-            btn.title = 'Tap to remove';
-            btn.onclick = () => this.removePlacedAt(i);
-            this.slotsEl.appendChild(btn);
-          } else {
-            const empty = document.createElement('div');
-            empty.className = 'slot-placeholder';
-            this.slotsEl.appendChild(empty);
-          }
+        for (let i = 0; i < this.target.length; i++) {
+          const item = this.placed[i];
+          const btn = document.createElement('button');
+          btn.className = item ? 'akshara-tile placed' : 'akshara-tile';
+          btn.style.opacity = item ? '1' : '0.25';
+          btn.textContent = item ? item.text : '?';
+          if (item) btn.onclick = () => this.unpick(i);
+          this.slotsEl.appendChild(btn);
         }
 
-        // Render Scrambled Pool
         this.poolEl.innerHTML = '';
-        this.poolTiles.forEach(tile => {
+        this.pool.forEach(t => {
           const btn = document.createElement('button');
-          btn.className = `akshara-tile ${tile.used ? 'used' : ''}`;
-          btn.textContent = tile.text;
-          btn.disabled = tile.used;
-          btn.onclick = () => this.pickTile(tile.id);
+          btn.className = `akshara-tile ${t.used ? 'used' : ''}`;
+          btn.textContent = t.text;
+          btn.disabled = t.used;
+          btn.onclick = () => this.pick(t.id);
           this.poolEl.appendChild(btn);
         });
       }
     }
 
-    // =========================================================
-    // 5. STANDALONE JUMBLE CATEGORY LOGIC
-    // =========================================================
-    const standaloneGame = new JumbleController({
-      slotsElId: 'standaloneSlots',
-      poolElId: 'standalonePool',
-      feedbackElId: 'standaloneFeedback',
-      onSolved: () => {
-        setTimeout(() => nextStandaloneJumble(), 1300);
-      }
+    // Standalone Mode Instance
+    const standaloneJumble = new AksharaJumble({
+      slotsId: 'jSlots',
+      poolId: 'jPool',
+      fbId: 'jFeedback',
+      onWin: () => setTimeout(() => nextStandaloneJumble(), 1300)
     });
 
-    function loadStandaloneJumble() {
-      const item = JUMBLE_BANK[state.standaloneIdx % JUMBLE_BANK.length];
-      document.getElementById('jumbleCategoryTag').textContent = item.category;
-      document.getElementById('jumbleClue').textContent = `క్లూ: ${item.clue}`;
-      standaloneGame.loadWord(item);
+    function startStandaloneJumble() {
+      showScreen('jumbleScreen');
+      if (standaloneJumble.target.length === 0) loadStandaloneWord();
+    }
+
+    function loadStandaloneWord() {
+      const item = JUMBLE_WORDS[state.jIdx % JUMBLE_WORDS.length];
+      document.getElementById('jCatTag').textContent = item.cat;
+      document.getElementById('jClueBox').innerHTML = `<h4>క్లూ (Clue):</h4><p>${item.clue}</p>`;
+      standaloneJumble.load(item);
     }
 
     function nextStandaloneJumble() {
-      state.standaloneIdx++;
-      loadStandaloneJumble();
+      state.jIdx++;
+      loadStandaloneWord();
     }
 
-    // =========================================================
-    // 6. MAIN LEVEL MODE + OPTIONAL POST-LEVEL BONUS POP-UP
-    // =========================================================
-    const bonusGame = new JumbleController({
-      slotsElId: 'bonusSlots',
-      poolElId: 'bonusPool',
-      feedbackElId: 'bonusFeedback',
-      onSolved: () => {
-        setTimeout(() => {
-          document.getElementById('bonusModal').classList.add('hidden');
-          advanceToNextLevel();
-        }, 1400);
-      }
+    // Post-Level Bonus Modal Instance
+    const bonusJumble = new AksharaJumble({
+      slotsId: 'bSlots',
+      poolId: 'bPool',
+      fbId: 'bFeedback',
+      onWin: () => setTimeout(() => finishBonusAndAdvance(), 1300)
     });
 
-    function renderLevel() {
-      const lvl = LEVELS_BANK[state.currentLevelIdx % LEVELS_BANK.length];
-      document.getElementById('levelTag').textContent = `Level ${state.currentLevelIdx + 1}`;
-      document.getElementById('levelQuestion').textContent = lvl.question;
-      const feedback = document.getElementById('levelFeedback');
-      feedback.textContent = '';
-      feedback.className = 'feedback';
-
-      const optionsDiv = document.getElementById('levelOptions');
-      optionsDiv.innerHTML = '';
-      lvl.options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.textContent = opt;
-        btn.onclick = () => handleLevelAnswer(opt, lvl.answer);
-        optionsDiv.appendChild(btn);
-      });
-    }
-
-    function handleLevelAnswer(selected, correct) {
-      const feedback = document.getElementById('levelFeedback');
-      if (selected === correct) {
-        feedback.textContent = '✅ సరైన సమాధానం! (+20 Points)';
-        feedback.className = 'feedback success';
-        updateScoreUI(20);
-        setTimeout(() => triggerOptionalBonusJumble(), 750);
-      } else {
-        feedback.textContent = '❌ తప్పు సమాధానం — మళ్లీ ప్రయత్నించండి!';
-        feedback.className = 'feedback error';
-      }
-    }
-
-    function triggerOptionalBonusJumble() {
-      // Pick an unseen random word from JUMBLE_BANK
-      let unseen = JUMBLE_BANK.filter(item => !state.usedBonusIds.has(item.id));
+    function openOptionalBonusModal() {
+      let unseen = JUMBLE_WORDS.filter(w => !state.usedBonusIds.has(w.id));
       if (unseen.length === 0) {
         state.usedBonusIds.clear();
-        unseen = JUMBLE_BANK;
+        unseen = JUMBLE_WORDS;
       }
-      const randomItem = unseen[Math.floor(Math.random() * unseen.length)];
-      state.usedBonusIds.add(randomItem.id);
+      const chosen = unseen[Math.floor(Math.random() * unseen.length)];
+      state.usedBonusIds.add(chosen.id);
 
-      document.getElementById('bonusCatTag').textContent = randomItem.category;
-      document.getElementById('bonusClue').textContent = `క్లూ: ${randomItem.clue}`;
-      bonusGame.loadWord(randomItem);
+      document.getElementById('bCatTag').textContent = chosen.cat;
+      document.getElementById('bClueBox').innerHTML = `<h4>క్లూ (Clue):</h4><p>${chosen.clue}</p>`;
+      bonusJumble.load(chosen);
       document.getElementById('bonusModal').classList.remove('hidden');
     }
 
-    function skipBonusToNextLevel() {
-      document.getElementById('bonusModal').classList.add('hidden');
-      advanceToNextLevel();
+    function skipBonus() {
+      finishBonusAndAdvance();
     }
 
-    function advanceToNextLevel() {
-      state.currentLevelIdx++;
-      updateScoreUI(0);
-      renderLevel();
+    function finishBonusAndAdvance() {
+      document.getElementById('bonusModal').classList.add('hidden');
+      state.cwLevelIdx++;
+      state.cwUserGrid = null;
+      addScore(0);
+      startCrosswordMode();
     }
   </script>
 </body>
