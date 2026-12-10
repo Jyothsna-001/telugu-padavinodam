@@ -345,33 +345,55 @@
       font-family: 'Poppins', sans-serif;
     }
 
-    /* Active Clue Card + Hint Button */
-    .active-clue-card {
-      background: rgba(11, 16, 36, 0.85);
+    /* All Clues Shown Together Card + Hint Button */
+    .all-clues-card {
+      background: rgba(11, 16, 36, 0.88);
       border: 1px solid rgba(245, 185, 66, 0.3);
       border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
+    }
+    .clues-list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .clue-row-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(23, 33, 69, 0.55);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .clue-row-item.selected-clue-row {
+      border-color: var(--gold);
+      background: rgba(245, 185, 66, 0.14);
     }
     .clue-dir-tag {
       display: inline-block;
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.22);
       color: #6ee7b7;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 2px 9px;
       border-radius: 6px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
+    }
+    .clue-dir-tag.down-tag {
+      background: rgba(245, 185, 66, 0.22);
+      color: #fde68a;
     }
     .clue-text-main {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: #f8fafc;
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.42;
     }
     .btn-hint-box {
       background: rgba(245, 185, 66, 0.16);
@@ -549,7 +571,7 @@
   </div>
 
   <div class="app-shell">
-    <!-- TOP BAR (Includes Permanent Mute / Unmute Toggle!) -->
+    <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand-wrap">
         <svg id="perchedParrot" class="perched-parrot" viewBox="0 0 200 160" title="అక్షర మిత్ర" onclick="parrotSpeak(currentParrotLine)">
@@ -579,7 +601,7 @@
 
     <!-- AKSHARA MITRA PARROT VOICE BANNER -->
     <div class="parrot-banner">
-      <div>🦜 <strong>అక్షర మిత్ర:</strong> <span id="parrotText">స్థాయి 1: సంఖ్య (1) లేదా (2) నొక్కి సూచన వినండి.</span></div>
+      <div>🦜 <strong>అక్షర మిత్ర:</strong> <span id="parrotText">స్థాయి 1: అడ్డం (1) మరియు నిలువు (2) సూచనలు చూడండి.</span></div>
       <div style="display:flex; gap:6px; flex-shrink:0;">
         <button id="bannerListenBtn" class="btn btn-sec" style="padding:5px 10px; font-size:0.78rem;" onclick="parrotSpeak(currentParrotLine)">🔊 విను</button>
         <button id="bannerMuteBtn" class="btn btn-sec" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleSpeaker()">🔇 Mute</button>
@@ -652,8 +674,8 @@
           <p>పైనున్న <strong>🔊 వాయిస్ ఆన్ / 🔇 Mute</strong> బటన్ ద్వారా ఎప్పుడైనా చిలుకమ్మ వాయిస్‌ను ఆఫ్ చేసి మీ అంతట మీరే ప్రశాంతంగా చదువుతూ ఆడుకోవచ్చు.</p>
         </div>
         <div class="guide-item">
-          <h4>2. నాలుగు క్రాస్‌వర్డ్ విభాగాలు (+80 Points)</h4>
-          <p><strong>సాధారణ పదాలు</strong>, <strong>పద్య రత్నాలు</strong>, <strong>సామెతలు</strong>, మరియు <strong>తెలుగు సినిమా</strong> విభాగాల్లో <strong>1. అడ్డం</strong> లేదా <strong>2. నిలువు</strong> గడులను ఎంచుకుని అక్షరాలు నింపండి. మీరే పూర్తి చేస్తే <strong>+80 పాయింట్లు</strong> లభిస్తాయి.</p>
+          <h4>2. అడ్డం (1) & నిలువు (2) సూచనలు ఒకేసారి</h4>
+          <p>క్రాస్‌వర్డ్ గ్రిడ్ కింద <strong>అడ్డం (1)</strong> మరియు <strong>నిలువు (2)</strong> రెండు సూచనలూ ఒకేసారి కనిపిస్తాయి. ఏ సూచనపై క్లిక్ చేసినా ఆ పదం హైలైట్ అవుతుంది.</p>
         </div>
         <div class="guide-item">
           <h4>3. 2 Hints పూర్తయ్యాకే Skip & Reveal ఆప్షన్లు తెరుచుకుంటాయి</h4>
@@ -663,18 +685,14 @@
           </p>
         </div>
         <div class="guide-item">
-          <h4>4. ఎప్పుడైనా 🏠 Main Menu కి వెళ్లండి (ప్రోగ్రెస్ సేవ్ అవుతుంది)</h4>
-          <p>పైనున్న <strong>🏠 Main Menu</strong> బటన్ నొక్కితే మీ ప్రస్తుత స్థాయి, గ్రిడ్‌లో నింపిన అక్షరాలు, మరియు స్కోరు అలాగే భద్రంగా ఉంటాయి.</p>
-        </div>
-        <div class="guide-item">
-          <h4>5. పద గజిబిజి (+50 Pts) & ప్రతి 5 స్థాయిలకు కవి పరిచయం (+30 Pts)</h4>
-          <p>పద గజిబిజిలో మొదట క్లూ ఉండదు (అవసరమైతే Hint కొనవచ్చు). ప్రతి 5 స్థాయిలు పూర్తయ్యాక మహాకవి పరిచయం మరియు <strong>+30 బోనస్ పాయింట్లు</strong> అందుతాయి.</p>
+          <h4>4. ఎప్పుడైనా 🏠 Main Menu కి వెళ్లండి & ప్రతి 5 స్థాయిలకు కవి పరిచయం</h4>
+          <p><strong>🏠 Main Menu</strong> నొక్కినప్పుడు మీ స్థాయి, గ్రిడ్ మరియు స్కోరు సేవ్ అవుతాయి. ప్రతి 5 స్థాయిలకు కవి పరిచయం (<strong>+30 Pts</strong>) మరియు ప్రతి స్థాయి తర్వాత ఆప్షనల్ +50 గజిబిజి బోనస్ వస్తుంది.</p>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         4. CROSSWORD SCREEN
+         4. CROSSWORD SCREEN (Both Addam & Niluvu Clues Shown Together!)
          ========================================================= -->
     <section id="crosswordScreen" class="panel hidden">
       <div class="cat-tabs">
@@ -693,10 +711,17 @@
         <div id="cwBoardBox" class="cw-board-box"></div>
       </div>
 
-      <div class="active-clue-card">
-        <div>
-          <span id="activeClueBadge" class="clue-dir-tag">అడ్డం (1)</span>
-          <div id="activeClueText" class="clue-text-main"></div>
+      <!-- BOTH ADDAM (1) & NILUVU (2) CLUES SHOWN TOGETHER -->
+      <div class="all-clues-card">
+        <div class="clues-list-stack">
+          <div id="acrossClueRow" class="clue-row-item selected-clue-row" onclick="selectDirection('across')">
+            <span class="clue-dir-tag">అడ్డం (1)</span>
+            <div id="acrossClueText" class="clue-text-main"></div>
+          </div>
+          <div id="downClueRow" class="clue-row-item" onclick="selectDirection('down')">
+            <span class="clue-dir-tag down-tag">నిలువు (2)</span>
+            <div id="downClueText" class="clue-text-main"></div>
+          </div>
         </div>
         <button id="cwHintBtn" class="btn-hint-box" onclick="buyCwHint()">
           💡 సహాయం (0/2)<br/><span style="font-size:0.72rem; color:var(--gold);">(-15 పాయింట్లు)</span>
@@ -784,7 +809,7 @@
     // 1. AKSHARA MITRA PARROT VOICE ENGINE + FULL MUTE SYNC
     // =========================================================
     let speakerEnabled = true;
-    let currentParrotLine = 'స్థాయి 1: సంఖ్య (1) లేదా (2) నొక్కి సూచన వినండి.';
+    let currentParrotLine = 'స్థాయి 1: అడ్డం (1) మరియు నిలువు (2) సూచనలు చూడండి.';
 
     function playChime() {
       if (!speakerEnabled) return;
@@ -841,7 +866,7 @@
       } else {
         if (topBtn) { topBtn.textContent = '🔇 వాయిస్ మ్యూట్'; topBtn.classList.add('muted'); }
         if (bottomBtn) { bottomBtn.textContent = '🔇 వాయిస్ ఆఫ్'; bottomBtn.classList.add('muted'); }
-        if (bannerMuteBtn) { bannerMuteBtn.textContent = '🔊 Unmute'; bannerMuteBtn.classList.add('muted'); }
+        if (bannerMuteBtn) { bannerMuteBtn.textContent = '🔊 Unmute'; bannerMuteBtn.classList.remove('muted'); }
         if (bannerListenBtn) bannerListenBtn.disabled = true;
       }
     }
@@ -1159,7 +1184,7 @@
     }
 
     // =========================================================
-    // 5. INTERSECTING CROSSWORD ENGINE
+    // 5. INTERSECTING CROSSWORD ENGINE (Both Clues Shown Together)
     // =========================================================
     function openCrosswordCategory(catKey) {
       state.activeCwCat = catKey;
@@ -1174,6 +1199,9 @@
       const lvl = catObj.levels[lvlIdx];
       updateScore(0);
 
+      document.getElementById('acrossClueText').textContent = lvl.across.clue;
+      document.getElementById('downClueText').textContent = lvl.down.clue;
+
       if (!state.cwSavedBoards[catKey]) {
         initCrosswordBoard(catKey, lvl);
       } else {
@@ -1182,7 +1210,7 @@
         document.getElementById('cwFeedback').textContent = '';
         selectDirection('across', false);
       }
-      parrotSpeak(`స్థాయి ${lvlIdx + 1}: సంఖ్య (1) లేదా (2) నొక్కి సూచన వినండి.`);
+      parrotSpeak(`స్థాయి ${lvlIdx + 1}: అడ్డం 1 మరియు నిలువు 2 సూచనలు చూడండి.`);
     }
 
     function initCrosswordBoard(catKey, lvl) {
@@ -1202,12 +1230,11 @@
 
       document.getElementById('dirAcrossBtn').classList.toggle('active', dir === 'across');
       document.getElementById('dirDownBtn').classList.toggle('active', dir === 'down');
+      document.getElementById('acrossClueRow').classList.toggle('selected-clue-row', dir === 'across');
+      document.getElementById('downClueRow').classList.toggle('selected-clue-row', dir === 'down');
 
       const wordMeta = dir === 'across' ? lvl.across : lvl.down;
       state.selectedCell = { r: wordMeta.row, c: wordMeta.col };
-
-      document.getElementById('activeClueBadge').textContent = dir === 'across' ? 'అడ్డం (1)' : 'నిలువు (2)';
-      document.getElementById('activeClueText').textContent = wordMeta.clue;
 
       updateCwButtons();
       renderCrossword(lvl);
@@ -1270,14 +1297,14 @@
                 state.activeDir = 'across';
                 document.getElementById('dirAcrossBtn').classList.add('active');
                 document.getElementById('dirDownBtn').classList.remove('active');
-                document.getElementById('activeClueBadge').textContent = 'అడ్డం (1)';
-                document.getElementById('activeClueText').textContent = lvl.across.clue;
+                document.getElementById('acrossClueRow').classList.add('selected-clue-row');
+                document.getElementById('downClueRow').classList.remove('selected-clue-row');
               } else if (c === lvl.down.col && r !== lvl.across.row && state.activeDir !== 'down') {
                 state.activeDir = 'down';
                 document.getElementById('dirDownBtn').classList.add('active');
                 document.getElementById('dirAcrossBtn').classList.remove('active');
-                document.getElementById('activeClueBadge').textContent = 'నిలువు (2)';
-                document.getElementById('activeClueText').textContent = lvl.down.clue;
+                document.getElementById('downClueRow').classList.add('selected-clue-row');
+                document.getElementById('acrossClueRow').classList.remove('selected-clue-row');
               }
               state.selectedCell = { r, c };
               renderCrossword(lvl);
