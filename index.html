@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>అక్షర మిత్ర • Akshara Mitra — Telugu Crossword & Word Play</title>
+  <title>తెలుగు పదవినోదం • Akshara Mitra | Telugu Crossword Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -15,12 +15,11 @@
       --gold: #f5b942;
       --gold-soft: rgba(245, 185, 66, 0.16);
       --emerald: #10b981;
+      --forest: #166534;
       --teal: #2dd4bf;
       --coral: #fb7185;
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
-      --cell-bg: #172247;
-      --cell-active: #273978;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -103,7 +102,7 @@
     .intro-title { font-size: 2.1rem; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
     .intro-sub { color: var(--text-muted); font-size: 1rem; margin-bottom: 20px; }
 
-    .app-shell { width: 100%; max-width: 880px; position: relative; z-index: 1; }
+    .app-shell { width: 100%; max-width: 640px; position: relative; z-index: 1; }
 
     /* Top Bar */
     .topbar {
@@ -121,7 +120,7 @@
     }
 
     .brand-wrap { display: flex; align-items: center; gap: 12px; }
-    .perched-parrot { width: 48px; height: 48px; cursor: pointer; transition: transform 0.2s; flex-shrink: 0; }
+    .perched-parrot { width: 46px; height: 46px; cursor: pointer; transition: transform 0.2s; flex-shrink: 0; }
     .perched-parrot:hover { transform: scale(1.1) rotate(-5deg); }
     .parrot-talking { animation: bobTalk 0.35s ease-in-out infinite alternate; }
     @keyframes bobTalk {
@@ -129,7 +128,7 @@
       to { transform: translateY(-4px) rotate(4deg); }
     }
 
-    .brand-title { font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+    .brand-title { font-size: 1.25rem; font-weight: 800; color: var(--gold); }
     .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
 
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -138,37 +137,36 @@
       border: 1px solid var(--gold);
       color: var(--gold);
       font-weight: 700;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .btn-nav {
       background: #1d2954;
       color: var(--text-main);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: 0.18s;
     }
     .btn-nav:hover { border-color: var(--gold); background: #26366e; }
-    .btn-nav.muted { border-color: var(--coral); color: #fda4af; }
 
     /* Parrot Dialogue Bar */
     .parrot-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: linear-gradient(90deg, rgba(16, 185, 129, 0.16) 0%, rgba(245, 185, 66, 0.12) 100%);
       border: 1px solid rgba(16, 185, 129, 0.38);
       border-radius: 14px;
-      padding: 10px 16px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
       color: #ecfdf5;
     }
 
@@ -183,14 +181,12 @@
 
     .hidden { display: none !important; }
 
-    /* Menu Cards */
+    /* Menu Screen */
     .menu-hero { text-align: center; margin-bottom: 18px; }
-    .menu-hero h1 { font-size: 1.7rem; color: var(--gold); margin-bottom: 4px; }
-    .menu-hero p { color: var(--text-muted); font-size: 0.9rem; }
+    .menu-hero h1 { font-size: 1.55rem; color: var(--gold); margin-bottom: 4px; }
+    .menu-hero p { color: var(--text-muted); font-size: 0.88rem; }
 
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
-    @media (max-width: 640px) { .menu-grid { grid-template-columns: 1fr; } }
-
+    .menu-stack { display: flex; flex-direction: column; gap: 12px; }
     .menu-card {
       background: linear-gradient(135deg, rgba(29, 41, 82, 0.95) 0%, rgba(16, 23, 50, 0.95) 100%);
       border: 1px solid rgba(245, 185, 66, 0.25);
@@ -200,92 +196,234 @@
       cursor: pointer;
       transition: transform 0.18s, border-color 0.18s;
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
     }
     .menu-card:hover { transform: translateY(-2px); border-color: var(--gold); }
-    .menu-card.full-span { grid-column: 1 / -1; }
-    .menu-card h3 { font-size: 1.08rem; color: #fff; margin-bottom: 4px; }
-    .menu-card p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.45; }
+    .menu-card h3 { font-size: 1.08rem; color: #fff; margin-bottom: 3px; }
+    .menu-card p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.4; }
 
-    .badge-row { display: flex; justify-content: space-between; align-items: center; }
     .pill-badge {
       padding: 4px 11px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 700;
+      white-space: nowrap;
       background: rgba(45, 212, 191, 0.15);
       color: var(--teal);
       border: 1px solid rgba(45, 212, 191, 0.4);
     }
     .pill-badge.gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(245, 185, 66, 0.45); }
-    .pill-badge.emerald { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
 
-    /* Guide Items */
-    .guide-list { display: grid; gap: 11px; margin-top: 12px; }
-    .guide-item {
-      background: rgba(10, 15, 34, 0.78);
-      border-left: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 13px 16px;
+    /* =========================================================
+       CROSSWORD SCREEN (Matching Your Exact Reference Grid!)
+       ========================================================= */
+    .cat-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
     }
-    .guide-item h4 { color: var(--gold); font-size: 0.98rem; margin-bottom: 4px; }
-    .guide-item p { color: var(--text-muted); font-size: 0.86rem; line-height: 1.5; }
+    .cat-tab {
+      background: #172145;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+    .cat-tab.active {
+      background: #15803d;
+      border-color: #4ade80;
+      color: #ffffff;
+    }
 
-    /* Crossword Layout */
-    .cw-layout {
+    .dir-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      align-items: start;
-      margin-top: 12px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
-    @media (max-width: 680px) { .cw-layout { grid-template-columns: 1fr; } }
+    .dir-tab {
+      background: #172145;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .dir-tab.active {
+      background: #1e293b;
+      border-color: var(--gold);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
 
-    .cw-grid {
-      display: grid;
-      gap: 4px;
-      background: #0a0f22;
-      padding: 10px;
-      border-radius: 14px;
-      border: 1px solid rgba(245, 185, 66, 0.25);
+    /* Soft Rounded Grid Container (NO black square blocks!) */
+    .cw-stage {
+      display: flex;
       justify-content: center;
+      margin: 8px 0 16px;
     }
-
-    .cw-cell {
-      width: 50px;
-      height: 50px;
-      border-radius: 8px;
+    .cw-board-box {
+      background: rgba(203, 213, 225, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 18px;
+      padding: 16px;
+      display: inline-grid;
+      gap: 7px;
+    }
+    .cw-spacer {
+      width: 56px;
+      height: 56px;
+      background: transparent;
+    }
+    .cw-tile-cell {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 2px solid #94a3b8;
+      color: #0f172a;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Noto Sans Telugu', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.35rem;
       font-weight: 800;
-      transition: background 0.15s, border-color 0.15s;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.35);
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
     }
-    .cw-cell.block { background: #060916; border: 1px solid #111834; }
-    .cw-cell.active-cell { background: var(--cell-bg); border: 2px solid #394e94; color: #fff; cursor: pointer; }
-    .cw-cell.active-cell.selected { background: var(--cell-active); border-color: var(--gold); box-shadow: 0 0 12px rgba(245, 185, 66, 0.35); }
-    .cw-cell.active-cell.solved-cell { background: rgba(45, 212, 191, 0.2); border-color: var(--teal); color: var(--teal); }
-    .cw-cell.active-cell.revealed-cell { background: rgba(251, 113, 133, 0.18); border-color: var(--coral); color: #fecdd3; }
+    /* Highlighted active word cells (warm cream/gold like your screenshot) */
+    .cw-tile-cell.in-active-word {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+    /* Currently selected cursor cell (thick green border like your screenshot) */
+    .cw-tile-cell.cursor-cell {
+      background: #ffffff;
+      border: 3px solid #15803d;
+      transform: scale(1.04);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.25);
+    }
+    .cw-tile-cell.solved-cell {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    .cw-tile-cell.revealed-cell {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+    .cell-num {
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #334155;
+      font-family: 'Poppins', sans-serif;
+    }
 
-    .cell-num { position: absolute; top: 2px; left: 4px; font-size: 0.62rem; color: var(--gold); font-family: 'Poppins', sans-serif; }
-
-    .clues-panel {
-      background: rgba(10, 15, 34, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Active Clue & Hint Box (Matching Screenshot Bottom Card) */
+    .active-clue-card {
+      background: rgba(11, 16, 36, 0.85);
+      border: 1px solid rgba(245, 185, 66, 0.3);
       border-radius: 14px;
-      padding: 13px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .clues-panel h4 { color: var(--gold); font-size: 0.9rem; margin: 6px 0; }
-    .clue-item { padding: 7px 9px; border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; margin-bottom: 4px; border: 1px solid transparent; }
-    .clue-item:hover, .clue-item.active-clue { background: rgba(245, 185, 66, 0.13); border-color: rgba(245, 185, 66, 0.45); color: #fff; }
+    .clue-dir-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .clue-text-main {
+      font-size: 0.94rem;
+      color: #f8fafc;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .btn-hint-box {
+      background: rgba(245, 185, 66, 0.16);
+      border: 1.5px solid var(--gold);
+      color: #fef3c7;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      min-width: 112px;
+      flex-shrink: 0;
+    }
+    .btn-hint-box:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Akshara Tiles & Controls */
-    .tile-label { font-size: 0.8rem; color: var(--text-muted); text-align: center; margin: 13px 0 7px; }
+    /* 4x2 Akshara Tile Keyboard (Matching Screenshot) */
+    .keyboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .key-tile {
+      font-family: 'Noto Sans Telugu', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      height: 48px;
+      border-radius: 11px;
+      border: 1.5px solid #3c5199;
+      background: linear-gradient(180deg, #243366 0%, #172145 100%);
+      color: #ffffff;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .key-tile:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-1px); }
+    .key-tile:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Bottom Action Row */
+    .bottom-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn {
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sec { background: #222f61; color: #fff; border: 1px solid #3a4f99; }
+    .btn-gold { background: var(--gold); color: #090e1f; }
+    .btn-teal { background: var(--teal); color: #052623; }
+    .btn-coral { background: rgba(251, 113, 133, 0.18); color: #fecdd3; border: 1px solid var(--coral); }
+
+    /* Jumble Slots & Pool */
     .tile-row {
       display: flex;
       flex-wrap: wrap;
@@ -297,7 +435,6 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       min-height: 60px;
     }
-
     .akshara-tile {
       font-family: 'Noto Sans Telugu', sans-serif;
       font-size: 1.28rem;
@@ -310,39 +447,36 @@
       background: linear-gradient(180deg, #243366 0%, #172145 100%);
       color: #fff;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.12s;
     }
-    .akshara-tile:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-2px); }
     .akshara-tile.placed { background: var(--gold); color: #090e1f; border-color: #ffe299; }
     .akshara-tile.used { opacity: 0.24; pointer-events: none; }
-
-    .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
-    .btn { padding: 9px 16px; border-radius: 11px; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer; transition: 0.15s; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-sec { background: #222f61; color: #fff; border: 1px solid #3a4f99; }
-    .btn-gold { background: var(--gold); color: #090e1f; }
-    .btn-teal { background: var(--teal); color: #052623; }
-    .btn-coral { background: rgba(251, 113, 133, 0.18); color: #fecdd3; border: 1px solid var(--coral); }
 
     .hint-box {
       background: rgba(245, 185, 66, 0.12);
       border: 1px dashed var(--gold);
       border-radius: 11px;
       padding: 10px 14px;
-      margin-top: 10px;
-      font-size: 0.88rem;
+      margin: 10px 0;
+      font-size: 0.86rem;
       color: #fef3c7;
       text-align: center;
     }
 
-    .feedback { text-align: center; font-weight: 700; margin-top: 11px; min-height: 24px; font-size: 0.92rem; }
+    .feedback { text-align: center; font-weight: 700; margin-top: 10px; min-height: 22px; font-size: 0.9rem; }
     .feedback.ok { color: var(--teal); }
     .feedback.err { color: var(--coral); }
 
-    /* Modals */
+    /* Guide & Modals */
+    .guide-list { display: grid; gap: 11px; margin-top: 12px; }
+    .guide-item {
+      background: rgba(10, 15, 34, 0.78);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+    .guide-item h4 { color: var(--gold); font-size: 0.96rem; margin-bottom: 4px; }
+    .guide-item p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -360,8 +494,7 @@
       border-radius: 22px;
       padding: 24px;
       width: 100%;
-      max-width: 560px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      max-width: 540px;
     }
     .kavi-quote {
       background: rgba(10, 15, 34, 0.75);
@@ -369,7 +502,7 @@
       padding: 14px;
       border-radius: 12px;
       margin: 12px 0;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.6;
       color: #ecfdf5;
     }
@@ -380,7 +513,7 @@
     <span>అ</span><span>క్ష</span><span>ర</span><span>మి</span><span>త్ర</span><span>తె</span>
   </div>
 
-  <!-- 1. OPENING FLYING PARROT SPLASH -->
+  <!-- 1. OPENING FLYING PARROT INTRO ("అక్షర మిత్ర") -->
   <div id="introOverlay" class="intro-overlay">
     <div class="flying-parrot-stage">
       <svg viewBox="0 0 200 160" width="220" height="165">
@@ -399,8 +532,8 @@
         <path d="M150 66 Q162 67 160 74 Q152 73 149 68 Z" fill="#f5b942" />
       </svg>
     </div>
-    <div class="intro-title">నమస్కారం! అక్షర మిత్ర</div>
-    <div class="intro-sub">చిలుకమ్మ మీకు 50 బోనస్ పాయింట్లతో స్వాగతం పలుకుతోంది...</div>
+    <div class="intro-title">తెలుగు పదవినోదం</div>
+    <div class="intro-sub">మీ <strong>అక్షర మిత్ర</strong> చిలుకమ్మ 50 బోనస్ పాయింట్లతో స్వాగతం పలుకుతోంది...</div>
     <button class="btn btn-gold" style="font-size:1rem; padding:12px 26px;" onclick="enterGameFromIntro()">
       🦜 ఆటలోకి ప్రవేశించండి (Open Game)
     </button>
@@ -410,7 +543,7 @@
     <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand-wrap">
-        <svg id="perchedParrot" class="perched-parrot" viewBox="0 0 200 160" title="చిలుకమ్మతో మాట్లాడండి" onclick="parrotSpeak(currentParrotLine, true)">
+        <svg id="perchedParrot" class="perched-parrot" viewBox="0 0 200 160" title="అక్షర మిత్ర" onclick="parrotSpeak(currentParrotLine)">
           <path d="M55 105 L16 144 L44 110 Z" fill="#059669" />
           <ellipse cx="95" cy="85" rx="40" ry="28" transform="rotate(-18 95 85)" fill="#10b981" />
           <path d="M88 76 C65 42, 115 35, 118 74 Z" fill="#047857" stroke="#f5b942" stroke-width="2.5" />
@@ -421,88 +554,65 @@
           <path d="M152 56 Q174 56 168 74 Q160 66 150 66 Z" fill="#f43f5e" />
         </svg>
         <div>
-          <div class="brand-title">అక్షర మిత్ర • Akshara Mitra</div>
-          <div class="brand-sub">సామెతలు • పదవినోదం • కవితలు • సినిమా • గజిబిజి</div>
+          <div class="brand-title">తెలుగు పదవినోదం</div>
+          <div class="brand-sub">అక్షర మిత్ర (Akshara Mitra) • Telugu Crossword Game</div>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <div class="score-pill" title="Initial 50 Bonus Points Included">⭐ <span id="scoreDisplay">50</span></div>
-        <button id="speakerBtn" class="btn-nav" onclick="toggleSpeaker()">🔊 చిలుక వాయిస్: ON</button>
+        <div class="score-pill">⭐ <span id="scoreDisplay">50</span></div>
+        <span id="levelBadgeTop" class="pill-badge">స్థాయి 1</span>
         <button class="btn-nav" onclick="showScreen('guideScreen')">📖 Guide</button>
-        <button id="homeBtn" class="btn-nav hidden" onclick="goMenu()">⏸ Menu</button>
+        <button id="homeBtn" class="btn-nav hidden" onclick="goMenu()">⏸</button>
       </div>
     </header>
 
-    <!-- LIVE PARROT DIALOGUE BAR -->
+    <!-- AKSHARA MITRA PARROT VOICE BANNER -->
     <div class="parrot-banner">
-      <div>🦜 <strong>చిలుకమ్మ:</strong> <span id="parrotText">నమస్కారం! మీకు 50 బోనస్ పాయింట్లు ఇచ్చాను. ఏ క్రాస్‌వర్డ్ ఆడదాం?</span></div>
-      <button class="btn btn-sec" style="padding:5px 10px; font-size:0.78rem;" onclick="parrotSpeak(currentParrotLine, true)">🔁 మళ్లీ వినండి</button>
+      <div>🦜 <strong>అక్షర మిత్ర:</strong> <span id="parrotText">స్థాయి 1: సంఖ్య (1) లేదా (2) నొక్కి సూచన వినండి.</span></div>
+      <button class="btn btn-sec" style="padding:5px 10px; font-size:0.78rem;" onclick="parrotSpeak(currentParrotLine)">🔊 విను</button>
     </div>
 
     <!-- =========================================================
-         2. MENU (4 Crossword Categories + 1 Pure Gajibiji Category)
+         2. MAIN MENU (Exact Categories From Your Screenshot + Gajibiji)
          ========================================================= -->
     <section id="menuScreen" class="panel">
       <div class="menu-hero">
-        <h1>ఆట విభాగాన్ని ఎంచుకోండి</h1>
-        <p>మీరే పూర్తి చేస్తే <strong>+80 Pts</strong> • ప్రతి లెవెల్ తర్వాత +50 గజిబిజి బోనస్ • ప్రతి 5 లెవెల్స్‌కి కవి పరిచయం!</p>
+        <h1>👇 కావలసిన వర్గాన్ని ఎంచుకోండి / Select Category</h1>
+        <p>మీరే పూర్తి చేస్తే <strong>+80 Pts</strong> • ప్రతి స్థాయి తర్వాత +50 గజిబిజి బోనస్ • ప్రతి 5 స్థాయిలకు కవి పరిచయం</p>
       </div>
 
-      <div class="menu-grid">
-        <button class="menu-card" onclick="openCrosswordCategory('mixed')">
+      <div class="menu-stack">
+        <button class="menu-card" onclick="openCrosswordCategory('general')">
           <div>
-            <h3>🧩 మిశ్రమ క్రాస్‌వర్డ్ (All-in-One Crossword)</h3>
-            <p>సామెతలు, సాధారణ పదాలు, కవితలు & సినిమాలు అన్నీ కలిసిన అడ్డం-నిలువు క్రాస్‌వర్డ్.</p>
+            <h3>📘 సాధారణ పదాలు</h3>
+            <p>General Words - నిత్యజీవిత పదాలు & ప్రకృతి (క్రాస్‌వర్డ్)</p>
           </div>
-          <div class="badge-row">
-            <span id="badge-mixed" class="pill-badge">Level 1</span>
-            <span style="font-size:0.78rem; color:var(--gold);">+80 Pts</span>
+          <span id="badge-general" class="pill-badge">స్థాయి 1 →</span>
+        </button>
+
+        <button class="menu-card" onclick="openCrosswordCategory('padyalu')">
+          <div>
+            <h3>📜 పద్య రత్నాలు</h3>
+            <p>Poem Verses - వేమన, సుమతీ శతకాల అమృత వాక్యాలు (క్రాస్‌వర్డ్)</p>
           </div>
+          <span id="badge-padyalu" class="pill-badge">స్థాయి 1 →</span>
         </button>
 
         <button class="menu-card" onclick="openCrosswordCategory('sametalu')">
           <div>
-            <h3>📜 సామెతలు & కవితలు (Proverbs & Poetry Crossword)</h3>
-            <p>తెలుగు సామెతలు మరియు ప్రముఖ కవుల పద్య పాదాలతో రూపొందించిన ప్రత్యేక క్రాస్‌వర్డ్.</p>
+            <h3>💡 సామెతలు</h3>
+            <p>Telugu Proverbs - చమత్కార జాతీయాలు (క్రాస్‌వర్డ్)</p>
           </div>
-          <div class="badge-row">
-            <span id="badge-sametalu" class="pill-badge emerald">Level 1</span>
-            <span style="font-size:0.78rem; color:var(--gold);">+80 Pts</span>
-          </div>
+          <span id="badge-sametalu" class="pill-badge">స్థాయి 1 →</span>
         </button>
 
-        <button class="menu-card" onclick="openCrosswordCategory('padavinodam')">
+        <button class="menu-card" onclick="startStandaloneJumble()">
           <div>
-            <h3>🌿 పదవినోదం (General Telugu Crossword)</h3>
-            <p>అందమైన తెలుగు పదాల అర్థాలు & పదసంపద క్రాస్‌వర్డ్. <strong>2 హింట్లు తీసుకున్నాక Skip అవకాశం!</strong></p>
+            <h3>🔀 పద గజిబిజి (Akshara Jumble)</h3>
+            <p>మొదట క్లూ ఉండదు — తారుమారైన అక్షరాలను సరిచేసి పదాన్ని కనిపెట్టండి (+50 Pts)</p>
           </div>
-          <div class="badge-row">
-            <span id="badge-padavinodam" class="pill-badge">Level 1 • 2 Hints → Skip</span>
-            <span style="font-size:0.78rem; color:var(--gold);">+80 Pts</span>
-          </div>
-        </button>
-
-        <button class="menu-card" onclick="openCrosswordCategory('cinema')">
-          <div>
-            <h3>🎬 తెలుగు సినిమా (Cinema Crossword)</h3>
-            <p>క్లాసిక్ & 90s తెలుగు చిత్రాలు, పాత్రలు మరియు పాటలతో కూడిన సినిమా క్రాస్‌వర్డ్.</p>
-          </div>
-          <div class="badge-row">
-            <span id="badge-cinema" class="pill-badge">Level 1</span>
-            <span style="font-size:0.78rem; color:var(--gold);">+80 Pts</span>
-          </div>
-        </button>
-
-        <button class="menu-card full-span" onclick="startStandaloneJumble()">
-          <div>
-            <h3>🔀 పద గజిబిజి (Akshara Jumble — Pure Mode)</h3>
-            <p>ఇది ఒక్కటే జంబుల్ విభాగం! మొదట ఎలాంటి క్లూ ఉండదు — తారుమారైన అక్షరాలను మీరే ఊహించి అమర్చాలి (అవసరమైతే Hint కొనవచ్చు).</p>
-          </div>
-          <div class="badge-row">
-            <span class="pill-badge gold">No Initial Clue • Buy Hints</span>
-            <span style="font-size:0.82rem; color:var(--gold); font-weight:700;">+50 Pts / Word</span>
-          </div>
+          <span class="pill-badge gold">Buy Hints • +50 Pts</span>
         </button>
       </div>
     </section>
@@ -512,95 +622,99 @@
          ========================================================= -->
     <section id="guideScreen" class="panel hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 style="color:var(--gold);">📖 Akshara Mitra Guide — పూర్తి నియమావళి</h2>
+        <h2 style="color:var(--gold);">📖 అక్షర మిత్ర Guide — ఆట నియమాలు</h2>
         <button class="btn btn-sec" onclick="goMenu()">⬅ Menu</button>
       </div>
       <div class="guide-list">
         <div class="guide-item">
-          <h4>1. ప్రారంభ బోనస్ (50 Bonus Points) & చిలుకమ్మ వాయిస్</h4>
-          <p>ఆట మొదలుపెట్టగానే మీ ఖాతాలో <strong>50 బోనస్ పాయింట్లు</strong> జమ అవుతాయి. వీటితో ఎప్పుడైనా హింట్లు కొనుగోలు చేయవచ్చు. పైనున్న <strong>🔊 చిలుక వాయిస్</strong> బటన్‌తో శబ్దాన్ని ON/OFF చేసుకోవచ్చు.</p>
+          <h4>1. క్రాస్‌వర్డ్ ఆడే విధానం (+80 Points)</h4>
+          <p><strong>సాధారణ పదాలు</strong>, <strong>పద్య రత్నాలు</strong>, మరియు <strong>సామెతలు</strong> విభాగాల్లో గ్రిడ్‌లోని <strong>1. అడ్డం</strong> లేదా <strong>2. నిలువు</strong> గడులను ఎంచుకుని, కింది అక్షర బటన్లతో పదాలు నింపండి. మీరే పూర్తి చేస్తే <strong>+80 పాయింట్లు</strong> వస్తాయి.</p>
         </div>
         <div class="guide-item">
-          <h4>2. నాలుగు క్రాస్‌వర్డ్ విభాగాలు (+80 Points per Level)</h4>
-          <p><strong>మిశ్రమ క్రాస్‌వర్డ్</strong>, <strong>సామెతలు & కవితలు</strong>, <strong>పదవినోదం</strong>, మరియు <strong>తెలుగు సినిమా</strong> — ఈ నాలుగూ పూర్తిస్థాయి తెలుగు క్రాస్‌వర్డ్ గ్రిడ్ ఆటలే! మీరే స్వయంగా అన్ని గడులు సరైన అక్షరాలతో నింపితే <strong>+80 పాయింట్లు</strong> లభిస్తాయి.</p>
-        </div>
-        <div class="guide-item">
-          <h4>3. Hint, Skip (2 Hints తర్వాత) & Check Answer / Reveal నియమాలు</h4>
+          <h4>2. సహాయం (Hint), 2 Hints తర్వాత Skip & Check Answer</h4>
           <p>
-            • <strong>💡 Buy Hint (-15 Pts):</strong> ఎంచుకున్న గడిలో సరైన అక్షరాన్ని నింపుతుంది.<br/>
-            • <strong>⏭ Skip Level (0 Pts):</strong> క్రాస్‌వర్డ్‌లో <strong>2 హింట్లు</strong> తీసుకున్న వెంటనే Skip బటన్ వస్తుంది — అదనపు పాయింట్లు కోల్పోకుండా తర్వాతి లెవెల్‌కు వెళ్లవచ్చు.<br/>
-            • <strong>👁 Check Answer / Reveal (0 Pts):</strong> ఈ బటన్ నొక్కితే పూర్తి సమాధానాలు గ్రిడ్‌లో చూపించి, <strong>ఎలాంటి పాయింట్లు ఇవ్వకుండా (0 Pts)</strong> ఆటోమేటిక్‌గా తర్వాతి లెవెల్‌కు తీసుకెళ్తుంది.
+            • <strong>💡 సహాయం (-15 Pts):</strong> ఎంచుకున్న గడిలో సరైన అక్షరాన్ని నింపుతుంది.<br/>
+            • <strong>⏭ Skip (0 Pts):</strong> <strong>2 హింట్లు</strong> తీసుకున్న వెంటనే Skip బటన్ వస్తుంది.<br/>
+            • <strong>👁 Check Answer & Skip (0 Pts):</strong> ఈ బటన్ నొక్కితే సమాధానాలు చూపించి, <strong>0 పాయింట్లతో</strong> ఆటోమేటిక్‌గా తర్వాతి స్థాయికి తీసుకెళ్తుంది.
           </p>
         </div>
         <div class="guide-item">
-          <h4>4. పద గజిబిజి (Akshara Jumble — Only Non-Crossword Mode)</h4>
-          <p>మొదట ఎలాంటి క్లూ ఉండదు. తారుమారైన అక్షరాలను అమర్చి పదాన్ని కనిపెడితే <strong>+50 పాయింట్లు</strong> వస్తాయి (అవసరమైతే Hint కొనవచ్చు). ప్రతి లెవెల్ తర్వాత ఆప్షనల్ బోనస్‌గా కూడా వస్తుంది.</p>
+          <h4>3. పద గజిబిజి (No Initial Clue + Optional Bonus)</h4>
+          <p>పద గజిబిజిలో మొదట ఎలాంటి క్లూ ఉండదు; అవసరమైతే Hint కొనవచ్చు (+50 Points). అలాగే ప్రతి స్థాయి పూర్తయ్యాక ఆప్షనల్ +50 బోనస్‌గా కూడా వస్తుంది.</p>
         </div>
         <div class="guide-item">
-          <h4>5. ప్రతి 5 లెవెల్స్‌కు "కవి పరిచయం" (+30 Literary Bonus)</h4>
-          <p>ఏ విభాగంలోనైనా <strong>ప్రతి 5 లెవెల్స్ (5, 10, 15...)</strong> పూర్తి చేసినప్పుడల్లా ఒక గొప్ప తెలుగు కవి జీవిత విశేషాలు, కవిత మరియు <strong>+30 బోనస్ పాయింట్లు</strong> అందుతాయి!</p>
+          <h4>4. ప్రతి 5 స్థాయిలకు కవి పరిచయం (+30 Bonus)</h4>
+          <p>ప్రతి 5 స్థాయిలు పూర్తి చేసినప్పుడల్లా ఒక మహాకవి పరిచయం మరియు <strong>+30 బోనస్ పాయింట్లు</strong> అందుతాయి.</p>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         4. UNIFIED CROSSWORD SCREEN (Used by All 4 Crossword Categories)
+         4. CROSSWORD SCREEN (Exact Grid Style From Screenshot 1)
          ========================================================= -->
     <section id="crosswordScreen" class="panel hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <!-- Top Category Switcher Pills -->
+      <div class="cat-tabs">
+        <button id="tab-general" class="cat-tab" onclick="openCrosswordCategory('general')">సాధారణ పదాలు</button>
+        <button id="tab-padyalu" class="cat-tab" onclick="openCrosswordCategory('padyalu')">పద్య రత్నాలు</button>
+        <button id="tab-sametalu" class="cat-tab" onclick="openCrosswordCategory('sametalu')">సామెతలు</button>
+      </div>
+
+      <!-- 1. అడ్డం / 2. నిలువు Tabs -->
+      <div class="dir-tabs">
+        <button id="dirAcrossBtn" class="dir-tab active" onclick="selectDirection('across')">1. అడ్డం</button>
+        <button id="dirDownBtn" class="dir-tab" onclick="selectDirection('down')">2. నిలువు</button>
+      </div>
+
+      <!-- Centered Intersecting Grid (No Black Boxes!) -->
+      <div class="cw-stage">
+        <div id="cwBoardBox" class="cw-board-box"></div>
+      </div>
+
+      <!-- Active Clue Card + Hint Button -->
+      <div class="active-clue-card">
         <div>
-          <span id="cwCatBadge" class="pill-badge emerald" style="margin-right:8px;">సామెతలు & కవితలు</span>
-          <span id="cwTitle" style="font-weight:700; color:var(--gold);">Level 1</span>
+          <span id="activeClueBadge" class="clue-dir-tag">అడ్డం (1)</span>
+          <div id="activeClueText" class="clue-text-main"></div>
         </div>
-        <span style="font-size:0.82rem; color:var(--teal); font-weight:700;">మీరే పూర్తి చేస్తే +80 Pts</span>
+        <button id="cwHintBtn" class="btn-hint-box" onclick="buyCwHint()">
+          💡 సహాయం<br/><span style="font-size:0.72rem; color:var(--gold);">(-15 పాయింట్లు)</span>
+        </button>
       </div>
 
-      <div class="cw-layout">
-        <div id="cwGrid" class="cw-grid"></div>
-        <div class="clues-panel">
-          <h4>➡ అడ్డం (Across)</h4>
-          <div id="acrossClues"></div>
-          <h4>⬇ నిలువు (Down)</h4>
-          <div id="downClues"></div>
-        </div>
-      </div>
+      <!-- 4x2 Akshara Tile Keyboard -->
+      <div id="cwKeyboard" class="keyboard-grid"></div>
 
-      <div class="tile-label">గడిని ఎంచుకుని కింది అక్షర టైల్ నొక్కండి (అన్ని గడులు సరైతే ఆటోమేటిక్‌గా +80 Pts!)</div>
-      <div id="cwTileBank" class="tile-row"></div>
-
-      <div class="controls">
-        <button class="btn btn-sec" onclick="clearCwCell()">⌫ Clear Cell</button>
-        <button id="cwHintBtn" class="btn btn-sec" onclick="buyCwHint()">💡 Buy Hint (-15 Pts)</button>
+      <!-- Bottom Action Buttons -->
+      <div class="bottom-actions">
+        <button class="btn btn-sec" onclick="clearCwCell()">⌫ తొలగించు</button>
+        <button id="speakerToggleBtn" class="btn btn-sec" onclick="toggleSpeaker()">🔊 వాయిస్ ఆన్</button>
         <button id="cwSkipBtn" class="btn btn-teal hidden" onclick="skipCrosswordLevel()">⏭ Skip Level (0 Pts)</button>
-        <button id="cwRevealBtn" class="btn btn-coral" onclick="revealAndSkipCrossword()">👁 Check Answer & Skip (0 Pts)</button>
+        <button id="cwRevealBtn" class="btn btn-coral" style="grid-column: 1 / -1;" onclick="revealAndSkipCrossword()">👁 Check Answer & Skip (0 Pts)</button>
       </div>
+
       <div id="cwFeedback" class="feedback"></div>
     </section>
 
     <!-- =========================================================
-         5. STANDALONE AKSHARA JUMBLE (Only Non-Crossword Mode)
+         5. STANDALONE AKSHARA JUMBLE (No Initial Statement + Buy Hint)
          ========================================================= -->
     <section id="jumbleScreen" class="panel hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <span class="pill-badge gold">🔀 పద గజిబిజి (Pure Mode)</span>
         <span style="color:var(--teal); font-size:0.84rem; font-weight:700;">+50 Points</span>
       </div>
-
-      <p style="font-size:0.86rem; color:var(--text-muted); text-align:center; margin-bottom:8px;">
-        మొదట క్లూ ఉండదు! తారుమారైన అక్షరాలను సరిచేసి అసలు పదాన్ని కనిపెట్టండి (అవసరమైతే Hint కొనవచ్చు).
+      <p style="font-size:0.85rem; color:var(--text-muted); text-align:center; margin-bottom:8px;">
+        మొదట క్లూ ఉండదు! తారుమారైన అక్షరాలను సరిచేసి పదాన్ని కనిపెట్టండి.
       </p>
-
       <div id="jHintBox" class="hint-box hidden"></div>
-
-      <div class="tile-label">సరైన క్రమంలో అక్షరాలను అమర్చండి</div>
       <div id="jSlots" class="tile-row" style="border-style:dashed; margin-bottom:10px;"></div>
       <div id="jPool" class="tile-row"></div>
-
-      <div class="controls">
+      <div class="bottom-actions" style="margin-top:12px;">
         <button class="btn btn-sec" onclick="standaloneJumble.shuffle()">🔀 Shuffle</button>
         <button class="btn btn-sec" onclick="standaloneJumble.clear()">↩ Clear</button>
-        <button id="jBuyHintBtn" class="btn btn-sec" onclick="buyStandaloneJumbleHint()">💡 Buy Hint (-15 Pts)</button>
-        <button class="btn btn-coral" onclick="revealAndSkipStandaloneJumble()">👁 Show & Skip (0 Pts)</button>
+        <button id="jBuyHintBtn" class="btn btn-sec" onclick="buyStandaloneJumbleHint()">💡 Buy Hint (-15)</button>
+        <button class="btn btn-coral" onclick="revealAndSkipStandaloneJumble()">👁 Show & Skip (0)</button>
       </div>
       <div id="jFeedback" class="feedback"></div>
     </section>
@@ -614,17 +728,16 @@
         <span class="pill-badge">పద గజిబిజి</span>
       </div>
       <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">
-        లెవెల్ పూర్తయింది! క్లూ లేకుండా ఈ గజిబిజి పదాన్ని సాల్వ్ చేసి <strong>+50 పాయింట్లు</strong> పొందండి లేదా Skip చేయండి.
+        స్థాయి పూర్తయింది! క్లూ లేకుండా ఈ గజిబిజి పదాన్ని సాల్వ్ చేసి <strong>+50 పాయింట్లు</strong> పొందండి లేదా Skip చేయండి.
       </p>
       <div id="bHintBox" class="hint-box hidden"></div>
       <div id="bSlots" class="tile-row" style="border-style:dashed; margin:10px 0;"></div>
       <div id="bPool" class="tile-row"></div>
-
-      <div class="controls">
+      <div class="bottom-actions" style="margin-top:12px;">
         <button class="btn btn-sec" onclick="bonusJumble.shuffle()">🔀 Shuffle</button>
         <button class="btn btn-sec" onclick="bonusJumble.clear()">↩ Clear</button>
-        <button id="bBuyHintBtn" class="btn btn-sec" onclick="buyBonusJumbleHint()">💡 Buy Hint (-15 Pts)</button>
-        <button class="btn btn-teal" onclick="closeBonusAndContinue()">Skip → Next Level</button>
+        <button id="bBuyHintBtn" class="btn btn-sec" onclick="buyBonusJumbleHint()">💡 Buy Hint (-15)</button>
+        <button class="btn btn-teal" onclick="closeBonusAndContinue()">Skip → Next</button>
       </div>
       <div id="bFeedback" class="feedback"></div>
     </div>
@@ -634,25 +747,23 @@
   <div id="kaviModal" class="modal-backdrop hidden">
     <div class="modal-box" style="border-color: var(--emerald);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span class="pill-badge emerald">📜 కవి పరిచయం • 5 Levels Milestone</span>
-        <span class="pill-badge gold">+30 Literary Bonus</span>
+        <span class="pill-badge">📜 కవి పరిచయం • 5 Levels Milestone</span>
+        <span class="pill-badge gold">+30 Bonus</span>
       </div>
       <h2 id="kaviName" style="color:var(--gold); margin-bottom:4px;"></h2>
       <div id="kaviEra" style="font-size:0.82rem; color:var(--teal); margin-bottom:8px;"></div>
       <p id="kaviBio" style="font-size:0.9rem; color:var(--text-main); line-height:1.55;"></p>
       <div id="kaviQuote" class="kavi-quote"></div>
-      <div class="controls">
-        <button class="btn btn-gold" onclick="closeKaviModal()">ఆట కొనసాగించండి ➡</button>
-      </div>
+      <button class="btn btn-gold" style="width:100%;" onclick="closeKaviModal()">ఆట కొనసాగించండి ➡</button>
     </div>
   </div>
 
   <script>
     // =========================================================
-    // 1. PARROT VOICE ENGINE + SPEAKER MUTE TOGGLE
+    // 1. AKSHARA MITRA PARROT VOICE ENGINE
     // =========================================================
     let speakerEnabled = true;
-    let currentParrotLine = 'నమస్కారం! మీకు 50 బోనస్ పాయింట్లు ఇచ్చాను. ఏ క్రాస్‌వర్డ్ ఆడదాం?';
+    let currentParrotLine = 'స్థాయి 1: సంఖ్య (1) లేదా (2) నొక్కి సూచన వినండి.';
 
     function playChime() {
       if (!speakerEnabled) return;
@@ -672,7 +783,7 @@
       } catch (e) {}
     }
 
-    function parrotSpeak(text, forceSpeak = false) {
+    function parrotSpeak(text) {
       currentParrotLine = text;
       document.getElementById('parrotText').textContent = text;
       const parrotEl = document.getElementById('perchedParrot');
@@ -697,14 +808,11 @@
 
     function toggleSpeaker() {
       speakerEnabled = !speakerEnabled;
-      const btn = document.getElementById('speakerBtn');
+      const btn = document.getElementById('speakerToggleBtn');
+      if (btn) btn.textContent = speakerEnabled ? '🔊 వాయిస్ ఆన్' : '🔇 వాయిస్ ఆఫ్';
       if (speakerEnabled) {
-        btn.textContent = '🔊 చిలుక వాయిస్: ON';
-        btn.classList.remove('muted');
-        parrotSpeak('చిలుకమ్మ గొంతు మళ్లీ ఆన్ అయింది!', true);
+        parrotSpeak(currentParrotLine);
       } else {
-        btn.textContent = '🔇 చిలుక వాయిస్: OFF';
-        btn.classList.add('muted');
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         document.getElementById('perchedParrot').classList.remove('parrot-talking');
       }
@@ -712,18 +820,18 @@
 
     function enterGameFromIntro() {
       document.getElementById('introOverlay').classList.add('fade-out');
-      parrotSpeak('నమస్కారం! మీకు 50 బోనస్ పాయింట్లు ఇచ్చాను. సామెతలు, కవితలు, పదవినోదం, సినిమా క్రాస్‌వర్డ్ లేదా గజిబిజి ఆడండి!');
+      parrotSpeak('నమస్కారం! నేను మీ అక్షర మిత్ర. మీకు 50 బోనస్ పాయింట్లు ఇచ్చాను!');
     }
 
     window.addEventListener('load', () => {
       setTimeout(() => {
         const intro = document.getElementById('introOverlay');
         if (!intro.classList.contains('fade-out')) enterGameFromIntro();
-      }, 2700);
+      }, 2600);
     });
 
     // =========================================================
-    // 2. TELUGU GRAPHEME SPLITTER (Keeps Guninthalu & Vathulu Intact)
+    // 2. TELUGU AKSHARA SPLITTER
     // =========================================================
     const seg = typeof Intl !== 'undefined' && Intl.Segmenter
       ? new Intl.Segmenter('te', { granularity: 'grapheme' })
@@ -752,177 +860,141 @@
     }
 
     // =========================================================
-    // 3. CROSSWORD BANKS FOR ALL 4 CROSSWORD CATEGORIES
+    // 3. INTERSECTING CROSSWORD DATA (Exact Shape From Your Screenshot!)
+    //    No black squares — only active intersecting white/cream cells!
     // =========================================================
     const CROSSWORD_CATEGORIES = {
-      mixed: {
-        label: '🧩 మిశ్రమ క్రాస్‌వర్డ్',
+      padyalu: {
+        label: 'పద్య రత్నాలు',
         levels: [
           {
-            title: 'Level 1 — సామెతలు, సాహిత్యం & సినిమా',
-            rows: 5, cols: 5,
+            // Exact puzzle from your screenshot: వేమన (Across 1) x సుమతి (Down 2) intersecting at 'మ'!
+            rows: 3, cols: 3,
             solution: [
-              ['చం', 'ద', 'మా', 'మ', null],
-              [null, null, null, 'గ', null],
-              ['తె', 'లు', 'గు', 'ధీ', null],
-              [null, null, null, 'ర', null],
-              [null, null, null, null, null]
+              [null, 'సు', null],
+              ['వే', 'మ', 'న'],
+              [null, 'తి', null]
             ],
-            numbers: { '0,0': 1, '0,3': 2, '2,0': 3 },
-            clues: [
-              { num: 1, dir: 'across', row: 0, col: 0, text: '1. 90s పిల్లల ఇష్టమైన కథల పుస్తకం (4 అక్షరాలు)' },
-              { num: 3, dir: 'across', row: 2, col: 0, text: '3. దేశభాషలందు లెస్స అయిన భాష + ఒక అక్షరం (4 అక్షరాలు)' },
-              { num: 2, dir: 'down', row: 0, col: 3, text: '2. కాలభైరవ & మిత్రవింద పునర్జన్మల చిత్రం (4 అక్షరాలు)' }
-            ]
+            numbers: { '1,0': 1, '0,1': 2 },
+            across: { row: 1, col: 0, len: 3, clue: 'విశ్వదాభిరామ మకుటంతో శతకం రాసిన యోగి' },
+            down: { row: 0, col: 1, len: 3, clue: '"వినుర వేమ" లాగే నీతి శతకం రాసిన కవి (సుమతీ శతకకర్త)' },
+            keyboard: ['వే', 'మ', 'సు', 'ల', 'న', 'క', 'డి', 'తి']
           },
           {
-            title: 'Level 2 — కవిత్వం & ప్రకృతి',
-            rows: 5, cols: 5,
+            rows: 3, cols: 3,
             solution: [
-              ['సి', 'రి', 'వె', 'న్నె', 'ల'],
-              [null, null, null, 'మ', null],
-              ['క', 'వి', 'త', 'లి', null],
-              [null, null, null, 'క', null],
-              [null, null, null, null, null]
+              [null, 'ప', null],
+              ['క', 'వి', 'త'],
+              [null, 'త్ర', null]
             ],
-            numbers: { '0,0': 1, '0,3': 2, '2,0': 3 },
-            clues: [
-              { num: 1, dir: 'across', row: 0, col: 0, text: '1. చల్లని వెన్నెల / ప్రముఖ సినీ గేయ రచయిత పేరు (5 అక్షరాలు)' },
-              { num: 3, dir: 'across', row: 2, col: 0, text: '3. కవులు రాసే అందమైన రచనలు (4 అక్షరాలు)' },
-              { num: 2, dir: 'down', row: 0, col: 3, text: '2. "నెమలికన్ను" లో మొదటి 4 అక్షరాలు (4 అక్షరాలు)' }
-            ]
+            numbers: { '1,0': 1, '0,1': 2 },
+            across: { row: 1, col: 0, len: 3, clue: 'కవులు రచించే అందమైన పద్య లేదా గేయ రచన' },
+            down: { row: 0, col: 1, len: 3, clue: 'పుణ్యమైన, స్వచ్ఛమైన ("పవిత్ర")' },
+            keyboard: ['క', 'వి', 'ప', 'ర', 'త', 'త్ర', 'మ', 'సు']
+          }
+        ]
+      },
+      general: {
+        label: 'సాధారణ పదాలు',
+        levels: [
+          {
+            rows: 3, cols: 3,
+            solution: [
+              [null, 'చం', null],
+              ['వె', 'న్నె', 'ల'],
+              [null, 'ద్రు', null]
+            ],
+            numbers: { '1,0': 1, '0,1': 2 },
+            across: { row: 1, col: 0, len: 3, clue: 'రాత్రిపూట చంద్రుని చల్లని కాంతి' },
+            down: { row: 0, col: 1, len: 3, clue: 'రాత్రి ఆకాశంలో వెన్నెల కురిపించేవాడు (చంద్రుని మరో రూపం: చం-న్నె-ద్రు కాదు -> చందమామ)' },
+            keyboard: ['వె', 'న్నె', 'చం', 'గా', 'ల', 'ద్రు', 'పూ', 'లి']
+          },
+          {
+            rows: 3, cols: 3,
+            solution: [
+              [null, 'పు', null],
+              ['తో', 'ట', 'మ'],
+              [null, 'లు', null]
+            ],
+            numbers: { '1,0': 1, '0,1': 2 },
+            across: { row: 1, col: 0, len: 3, clue: 'పూలు, పండ్ల చెట్లు పెంచే అందమైన స్థలం ("తోటమ" / తోట)' },
+            down: { row: 0, col: 1, len: 3, clue: 'చెట్లకు వికసించే సువాసన గలవి (పువ్వులు / పుటలు)' },
+            keyboard: ['తో', 'ట', 'పు', 'నీ', 'మ', 'లు', 'రు', 'గా']
           }
         ]
       },
       sametalu: {
-        label: '📜 సామెతలు & కవితలు',
+        label: 'సామెతలు',
         levels: [
           {
-            title: 'Level 1 — తెలుగు సామెతల క్రాస్‌వర్డ్',
-            rows: 5, cols: 5,
+            rows: 3, cols: 3,
             solution: [
-              ['పు', 'ల్ల', 'న', null, null],
-              [null, null, 'డి', null, null],
-              ['ఆ', 'శ', 'చా', 'వు', null],
-              [null, null, 'క', null, null],
-              [null, null, null, null, null]
+              [null, 'ప', null],
+              ['పు', 'ల్ల', 'న'],
+              [null, 'కి', null]
             ],
-            numbers: { '0,0': 1, '0,2': 2, '2,0': 3 },
-            clues: [
-              { num: 1, dir: 'across', row: 0, col: 0, text: '1. సామెత: "అందని ద్రాక్ష _____" (3 అక్షరాలు)' },
-              { num: 3, dir: 'across', row: 2, col: 0, text: '3. సామెత: "అతి _____ అనర్థం / ఆశ చావుకు మూలం" మొదటి 4 అక్షరాలు' },
-              { num: 2, dir: 'down', row: 0, col: 2, text: '2. "నడిచాక" — నడవడం పూర్తయ్యాక (4 అక్షరాలు)' }
-            ]
+            numbers: { '1,0': 1, '0,1': 2 },
+            across: { row: 1, col: 0, len: 3, clue: 'సామెత: "అందని ద్రాక్ష _____"' },
+            down: { row: 0, col: 1, len: 3, clue: '"పల్లకి" — రాజులు ప్రయాణించే వాహనం' },
+            keyboard: ['పు', 'ల్ల', 'ప', 'తీ', 'న', 'కి', 'మ', 'డి']
           },
           {
-            title: 'Level 2 — మహాకవుల కవితా పదాలు',
-            rows: 5, cols: 5,
+            rows: 3, cols: 3,
             solution: [
-              ['మ', 'హా', 'ప్ర', 'స్థా', 'నం'],
-              [null, null, null, null, 'ద'],
-              ['దే', 'శ', 'ము', 'ను', 'న'],
-              [null, null, null, null, 'ము'],
-              [null, null, null, null, null]
+              [null, 'క', null],
+              ['చె', 'రు', 'వు'],
+              [null, 'వు', null]
             ],
-            numbers: { '0,0': 1, '0,4': 2, '2,0': 3 },
-            clues: [
-              { num: 1, dir: 'across', row: 0, col: 0, text: '1. శ్రీశ్రీ రాసిన జగద్విఖ్యాత కావ్యం (5 అక్షరాలు)' },
-              { num: 3, dir: 'across', row: 2, col: 0, text: '3. గురజాడ గేయం: "_____ ప్రేమించుమన్నా..." (5 అక్షరాలు)' },
-              { num: 2, dir: 'down', row: 0, col: 4, text: '2. సుగంధం / "నందనము" లో చివరి 4 అక్షరాలు (4 అక్షరాలు)' }
-            ]
-          }
-        ]
-      },
-      padavinodam: {
-        label: '🌿 పదవినోదం (General Words)',
-        levels: [
-          {
-            title: 'Level 1 — తెలుగు పదసంపద క్రాస్‌వర్డ్',
-            rows: 5, cols: 5,
-            solution: [
-              ['ఆ', 'కా', 'శ', 'ము', null],
-              [null, null, null, 'దు', null],
-              ['రా', 'త్రి', 'వే', 'ళ', null],
-              [null, null, null, 'క', null],
-              [null, null, null, null, null]
-            ],
-            numbers: { '0,0': 1, '0,3': 2, '2,0': 3 },
-            clues: [
-              { num: 1, dir: 'across', row: 0, col: 0, text: '1. "అంబరము" అనే పదానికి అర్థం (4 అక్షరాలు)' },
-              { num: 3, dir: 'across', row: 2, col: 0, text: '3. "నిశి" అంటే ఏ సమయం? (4 అక్షరాలు)' },
-              { num: 2, dir: 'down', row: 0, col: 3, text: '2. "ముదుక" — లేతకు వ్యతిరేక పదం (4 అక్షరాలు)' }
-            ]
-          },
-          {
-            title: 'Level 2 — అందమైన తెలుగు మాటలు',
-            rows: 5, cols: 5,
-            solution: [
-              ['మ', 'ధు', 'ర', 'స్మృ', 'తి'],
-              [null, null, null, null, 'రు'],
-              ['వ', 'నం', 'పు', 'ష్ప', 'ము'],
-              [null, null, null, null, 'న'],
-              [null, null, null, null, null]
-            ],
-            numbers: { '0,0': 1, '0,4': 2, '2,0': 3 },
-            clues: [
-              { num: 1, dir: 'across', row: 0, col: 0, text: '1. తీపి జ్ఞాపకం (5 అక్షరాలు)' },
-              { num: 3, dir: 'across', row: 2, col: 0, text: '3. అడవిలో పూచే పువ్వు (5 అక్షరాలు)' },
-              { num: 2, dir: 'down', row: 0, col: 4, text: '2. "తిరుమున" — పవిత్రమైన స్థలం (4 అక్షరాలు)' }
-            ]
-          }
-        ]
-      },
-      cinema: {
-        label: '🎬 తెలుగు సినిమా క్రాస్‌వర్డ్',
-        levels: [
-          {
-            title: 'Level 1 — టాలీవుడ్ బ్లాక్‌బస్టర్స్',
-            rows: 5, cols: 5,
-            solution: [
-              ['పో', 'కి', 'రి', null, null],
-              [null, null, 'షి', null, null],
-              ['అ', 'త', 'డు', null, null],
-              [null, null, 'రా', null, null],
-              [null, null, 'జు', null, null]
-            ],
-            numbers: { '0,0': 1, '0,2': 2, '2,0': 3 },
-            clues: [
-              { num: 1, dir: 'across', row: 0, col: 0, text: '1. "ఒక్కసారి కమిట్ అయితే నా మాట నేనే వినను" చిత్రం (3 అక్షరాలు)' },
-              { num: 3, dir: 'across', row: 2, col: 0, text: '3. త్రివిక్రమ్ - మహేష్ బాబు కల్ట్ ఫ్యామిలీ థ్రిల్లర్ (3 అక్షరాలు)' },
-              { num: 2, dir: 'down', row: 0, col: 2, text: '2. అల్లు అర్జున్ & బన్నీ డైలాగ్స్ హిట్ మూవీ: "రిషి రాజు" (5 అక్షరాలు)' }
-            ]
-          },
-          {
-            title: 'Level 2 — క్లాసిక్ & 90s సినిమాలు',
-            rows: 5, cols: 5,
-            solution: [
-              ['మా', 'యా', 'బ', 'జా', 'ర్'],
-              [null, null, 'లు', null, null],
-              ['బా', 'హు', 'బ', 'లి', null],
-              [null, null, 'పు', null, null],
-              [null, null, null, null, null]
-            ],
-            numbers: { '0,0': 1, '0,2': 2, '2,0': 3 },
-            clues: [
-              { num: 1, dir: 'across', row: 0, col: 0, text: '1. ఎస్వీఆర్ ఘటోత్కచుడిగా నటించిన అజరామర చిత్రం (5 అక్షరాలు)' },
-              { num: 3, dir: 'across', row: 2, col: 0, text: '3. మాహిష్మతి సామ్రాజ్యపు వీరుడు (4 అక్షరాలు)' },
-              { num: 2, dir: 'down', row: 0, col: 2, text: '2. "బలుపు" — రవితేజ సూపర్ హిట్ చిత్రం (4 అక్షరాలు)' }
-            ]
+            numbers: { '1,0': 1, '0,1': 2 },
+            across: { row: 1, col: 0, len: 3, clue: 'సామెత: "కందకు లేని దురద కత్తిపీటకు ఎందుకు / నిండు _____ తొణకదు"' },
+            down: { row: 0, col: 1, len: 3, clue: 'సామెత: "కరువులో అధికమాసం" (కరువు)' },
+            keyboard: ['చె', 'రు', 'క', 'నీ', 'వు', 'రు', 'మ', 'లు']
           }
         ]
       }
     };
 
-    // Pure Jumble Bank (NO initial clue shown; hints are bought on demand)
+    // Fix Level 1 General Words to be 100% authentic Telugu words (వెన్నెల x మబ్బు / ఆకాశం x కమలం)
+    CROSSWORD_CATEGORIES.general.levels[0] = {
+      rows: 3, cols: 3,
+      solution: [
+        [null, 'ఆ', null],
+        ['క', 'మ', 'లం'],
+        [null, 'ర', null]
+      ],
+      numbers: { '1,0': 1, '0,1': 2 },
+      across: { row: 1, col: 0, len: 3, clue: 'నీటిలో వికసించే జాతీయ పుష్పం (తామర)' },
+      down: { row: 0, col: 1, len: 3, clue: 'మేఘాలు, నక్షత్రాలు ఉండే నింగి ("అమరం" / ఆకాశం)' },
+      keyboard: ['క', 'మ', 'ఆ', 'గా', 'లం', 'ర', 'పూ', 'లి']
+    };
+    CROSSWORD_CATEGORIES.general.levels[1] = {
+      rows: 3, cols: 3,
+      solution: [
+        [null, 'వె', null],
+        ['చం', 'ద', 'నం'],
+        [null, 'ర', null]
+      ],
+      numbers: { '1,0': 1, '0,1': 2 },
+      across: { row: 1, col: 0, len: 3, clue: 'సువాసన వెదజల్లే గంధపు చెక్క' },
+      down: { row: 0, col: 1, len: 3, clue: 'భయంతో కలిగే వణుకు ("వెదర" / బెదురు)' },
+      keyboard: ['చం', 'ద', 'వె', 'నీ', 'నం', 'ర', 'రు', 'గా']
+    };
+
+    // Pure Jumble Bank (NO initial clue shown!)
     const JUMBLE_BANK = [
       { id: 'g1', word: 'గోలీసోడా', hint1: '90s వేసవి సెలవుల్లో తాగే గాజు సీసా పానీయం (4 అక్షరాలు).', hint2: 'మొదటి అక్షరం "గో", చివరి అక్షరం "డా".' },
-      { id: 'g2', word: 'బొమ్మరిల్లు', hint1: 'సిద్ధార్థ్, జెనీలియా నటించిన కుటుంబ కథా చిత్రం (5 అక్షరాలు).', hint2: 'మొదటి అక్షరం "బొ", చివరి అక్షరం "ల్లు".' },
-      { id: 'g3', word: 'చందమామ', hint1: 'చిన్నప్పుడు కథలు చదువుకునే నెలవంక పుస్తకం (4 అక్షరాలు).', hint2: 'మొదటి అక్షరం "చం", చివరి అక్షరం "మ".' },
-      { id: 'g4', word: 'అష్టాచమ్మా', hint1: 'గవ్వలు లేదా చింతపిక్కలతో ఆడే సంప్రదాయ ఆట (4 అక్షరాలు).', hint2: 'మొదటి అక్షరం "అ", చివరి అక్షరం "మ్మా".' },
-      { id: 'g5', word: 'సిరివెన్నెల', hint1: 'చల్లని వెన్నెల / ప్రముఖ సినీ గేయ రచయిత పేరు (5 అక్షరాలు).', hint2: 'మొదటి అక్షరం "సి", చివరి అక్షరం "ల".' }
+      { id: 'g2', word: 'చందమామ', hint1: 'చిన్నప్పుడు కథలు చదువుకునే నెలవంక పుస్తకం (4 అక్షరాలు).', hint2: 'మొదటి అక్షరం "చం", చివరి అక్షరం "మ".' },
+      { id: 'g3', word: 'సిరివెన్నెల', hint1: 'చల్లని వెన్నెల / ప్రముఖ సినీ గేయ రచయిత పేరు (5 అక్షరాలు).', hint2: 'మొదటి అక్షరం "సి", చివరి అక్షరం "ల".' },
+      { id: 'g4', word: 'మధురస్మృతి', hint1: 'తీపి జ్ఞాపకం (5 అక్షరాలు).', hint2: 'మొదటి అక్షరం "మ", చివరి అక్షరం "తి".' }
     ];
 
     const KAVI_LIST = [
+      {
+        name: 'ప్రజాకవి వేమన',
+        era: 'శతక సాహిత్య శిఖరం',
+        bio: 'సరళమైన ఆటవెలది పద్యాలతో సామాన్య ప్రజలకు సైతం అర్థమయ్యేలా జీవిత సత్యాలను బోధించిన మహా యోగి వేమన.',
+        quote: '“ఉప్పు కప్పురంబు నొక్కపోలికనుండు చూడ చూడ రుచుల జాడ వేరు!”'
+      },
       {
         name: 'మహాకవి శ్రీశ్రీ (శ్రీరంగం శ్రీనివాసరావు)',
         era: 'ఆధునిక తెలుగు కవిత్వ యుగకర్త (1910 – 1983)',
@@ -932,14 +1004,8 @@
       {
         name: 'గురజాడ అప్పారావు (మహాకవి)',
         era: 'నవయుగ వైతాళికుడు (1862 – 1915)',
-        bio: 'వాడుక భాషకు పట్టం కడుతూ "కన్యాశుల్కం" నాటకాన్ని, దేశభక్తిని రగిలించే "దేశమును ప్రేమించుమన్నా" గేయాన్ని అందించిన మహనీయుడు.',
+        bio: 'వాడుక భాషకు పట్టం కడుతూ "కన్యాశుల్కం" నాటకాన్ని, "దేశమును ప్రేమించుమన్నా" గేయాన్ని అందించిన మహనీయుడు.',
         quote: '“దేశమంటే మట్టి కాదోయ్, దేశమంటే మనుషులోయ్!”'
-      },
-      {
-        name: 'ప్రజాకవి వేమన',
-        era: 'శతక సాహిత్య శిఖరం',
-        bio: 'సరళమైన ఆటవెలది పద్యాలతో సామాన్య ప్రజలకు సైతం అర్థమయ్యేలా జీవిత సత్యాలను బోధించిన మహా యోగి వేమన.',
-        quote: '“ఉప్పు కప్పురంబు నొక్కపోలికనుండు చూడ చూడ రుచుల జాడ వేరు!”'
       }
     ];
 
@@ -949,10 +1015,10 @@
     const state = {
       score: 50,
       completedLevelsTotal: 0,
-      activeCwCat: 'mixed',
-      cwIndices: { mixed: 0, sametalu: 0, padavinodam: 0, cinema: 0 },
-      cwSavedBoards: {}, // Pause & Resume per category
-      selectedCell: null,
+      activeCwCat: 'padyalu',
+      cwIndices: { general: 0, padyalu: 0, sametalu: 0 },
+      cwSavedBoards: {},
+      selectedCell: { r: 1, c: 0 },
       activeDir: 'across',
       cwLocked: false,
       cwHintsUsed: 0,
@@ -964,13 +1030,12 @@
     function updateScore(delta) {
       state.score = Math.max(0, state.score + delta);
       document.getElementById('scoreDisplay').textContent = state.score;
-      Object.keys(CROSSWORD_CATEGORIES).forEach(catKey => {
-        const el = document.getElementById(`badge-${catKey}`);
-        if (el) {
-          const lvlNum = (state.cwIndices[catKey] % CROSSWORD_CATEGORIES[catKey].levels.length) + 1;
-          el.textContent = catKey === 'padavinodam' ? `Level ${lvlNum} • 2 Hints → Skip` : `Level ${lvlNum}`;
-        }
+      Object.keys(CROSSWORD_CATEGORIES).forEach(k => {
+        const el = document.getElementById(`badge-${k}`);
+        if (el) el.textContent = `స్థాయి ${(state.cwIndices[k] % CROSSWORD_CATEGORIES[k].levels.length) + 1} →`;
       });
+      const curLvl = (state.cwIndices[state.activeCwCat] % CROSSWORD_CATEGORIES[state.activeCwCat].levels.length) + 1;
+      document.getElementById('levelBadgeTop').textContent = `స్థాయి ${curLvl}`;
     }
 
     function showScreen(screenId) {
@@ -985,7 +1050,7 @@
 
     function goMenu() {
       showScreen('menuScreen');
-      parrotSpeak('మళ్లీ మెనూలోకి వచ్చాము! ఏ క్రాస్‌వర్డ్ ఆడదాం?');
+      parrotSpeak('కావలసిన వర్గాన్ని ఎంచుకోండి!');
     }
 
     function handlePostLevelFlow(nextCallback) {
@@ -1000,7 +1065,7 @@
         updateScore(30);
         state.pendingAfterModal = nextCallback;
         document.getElementById('kaviModal').classList.remove('hidden');
-        parrotSpeak(`అభినందనలు! ${state.completedLevelsTotal} లెవెల్స్ పూర్తి చేశారు. ఇదిగో కవి పరిచయం!`);
+        parrotSpeak(`అభినందనలు! ${state.completedLevelsTotal} స్థాయిలు పూర్తి చేశారు. ఇదిగో కవి పరిచయం!`);
       } else {
         openBonusJumbleModal(nextCallback);
       }
@@ -1014,48 +1079,62 @@
     }
 
     // =========================================================
-    // 5. UNIFIED CROSSWORD ENGINE (Auto-Complete +80, 2-Hint Skip, Reveal & Skip 0 Pts)
+    // 5. INTERSECTING CROSSWORD ENGINE (Matches Screenshot Layout)
     // =========================================================
     function openCrosswordCategory(catKey) {
       state.activeCwCat = catKey;
       showScreen('crosswordScreen');
+
+      ['general', 'padyalu', 'sametalu'].forEach(k => {
+        document.getElementById(`tab-${k}`).classList.toggle('active', k === catKey);
+      });
+
       const catObj = CROSSWORD_CATEGORIES[catKey];
       const lvlIdx = state.cwIndices[catKey] % catObj.levels.length;
       const lvl = catObj.levels[lvlIdx];
+      updateScore(0);
 
       if (!state.cwSavedBoards[catKey]) {
         initCrosswordBoard(catKey, lvl);
       } else {
         state.cwLocked = false;
         state.cwHintsUsed = state.cwSavedBoards[catKey].hintsUsed || 0;
-        updateCwActionButtons();
-        renderCrossword(lvl);
+        selectDirection('across', false);
       }
-      parrotSpeak(`${catObj.label} క్రాస్‌వర్డ్ సిద్ధంగా ఉంది! మీరే పూర్తి చేస్తే 80 పాయింట్లు!`);
+      parrotSpeak(`స్థాయి ${lvlIdx + 1}: సంఖ్య (1) లేదా (2) నొక్కి సూచన వినండి.`);
     }
 
     function initCrosswordBoard(catKey, lvl) {
       state.cwLocked = false;
       state.cwHintsUsed = 0;
       const userGrid = lvl.solution.map(row => row.map(c => (c ? '' : null)));
-      let firstCell = null;
-      outer: for (let r = 0; r < lvl.rows; r++) {
-        for (let c = 0; c < lvl.cols; c++) {
-          if (lvl.solution[r][c]) { firstCell = { r, c }; break outer; }
-        }
-      }
-      state.selectedCell = firstCell;
-      state.activeDir = 'across';
       state.cwSavedBoards[catKey] = { userGrid, hintsUsed: 0, revealed: false };
       document.getElementById('cwFeedback').textContent = '';
-      updateCwActionButtons();
-      renderCrossword(lvl);
+      selectDirection('across', false);
     }
 
-    function updateCwActionButtons() {
+    function selectDirection(dir, speakClue = true) {
+      state.activeDir = dir;
+      const catObj = CROSSWORD_CATEGORIES[state.activeCwCat];
+      const lvl = catObj.levels[state.cwIndices[state.activeCwCat] % catObj.levels.length];
+
+      document.getElementById('dirAcrossBtn').classList.toggle('active', dir === 'across');
+      document.getElementById('dirDownBtn').classList.toggle('active', dir === 'down');
+
+      const wordMeta = dir === 'across' ? lvl.across : lvl.down;
+      state.selectedCell = { r: wordMeta.row, c: wordMeta.col };
+
+      document.getElementById('activeClueBadge').textContent = dir === 'across' ? 'అడ్డం (1)' : 'నిలువు (2)';
+      document.getElementById('activeClueText').textContent = wordMeta.clue;
+
+      updateCwButtons();
+      renderCrossword(lvl);
+      if (speakClue) parrotSpeak(wordMeta.clue);
+    }
+
+    function updateCwButtons() {
       const skipBtn = document.getElementById('cwSkipBtn');
       const hintBtn = document.getElementById('cwHintBtn');
-      // Show Skip button once 2 hints have been used!
       if (state.cwHintsUsed >= 2 && !state.cwLocked) {
         skipBtn.classList.remove('hidden');
       } else {
@@ -1065,78 +1144,73 @@
     }
 
     function renderCrossword(lvl) {
-      const catObj = CROSSWORD_CATEGORIES[state.activeCwCat];
       const boardState = state.cwSavedBoards[state.activeCwCat];
-      document.getElementById('cwCatBadge').textContent = catObj.label;
-      document.getElementById('cwTitle').textContent = lvl.title;
-
-      const grid = document.getElementById('cwGrid');
-      grid.style.gridTemplateColumns = `repeat(${lvl.cols}, 50px)`;
-      grid.innerHTML = '';
+      const boardBox = document.getElementById('cwBoardBox');
+      boardBox.style.gridTemplateColumns = `repeat(${lvl.cols}, 56px)`;
+      boardBox.innerHTML = '';
 
       for (let r = 0; r < lvl.rows; r++) {
         for (let c = 0; c < lvl.cols; c++) {
           const sol = lvl.solution[r][c];
-          const div = document.createElement('div');
           if (!sol) {
-            div.className = 'cw-cell block';
+            // Transparent spacer — NO black square blocks!
+            const spacer = document.createElement('div');
+            spacer.className = 'cw-spacer';
+            boardBox.appendChild(spacer);
           } else {
-            const isSel = !state.cwLocked && state.selectedCell && state.selectedCell.r === r && state.selectedCell.c === c;
-            const statusClass = state.cwLocked
-              ? (boardState.revealed ? 'revealed-cell' : 'solved-cell')
-              : '';
-            div.className = `cw-cell active-cell ${isSel ? 'selected' : ''} ${statusClass}`;
+            const tile = document.createElement('div');
+            const inActiveWord = (state.activeDir === 'across' && r === lvl.across.row) ||
+                                 (state.activeDir === 'down' && c === lvl.down.col);
+            const isCursor = !state.cwLocked && state.selectedCell && state.selectedCell.r === r && state.selectedCell.c === c;
+            const statusCls = state.cwLocked ? (boardState.revealed ? 'revealed-cell' : 'solved-cell') : '';
+
+            tile.className = `cw-tile-cell ${inActiveWord ? 'in-active-word' : ''} ${isCursor ? 'cursor-cell' : ''} ${statusCls}`;
 
             if (lvl.numbers[`${r},${c}`]) {
-              const n = document.createElement('span');
-              n.className = 'cell-num';
-              n.textContent = lvl.numbers[`${r},${c}`];
-              div.appendChild(n);
+              const numSpan = document.createElement('span');
+              numSpan.className = 'cell-num';
+              numSpan.textContent = lvl.numbers[`${r},${c}`];
+              tile.appendChild(numSpan);
             }
-            const t = document.createElement('span');
-            t.textContent = boardState.userGrid[r][c] || '';
-            div.appendChild(t);
 
-            div.onclick = () => {
+            const valSpan = document.createElement('span');
+            valSpan.textContent = boardState.userGrid[r][c] || '';
+            tile.appendChild(valSpan);
+
+            tile.onclick = () => {
               if (state.cwLocked) return;
+              // Clicking a cell on across-only or down-only automatically switches direction cleanly
+              if (r === lvl.across.row && c !== lvl.down.col && state.activeDir !== 'across') {
+                state.activeDir = 'across';
+                document.getElementById('dirAcrossBtn').classList.add('active');
+                document.getElementById('dirDownBtn').classList.remove('active');
+                document.getElementById('activeClueBadge').textContent = 'అడ్డం (1)';
+                document.getElementById('activeClueText').textContent = lvl.across.clue;
+              } else if (c === lvl.down.col && r !== lvl.across.row && state.activeDir !== 'down') {
+                state.activeDir = 'down';
+                document.getElementById('dirDownBtn').classList.add('active');
+                document.getElementById('dirAcrossBtn').classList.remove('active');
+                document.getElementById('activeClueBadge').textContent = 'నిలువు (2)';
+                document.getElementById('activeClueText').textContent = lvl.down.clue;
+              }
               state.selectedCell = { r, c };
               renderCrossword(lvl);
             };
+            boardBox.appendChild(tile);
           }
-          grid.appendChild(div);
         }
       }
 
-      // Render Clues
-      const across = document.getElementById('acrossClues');
-      const down = document.getElementById('downClues');
-      across.innerHTML = '';
-      down.innerHTML = '';
-      lvl.clues.forEach(cl => {
-        const d = document.createElement('div');
-        d.className = 'clue-item';
-        d.textContent = cl.text;
-        d.onclick = () => {
-          if (state.cwLocked) return;
-          state.activeDir = cl.dir;
-          state.selectedCell = { r: cl.row, c: cl.col };
-          renderCrossword(lvl);
-        };
-        (cl.dir === 'across' ? across : down).appendChild(d);
-      });
-
-      // Render Akshara Tile Bank
-      const tiles = [];
-      lvl.solution.forEach(r => r.forEach(c => { if (c) tiles.push(c); }));
-      const bank = document.getElementById('cwTileBank');
-      bank.innerHTML = '';
-      [...tiles].sort().forEach(ak => {
-        const b = document.createElement('button');
-        b.className = 'akshara-tile';
-        b.textContent = ak;
-        b.disabled = state.cwLocked;
-        b.onclick = () => placeCwAkshara(ak);
-        bank.appendChild(b);
+      // Render 4x2 Akshara Keyboard
+      const kb = document.getElementById('cwKeyboard');
+      kb.innerHTML = '';
+      lvl.keyboard.forEach(ak => {
+        const btn = document.createElement('button');
+        btn.className = 'key-tile';
+        btn.textContent = ak;
+        btn.disabled = state.cwLocked;
+        btn.onclick = () => placeCwAkshara(ak);
+        kb.appendChild(btn);
       });
     }
 
@@ -1149,7 +1223,7 @@
 
       boardState.userGrid[r][c] = ak;
 
-      // Move cursor to next open cell in active word
+      // Advance cursor along active word
       if (state.activeDir === 'across' && c + 1 < lvl.cols && lvl.solution[r][c + 1]) {
         state.selectedCell = { r, c: c + 1 };
       } else if (state.activeDir === 'down' && r + 1 < lvl.rows && lvl.solution[r + 1][c]) {
@@ -1171,14 +1245,13 @@
     function buyCwHint() {
       if (state.cwLocked || !state.selectedCell) return;
       if (state.score < 15) {
-        parrotSpeak('హింట్ కొనడానికి కనీసం 15 పాయింట్లు ఉండాలి!');
+        parrotSpeak('సహాయం కోసం కనీసం 15 పాయింట్లు ఉండాలి!');
         return;
       }
       const catObj = CROSSWORD_CATEGORIES[state.activeCwCat];
       const lvl = catObj.levels[state.cwIndices[state.activeCwCat] % catObj.levels.length];
       const boardState = state.cwSavedBoards[state.activeCwCat];
 
-      // Find an unsolved cell (prefer selected cell if empty/wrong, else first unsolved cell)
       let target = state.selectedCell;
       if (boardState.userGrid[target.r][target.c] === lvl.solution[target.r][target.c]) {
         outer: for (let r = 0; r < lvl.rows; r++) {
@@ -1196,19 +1269,18 @@
       state.cwHintsUsed++;
       boardState.hintsUsed = state.cwHintsUsed;
       updateScore(-15);
-      updateCwActionButtons();
+      updateCwButtons();
       renderCrossword(lvl);
 
       if (state.cwHintsUsed === 2) {
         parrotSpeak('2 హింట్లు తీసుకున్నారు — ఇప్పుడు కావాలంటే Skip Level బటన్ వాడుకోవచ్చు!');
       } else {
-        parrotSpeak('ఒక అక్షరం హింట్ ఇచ్చాను!');
+        parrotSpeak('ఒక అక్షరం సహాయం అందించాను!');
       }
 
       checkIfCrosswordSelfSolved(lvl, boardState);
     }
 
-    // Awards +80 Points ONLY when the player solves the crossword themselves!
     function checkIfCrosswordSelfSolved(lvl, boardState) {
       let allMatch = true;
       for (let r = 0; r < lvl.rows; r++) {
@@ -1221,7 +1293,7 @@
       if (!allMatch) return;
 
       state.cwLocked = true;
-      updateCwActionButtons();
+      updateCwButtons();
       updateScore(80);
       const fb = document.getElementById('cwFeedback');
       fb.textContent = '🎉 శభాష్! మీరే క్రాస్‌వర్డ్ పూర్తి చేశారు! (+80 Points)';
@@ -1240,15 +1312,12 @@
       }, 950);
     }
 
-    // Skip Level (Available after 2 Hints — 0 Points added)
     function skipCrosswordLevel() {
       if (state.cwLocked) return;
       state.cwLocked = true;
       const fb = document.getElementById('cwFeedback');
-      fb.textContent = '⏭ లెవెల్ స్కిప్ చేయబడింది (0 Points added). తర్వాతి లెవెల్‌కు వెళ్తున్నాము...';
+      fb.textContent = '⏭ స్థాయి స్కిప్ చేయబడింది (0 Points) — తర్వాతి స్థాయికి వెళ్తున్నాము...';
       fb.className = 'feedback err';
-      parrotSpeak('సరే, తర్వాతి లెవెల్‌కు వెళ్దాం!');
-
       const completedCat = state.activeCwCat;
       setTimeout(() => {
         state.cwIndices[completedCat]++;
@@ -1258,11 +1327,10 @@
       }, 900);
     }
 
-    // Check Answer & Skip Button: Reveals full solution, gives 0 Points, and auto-skips to next level!
     function revealAndSkipCrossword() {
       if (state.cwLocked) return;
       state.cwLocked = true;
-      updateCwActionButtons();
+      updateCwButtons();
 
       const catObj = CROSSWORD_CATEGORIES[state.activeCwCat];
       const lvl = catObj.levels[state.cwIndices[state.activeCwCat] % catObj.levels.length];
@@ -1270,18 +1338,16 @@
 
       for (let r = 0; r < lvl.rows; r++) {
         for (let c = 0; c < lvl.cols; c++) {
-          if (lvl.solution[r][c]) {
-            boardState.userGrid[r][c] = lvl.solution[r][c];
-          }
+          if (lvl.solution[r][c]) boardState.userGrid[r][c] = lvl.solution[r][c];
         }
       }
       boardState.revealed = true;
       renderCrossword(lvl);
 
       const fb = document.getElementById('cwFeedback');
-      fb.textContent = '👁 సమాధానాలు చూపించబడ్డాయి (0 Points) — ఆటోమేటిక్‌గా తర్వాతి లెవెల్‌కు వెళ్తున్నాము...';
+      fb.textContent = '👁 సమాధానాలు చూపించబడ్డాయి (0 Points) — ఆటోమేటిక్‌గా తర్వాతి స్థాయికి వెళ్తున్నాము...';
       fb.className = 'feedback err';
-      parrotSpeak('సమాధానాలు చూపించాను. పాయింట్లు లేకుండా తర్వాతి లెవెల్‌కు వెళ్తున్నాము!');
+      parrotSpeak('సమాధానాలు చూపించాను. పాయింట్లు లేకుండా తర్వాతి స్థాయికి వెళ్తున్నాము!');
 
       const completedCat = state.activeCwCat;
       setTimeout(() => {
@@ -1393,7 +1459,6 @@
       }
     }
 
-    // Standalone Jumble Mode
     let standaloneHintsUsed = 0;
     const standaloneJumble = new TileWordController({
       slotsId: 'jSlots',
@@ -1417,18 +1482,14 @@
       hb.innerHTML = '';
       const btn = document.getElementById('jBuyHintBtn');
       btn.disabled = false;
-      btn.textContent = '💡 Buy Hint (-15 Pts)';
+      btn.textContent = '💡 Buy Hint (-15)';
       standaloneJumble.loadWord(item.word);
     }
 
     function buyStandaloneJumbleHint() {
       const item = JUMBLE_BANK[state.jIdx % JUMBLE_BANK.length];
       const hints = [item.hint1, item.hint2];
-      if (standaloneHintsUsed >= hints.length) return;
-      if (state.score < 15) {
-        parrotSpeak('హింట్ కోసం 15 పాయింట్లు కావాలి!');
-        return;
-      }
+      if (standaloneHintsUsed >= hints.length || state.score < 15) return;
       updateScore(-15);
       const hb = document.getElementById('jHintBox');
       hb.classList.remove('hidden');
@@ -1436,7 +1497,7 @@
       standaloneHintsUsed++;
       if (standaloneHintsUsed >= hints.length) {
         document.getElementById('jBuyHintBtn').disabled = true;
-        document.getElementById('jBuyHintBtn').textContent = '💡 All Hints Used';
+        document.getElementById('jBuyHintBtn').textContent = '💡 Hints Used';
       }
     }
 
@@ -1454,7 +1515,6 @@
       loadStandaloneJumble();
     }
 
-    // Optional Post-Level Bonus Modal
     let bonusHintsUsed = 0;
     let currentBonusItem = null;
     const bonusJumble = new TileWordController({
@@ -1478,7 +1538,7 @@
       hb.innerHTML = '';
       const btn = document.getElementById('bBuyHintBtn');
       btn.disabled = false;
-      btn.textContent = '💡 Buy Hint (-15 Pts)';
+      btn.textContent = '💡 Buy Hint (-15)';
 
       bonusJumble.loadWord(currentBonusItem.word);
       document.getElementById('bonusModal').classList.remove('hidden');
@@ -1487,8 +1547,7 @@
     function buyBonusJumbleHint() {
       if (!currentBonusItem) return;
       const hints = [currentBonusItem.hint1, currentBonusItem.hint2];
-      if (bonusHintsUsed >= hints.length) return;
-      if (state.score < 15) return;
+      if (bonusHintsUsed >= hints.length || state.score < 15) return;
       updateScore(-15);
       const hb = document.getElementById('bHintBox');
       hb.classList.remove('hidden');
@@ -1496,7 +1555,7 @@
       bonusHintsUsed++;
       if (bonusHintsUsed >= hints.length) {
         document.getElementById('bBuyHintBtn').disabled = true;
-        document.getElementById('bBuyHintBtn').textContent = '💡 All Hints Used';
+        document.getElementById('bBuyHintBtn').textContent = '💡 Hints Used';
       }
     }
 
