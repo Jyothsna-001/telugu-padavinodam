@@ -159,6 +159,11 @@
       border-color: var(--gold);
       color: #fef3c7;
     }
+    .btn-nav.muted, .btn-sec.muted {
+      background: rgba(251, 113, 133, 0.16);
+      border-color: var(--coral);
+      color: #fecdd3;
+    }
 
     /* Parrot Dialogue Bar */
     .parrot-banner {
@@ -273,7 +278,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
-    /* Centered Intersecting Grid (No black boxes) */
+    /* Centered Intersecting Grid */
     .cw-stage {
       display: flex;
       justify-content: center;
@@ -544,7 +549,7 @@
   </div>
 
   <div class="app-shell">
-    <!-- TOP BAR -->
+    <!-- TOP BAR (Includes Permanent Mute / Unmute Toggle!) -->
     <header class="topbar">
       <div class="brand-wrap">
         <svg id="perchedParrot" class="perched-parrot" viewBox="0 0 200 160" title="అక్షర మిత్ర" onclick="parrotSpeak(currentParrotLine)">
@@ -566,6 +571,7 @@
       <div class="topbar-actions">
         <div class="score-pill">⭐ <span id="scoreDisplay">50</span></div>
         <span id="levelBadgeTop" class="pill-badge">స్థాయి 1</span>
+        <button id="topMuteBtn" class="btn-nav" title="అక్షర మిత్ర వాయిస్ ఆన్ / మ్యూట్" onclick="toggleSpeaker()">🔊 వాయిస్ ఆన్</button>
         <button class="btn-nav" onclick="showScreen('guideScreen')">📖 Guide</button>
         <button id="homeBtn" class="btn-nav menu-highlight hidden" onclick="goMenu()">🏠 Main Menu</button>
       </div>
@@ -574,7 +580,10 @@
     <!-- AKSHARA MITRA PARROT VOICE BANNER -->
     <div class="parrot-banner">
       <div>🦜 <strong>అక్షర మిత్ర:</strong> <span id="parrotText">స్థాయి 1: సంఖ్య (1) లేదా (2) నొక్కి సూచన వినండి.</span></div>
-      <button class="btn btn-sec" style="padding:5px 10px; font-size:0.78rem;" onclick="parrotSpeak(currentParrotLine)">🔊 విను</button>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button id="bannerListenBtn" class="btn btn-sec" style="padding:5px 10px; font-size:0.78rem;" onclick="parrotSpeak(currentParrotLine)">🔊 విను</button>
+        <button id="bannerMuteBtn" class="btn btn-sec" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleSpeaker()">🔇 Mute</button>
+      </div>
     </div>
 
     <!-- =========================================================
@@ -639,32 +648,35 @@
       </div>
       <div class="guide-list">
         <div class="guide-item">
-          <h4>1. నాలుగు క్రాస్‌వర్డ్ విభాగాలు (+80 Points)</h4>
+          <h4>1. అక్షర మిత్ర వాయిస్ & మ్యూట్ (Mute Option)</h4>
+          <p>పైనున్న <strong>🔊 వాయిస్ ఆన్ / 🔇 Mute</strong> బటన్ ద్వారా ఎప్పుడైనా చిలుకమ్మ వాయిస్‌ను ఆఫ్ చేసి మీ అంతట మీరే ప్రశాంతంగా చదువుతూ ఆడుకోవచ్చు.</p>
+        </div>
+        <div class="guide-item">
+          <h4>2. నాలుగు క్రాస్‌వర్డ్ విభాగాలు (+80 Points)</h4>
           <p><strong>సాధారణ పదాలు</strong>, <strong>పద్య రత్నాలు</strong>, <strong>సామెతలు</strong>, మరియు <strong>తెలుగు సినిమా</strong> విభాగాల్లో <strong>1. అడ్డం</strong> లేదా <strong>2. నిలువు</strong> గడులను ఎంచుకుని అక్షరాలు నింపండి. మీరే పూర్తి చేస్తే <strong>+80 పాయింట్లు</strong> లభిస్తాయి.</p>
         </div>
         <div class="guide-item">
-          <h4>2. 2 Hints పూర్తయ్యాకే Skip & Reveal ఆప్షన్లు తెరుచుకుంటాయి</h4>
+          <h4>3. 2 Hints పూర్తయ్యాకే Skip & Reveal ఆప్షన్లు తెరుచుకుంటాయి</h4>
           <p>
             • <strong>💡 సహాయం (-15 Pts):</strong> ఎంచుకున్న గడిలో సరైన అక్షరాన్ని నింపుతుంది.<br/>
-            • ఒక ప్రశ్నకు <strong>2 హింట్లు (2 Hints)</strong> వాడిన తర్వాతే <strong>⏭ Skip Level (0 Pts)</strong> మరియు <strong>👁 Reveal Answer & Skip (0 Pts)</strong> బటన్లు కనిపిస్తాయి — అంతకుముందు కనిపించవు.
+            • ఒక ప్రశ్నకు <strong>2 హింట్లు (2 Hints)</strong> వాడిన తర్వాతే <strong>⏭ Skip Level (0 Pts)</strong> మరియు <strong>👁 Reveal & Skip (0 Pts)</strong> బటన్లు కనిపిస్తాయి.
           </p>
         </div>
         <div class="guide-item">
-          <h4>3. ఎప్పుడైనా 🏠 Main Menu కి వెళ్లండి (ప్రోగ్రెస్ సేవ్ అవుతుంది)</h4>
+          <h4>4. ఎప్పుడైనా 🏠 Main Menu కి వెళ్లండి (ప్రోగ్రెస్ సేవ్ అవుతుంది)</h4>
           <p>పైనున్న <strong>🏠 Main Menu</strong> బటన్ నొక్కితే మీ ప్రస్తుత స్థాయి, గ్రిడ్‌లో నింపిన అక్షరాలు, మరియు స్కోరు అలాగే భద్రంగా ఉంటాయి.</p>
         </div>
         <div class="guide-item">
-          <h4>4. పద గజిబిజి (+50 Pts) & ప్రతి 5 స్థాయిలకు కవి పరిచయం (+30 Pts)</h4>
+          <h4>5. పద గజిబిజి (+50 Pts) & ప్రతి 5 స్థాయిలకు కవి పరిచయం (+30 Pts)</h4>
           <p>పద గజిబిజిలో మొదట క్లూ ఉండదు (అవసరమైతే Hint కొనవచ్చు). ప్రతి 5 స్థాయిలు పూర్తయ్యాక మహాకవి పరిచయం మరియు <strong>+30 బోనస్ పాయింట్లు</strong> అందుతాయి.</p>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         4. CROSSWORD SCREEN (Exact Grid Style + 2-Hint Gate for Skip)
+         4. CROSSWORD SCREEN
          ========================================================= -->
     <section id="crosswordScreen" class="panel hidden">
-      <!-- Top Category Switcher Pills (All 4 Crossword Categories) -->
       <div class="cat-tabs">
         <button id="tab-general" class="cat-tab" onclick="openCrosswordCategory('general')">సాధారణ పదాలు</button>
         <button id="tab-padyalu" class="cat-tab" onclick="openCrosswordCategory('padyalu')">పద్య రత్నాలు</button>
@@ -672,18 +684,15 @@
         <button id="tab-cinema" class="cat-tab" onclick="openCrosswordCategory('cinema')">తెలుగు సినిమా</button>
       </div>
 
-      <!-- 1. అడ్డం / 2. నిలువు Tabs -->
       <div class="dir-tabs">
         <button id="dirAcrossBtn" class="dir-tab active" onclick="selectDirection('across')">1. అడ్డం</button>
         <button id="dirDownBtn" class="dir-tab" onclick="selectDirection('down')">2. నిలువు</button>
       </div>
 
-      <!-- Centered Intersecting Grid -->
       <div class="cw-stage">
         <div id="cwBoardBox" class="cw-board-box"></div>
       </div>
 
-      <!-- Active Clue Card + Hint Button -->
       <div class="active-clue-card">
         <div>
           <span id="activeClueBadge" class="clue-dir-tag">అడ్డం (1)</span>
@@ -694,15 +703,12 @@
         </button>
       </div>
 
-      <!-- 4x2 Akshara Tile Keyboard -->
       <div id="cwKeyboard" class="keyboard-grid"></div>
 
-      <!-- Bottom Action Buttons -->
       <div class="bottom-actions">
         <button class="btn btn-sec" onclick="clearCwCell()">⌫ తొలగించు</button>
         <button id="speakerToggleBtn" class="btn btn-sec" onclick="toggleSpeaker()">🔊 వాయిస్ ఆన్</button>
         <button class="btn btn-sec" style="grid-column: 1 / -1;" onclick="goMenu()">🏠 Main Menu (Save Current Level & Score)</button>
-        <!-- BOTH Skip & Reveal stay HIDDEN until 2 hints are exhausted for this question! -->
         <button id="cwSkipBtn" class="btn btn-teal hidden" onclick="skipCrosswordLevel()">⏭ Skip Level (0 Pts)</button>
         <button id="cwRevealBtn" class="btn btn-coral hidden" onclick="revealAndSkipCrossword()">👁 Reveal & Skip (0 Pts)</button>
       </div>
@@ -711,7 +717,7 @@
     </section>
 
     <!-- =========================================================
-         5. STANDALONE AKSHARA JUMBLE (No Initial Statement + 2-Hint Skip Gate)
+         5. STANDALONE AKSHARA JUMBLE
          ========================================================= -->
     <section id="jumbleScreen" class="panel hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -729,7 +735,6 @@
         <button class="btn btn-sec" onclick="standaloneJumble.clear()">↩ Clear</button>
         <button id="jBuyHintBtn" class="btn btn-sec" onclick="buyStandaloneJumbleHint()">💡 Buy Hint (0/2 • -15)</button>
         <button class="btn btn-sec" onclick="goMenu()">🏠 Main Menu</button>
-        <!-- Hidden until 2 hints are exhausted on this jumble word -->
         <button id="jSkipBtn" class="btn btn-coral hidden" style="grid-column: 1 / -1;" onclick="revealAndSkipStandaloneJumble()">👁 Show & Skip (0 Pts)</button>
       </div>
       <div id="jFeedback" class="feedback"></div>
@@ -776,7 +781,7 @@
 
   <script>
     // =========================================================
-    // 1. AKSHARA MITRA PARROT VOICE ENGINE
+    // 1. AKSHARA MITRA PARROT VOICE ENGINE + FULL MUTE SYNC
     // =========================================================
     let speakerEnabled = true;
     let currentParrotLine = 'స్థాయి 1: సంఖ్య (1) లేదా (2) నొక్కి సూచన వినండి.';
@@ -822,10 +827,29 @@
       }
     }
 
+    function syncSpeakerUI() {
+      const topBtn = document.getElementById('topMuteBtn');
+      const bottomBtn = document.getElementById('speakerToggleBtn');
+      const bannerMuteBtn = document.getElementById('bannerMuteBtn');
+      const bannerListenBtn = document.getElementById('bannerListenBtn');
+
+      if (speakerEnabled) {
+        if (topBtn) { topBtn.textContent = '🔊 వాయిస్ ఆన్'; topBtn.classList.remove('muted'); }
+        if (bottomBtn) { bottomBtn.textContent = '🔊 వాయిస్ ఆన్'; bottomBtn.classList.remove('muted'); }
+        if (bannerMuteBtn) { bannerMuteBtn.textContent = '🔇 Mute'; bannerMuteBtn.classList.remove('muted'); }
+        if (bannerListenBtn) bannerListenBtn.disabled = false;
+      } else {
+        if (topBtn) { topBtn.textContent = '🔇 వాయిస్ మ్యూట్'; topBtn.classList.add('muted'); }
+        if (bottomBtn) { bottomBtn.textContent = '🔇 వాయిస్ ఆఫ్'; bottomBtn.classList.add('muted'); }
+        if (bannerMuteBtn) { bannerMuteBtn.textContent = '🔊 Unmute'; bannerMuteBtn.classList.add('muted'); }
+        if (bannerListenBtn) bannerListenBtn.disabled = true;
+      }
+    }
+
     function toggleSpeaker() {
       speakerEnabled = !speakerEnabled;
-      const btn = document.getElementById('speakerToggleBtn');
-      if (btn) btn.textContent = speakerEnabled ? '🔊 వాయిస్ ఆన్' : '🔇 వాయిస్ ఆఫ్';
+      syncSpeakerUI();
+      saveState();
       if (speakerEnabled) {
         parrotSpeak(currentParrotLine);
       } else {
@@ -841,6 +865,7 @@
 
     window.addEventListener('load', () => {
       loadSavedState();
+      syncSpeakerUI();
       updateScore(0);
       setTimeout(() => {
         const intro = document.getElementById('introOverlay');
@@ -878,7 +903,7 @@
     }
 
     // =========================================================
-    // 3. ALL 4 CROSSWORD CATEGORIES (Including Telugu Cinema!)
+    // 3. ALL 4 CROSSWORD CATEGORIES
     // =========================================================
     const CROSSWORD_CATEGORIES = {
       general: {
@@ -999,7 +1024,6 @@
       }
     };
 
-    // Pure Jumble Bank (NO initial clue shown!)
     const JUMBLE_BANK = [
       { id: 'g1', word: 'గోలీసోడా', hint1: '90s వేసవి సెలవుల్లో తాగే గాజు సీసా పానీయం (4 అక్షరాలు).', hint2: 'మొదటి అక్షరం "గో", చివరి అక్షరం "డా".' },
       { id: 'g2', word: 'చందమామ', hint1: 'చిన్నప్పుడు కథలు చదువుకునే నెలవంక పుస్తకం (4 అక్షరాలు).', hint2: 'మొదటి అక్షరం "చం", చివరి అక్షరం "మ".' },
@@ -1029,7 +1053,7 @@
     ];
 
     // =========================================================
-    // 4. PERSISTENT STATE (Never Loses Level, Score, or Board on Menu Switch!)
+    // 4. PERSISTENT STATE
     // =========================================================
     const STORAGE_KEY = 'akshara_mitra_save_v1';
 
@@ -1038,7 +1062,7 @@
       completedLevelsTotal: 0,
       activeCwCat: 'general',
       cwIndices: { general: 0, padyalu: 0, sametalu: 0, cinema: 0 },
-      cwSavedBoards: {}, // Stores userGrid & hintsUsed per category!
+      cwSavedBoards: {},
       selectedCell: { r: 1, c: 0 },
       activeDir: 'across',
       cwLocked: false,
@@ -1057,7 +1081,8 @@
           cwIndices: state.cwIndices,
           cwSavedBoards: state.cwSavedBoards,
           jIdx: state.jIdx,
-          usedBonusIds: state.usedBonusIds
+          usedBonusIds: state.usedBonusIds,
+          speakerEnabled
         }));
       } catch (e) {}
     }
@@ -1074,6 +1099,7 @@
         if (parsed.cwSavedBoards) state.cwSavedBoards = parsed.cwSavedBoards;
         if (typeof parsed.jIdx === 'number') state.jIdx = parsed.jIdx;
         if (Array.isArray(parsed.usedBonusIds)) state.usedBonusIds = parsed.usedBonusIds;
+        if (typeof parsed.speakerEnabled === 'boolean') speakerEnabled = parsed.speakerEnabled;
       } catch (e) {}
     }
 
@@ -1133,7 +1159,7 @@
     }
 
     // =========================================================
-    // 5. INTERSECTING CROSSWORD ENGINE (With Strict 2-Hint Skip Gate)
+    // 5. INTERSECTING CROSSWORD ENGINE
     // =========================================================
     function openCrosswordCategory(catKey) {
       state.activeCwCat = catKey;
@@ -1196,7 +1222,6 @@
       hintBtn.innerHTML = `💡 సహాయం (${Math.min(state.cwHintsUsed, 2)}/2)<br/><span style="font-size:0.72rem; color:var(--gold);">(-15 పాయింట్లు)</span>`;
       hintBtn.disabled = state.cwLocked;
 
-      // STRICT RULE: Skip & Reveal stay hidden until 2 hints are exhausted for this question!
       if (state.cwHintsUsed >= 2 && !state.cwLocked) {
         skipBtn.classList.remove('hidden');
         revealBtn.classList.remove('hidden');
@@ -1420,7 +1445,7 @@
     }
 
     // =========================================================
-    // 6. AKSHARA JUMBLE CONTROLLER (Also Enforces 2-Hint Gate for Skip!)
+    // 6. AKSHARA JUMBLE CONTROLLER
     // =========================================================
     class TileWordController {
       constructor({ slotsId, poolId, fbId, points, onWin }) {
