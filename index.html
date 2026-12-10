@@ -63,7 +63,6 @@
     .bg-aksharas span:nth-child(5) { top: 50%; left: 3%; }
     .bg-aksharas span:nth-child(6) { top: 46%; right: 4%; }
 
-    /* Opening Flying Parrot Splash */
     .intro-overlay {
       position: fixed;
       inset: 0;
@@ -104,7 +103,6 @@
 
     .app-shell { width: 100%; max-width: 660px; position: relative; z-index: 1; }
 
-    /* Top Bar */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -165,7 +163,6 @@
       color: #fecdd3;
     }
 
-    /* Parrot Dialogue Bar */
     .parrot-banner {
       display: flex;
       align-items: center;
@@ -191,7 +188,6 @@
 
     .hidden { display: none !important; }
 
-    /* Menu Screen */
     .menu-hero { text-align: center; margin-bottom: 18px; }
     .menu-hero h1 { font-size: 1.55rem; color: var(--gold); margin-bottom: 4px; }
     .menu-hero p { color: var(--text-muted); font-size: 0.88rem; }
@@ -226,7 +222,6 @@
     }
     .pill-badge.gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(245, 185, 66, 0.45); }
 
-    /* Crossword Screen */
     .cat-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -278,7 +273,6 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
-    /* Centered Intersecting Grid */
     .cw-stage {
       display: flex;
       justify-content: center;
@@ -345,13 +339,12 @@
       font-family: 'Poppins', sans-serif;
     }
 
-    /* All Clues Shown Together Card + Hint Button */
     .all-clues-card {
       background: rgba(11, 16, 36, 0.88);
       border: 1px solid rgba(245, 185, 66, 0.3);
       border-radius: 14px;
       padding: 12px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -410,7 +403,6 @@
     }
     .btn-hint-box:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* 4x2 Akshara Tile Keyboard */
     .keyboard-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -432,7 +424,6 @@
     .key-tile:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-1px); }
     .key-tile:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* Bottom Action Row */
     .bottom-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -454,7 +445,6 @@
     .btn-teal { background: var(--teal); color: #052623; }
     .btn-coral { background: rgba(251, 113, 133, 0.18); color: #fecdd3; border: 1px solid var(--coral); }
 
-    /* Jumble Slots & Pool */
     .tile-row {
       display: flex;
       flex-wrap: wrap;
@@ -483,21 +473,21 @@
     .akshara-tile.used { opacity: 0.24; pointer-events: none; }
 
     .hint-box {
-      background: rgba(245, 185, 66, 0.12);
+      background: rgba(245, 185, 66, 0.14);
       border: 1px dashed var(--gold);
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 10px 14px;
       margin: 10px 0;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: #fef3c7;
-      text-align: center;
+      text-align: left;
+      line-height: 1.5;
     }
 
     .feedback { text-align: center; font-weight: 700; margin-top: 10px; min-height: 22px; font-size: 0.9rem; }
     .feedback.ok { color: var(--teal); }
     .feedback.err { color: var(--coral); }
 
-    /* Guide & Modals */
     .guide-list { display: grid; gap: 11px; margin-top: 12px; }
     .guide-item {
       background: rgba(10, 15, 34, 0.78);
@@ -544,7 +534,6 @@
     <span>అ</span><span>క్ష</span><span>ర</span><span>మి</span><span>త్ర</span><span>తె</span>
   </div>
 
-  <!-- 1. OPENING FLYING PARROT INTRO ("అక్షర మిత్ర") -->
   <div id="introOverlay" class="intro-overlay">
     <div class="flying-parrot-stage">
       <svg viewBox="0 0 200 160" width="220" height="165">
@@ -571,7 +560,6 @@
   </div>
 
   <div class="app-shell">
-    <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand-wrap">
         <svg id="perchedParrot" class="perched-parrot" viewBox="0 0 200 160" title="అక్షర మిత్ర" onclick="parrotSpeak(currentParrotLine)">
@@ -599,7 +587,6 @@
       </div>
     </header>
 
-    <!-- AKSHARA MITRA PARROT VOICE BANNER -->
     <div class="parrot-banner">
       <div>🦜 <strong>అక్షర మిత్ర:</strong> <span id="parrotText">స్థాయి 1: అడ్డం (1) మరియు నిలువు (2) సూచనలు చూడండి.</span></div>
       <div style="display:flex; gap:6px; flex-shrink:0;">
@@ -608,9 +595,7 @@
       </div>
     </div>
 
-    <!-- =========================================================
-         2. MAIN MENU (All 4 Crossword Categories + Gajibiji)
-         ========================================================= -->
+    <!-- MAIN MENU -->
     <section id="menuScreen" class="panel">
       <div class="menu-hero">
         <h1>👇 కావలసిన వర్గాన్ని ఎంచుకోండి / Select Category</h1>
@@ -660,9 +645,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         3. AKSHARA MITRA GUIDE
-         ========================================================= -->
+    <!-- GUIDE SCREEN -->
     <section id="guideScreen" class="panel hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h2 style="color:var(--gold);">📖 అక్షర మిత్ర Guide — ఆట నియమాలు</h2>
@@ -675,12 +658,12 @@
         </div>
         <div class="guide-item">
           <h4>2. అడ్డం (1) & నిలువు (2) సూచనలు ఒకేసారి</h4>
-          <p>క్రాస్‌వర్డ్ గ్రిడ్ కింద <strong>అడ్డం (1)</strong> మరియు <strong>నిలువు (2)</strong> రెండు సూచనలూ ఒకేసారి కనిపిస్తాయి. ఏ సూచనపై క్లిక్ చేసినా ఆ పదం హైలైట్ అవుతుంది.</p>
+          <p>క్రాస్‌వర్డ్ గ్రిడ్ కింద <strong>అడ్డం (1)</strong> మరియు <strong>నిలువు (2)</strong> రెండు సూచనలూ ఒకేసారి కనిపిస్తాయి. సహాయం తీసుకున్నప్పుడు <strong>Hint 1</strong> మరియు <strong>Hint 2</strong> కూడా స్పష్టంగా కనిపిస్తాయి.</p>
         </div>
         <div class="guide-item">
           <h4>3. 2 Hints పూర్తయ్యాకే Skip & Reveal ఆప్షన్లు తెరుచుకుంటాయి</h4>
           <p>
-            • <strong>💡 సహాయం (-15 Pts):</strong> ఎంచుకున్న గడిలో సరైన అక్షరాన్ని నింపుతుంది.<br/>
+            • <strong>💡 సహాయం (-15 Pts):</strong> ఎంచుకున్న గడిలో సరైన అక్షరాన్ని నింపుతుంది మరియు హింట్ సూచన చూపిస్తుంది.<br/>
             • ఒక ప్రశ్నకు <strong>2 హింట్లు (2 Hints)</strong> వాడిన తర్వాతే <strong>⏭ Skip Level (0 Pts)</strong> మరియు <strong>👁 Reveal & Skip (0 Pts)</strong> బటన్లు కనిపిస్తాయి.
           </p>
         </div>
@@ -691,9 +674,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         4. CROSSWORD SCREEN (Both Addam & Niluvu Clues Shown Together!)
-         ========================================================= -->
+    <!-- CROSSWORD SCREEN -->
     <section id="crosswordScreen" class="panel hidden">
       <div class="cat-tabs">
         <button id="tab-general" class="cat-tab" onclick="openCrosswordCategory('general')">సాధారణ పదాలు</button>
@@ -711,7 +692,6 @@
         <div id="cwBoardBox" class="cw-board-box"></div>
       </div>
 
-      <!-- BOTH ADDAM (1) & NILUVU (2) CLUES SHOWN TOGETHER -->
       <div class="all-clues-card">
         <div class="clues-list-stack">
           <div id="acrossClueRow" class="clue-row-item selected-clue-row" onclick="selectDirection('across')">
@@ -728,6 +708,9 @@
         </button>
       </div>
 
+      <!-- Visible Hint Display Box for Crossword (Shows Hint 1 & Hint 2 clearly) -->
+      <div id="cwHintBox" class="hint-box hidden"></div>
+
       <div id="cwKeyboard" class="keyboard-grid"></div>
 
       <div class="bottom-actions">
@@ -741,9 +724,7 @@
       <div id="cwFeedback" class="feedback"></div>
     </section>
 
-    <!-- =========================================================
-         5. STANDALONE AKSHARA JUMBLE
-         ========================================================= -->
+    <!-- STANDALONE AKSHARA JUMBLE -->
     <section id="jumbleScreen" class="panel hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <span class="pill-badge gold">🔀 పద గజిబిజి (Pure Mode)</span>
@@ -766,7 +747,7 @@
     </section>
   </div>
 
-  <!-- 6. OPTIONAL POST-LEVEL +50 JUMBLE BONUS MODAL -->
+  <!-- OPTIONAL POST-LEVEL +50 JUMBLE BONUS MODAL -->
   <div id="bonusModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -789,7 +770,7 @@
     </div>
   </div>
 
-  <!-- 7. KAVI PARICHAYAM MODAL (Every 5 Levels) -->
+  <!-- KAVI PARICHAYAM MODAL -->
   <div id="kaviModal" class="modal-backdrop hidden">
     <div class="modal-box" style="border-color: var(--emerald);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -805,9 +786,6 @@
   </div>
 
   <script>
-    // =========================================================
-    // 1. AKSHARA MITRA PARROT VOICE ENGINE + FULL MUTE SYNC
-    // =========================================================
     let speakerEnabled = true;
     let currentParrotLine = 'స్థాయి 1: అడ్డం (1) మరియు నిలువు (2) సూచనలు చూడండి.';
 
@@ -898,9 +876,6 @@
       }, 2600);
     });
 
-    // =========================================================
-    // 2. TELUGU AKSHARA SPLITTER
-    // =========================================================
     const seg = typeof Intl !== 'undefined' && Intl.Segmenter
       ? new Intl.Segmenter('te', { granularity: 'grapheme' })
       : null;
@@ -927,9 +902,6 @@
       return copy;
     }
 
-    // =========================================================
-    // 3. ALL 4 CROSSWORD CATEGORIES
-    // =========================================================
     const CROSSWORD_CATEGORIES = {
       general: {
         label: 'సాధారణ పదాలు',
@@ -1077,9 +1049,6 @@
       }
     ];
 
-    // =========================================================
-    // 4. PERSISTENT STATE
-    // =========================================================
     const STORAGE_KEY = 'akshara_mitra_save_v1';
 
     const state = {
@@ -1183,9 +1152,25 @@
       if (cb) cb();
     }
 
-    // =========================================================
-    // 5. INTERSECTING CROSSWORD ENGINE (Both Clues Shown Together)
-    // =========================================================
+    function renderCwHintMessages(lvl, hintsUsed) {
+      const box = document.getElementById('cwHintBox');
+      if (!hintsUsed || hintsUsed <= 0) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const acrossWord = [0, 1, 2].map(c => lvl.solution[lvl.across.row][c]).filter(Boolean);
+      const downWord = [0, 1, 2].map(r => lvl.solution[r][lvl.down.col]).filter(Boolean);
+
+      const hintLines = [
+        `💡 <strong>Hint 1:</strong> అడ్డం (1) పదంలో మొదటి అక్షరం "<strong>${acrossWord[0]}</strong>", నిలువు (2) పదంలో మొదటి అక్షరం "<strong>${downWord[0]}</strong>".`,
+        `💡 <strong>Hint 2:</strong> అడ్డం (1) పదం చివరి అక్షరం "<strong>${acrossWord[acrossWord.length - 1]}</strong>", నిలువు (2) పదం చివరి అక్షరం "<strong>${downWord[downWord.length - 1]}</strong>".`
+      ];
+
+      box.classList.remove('hidden');
+      box.innerHTML = hintLines.slice(0, Math.min(hintsUsed, 2)).map(line => `<div style="margin-bottom:4px;">${line}</div>`).join('');
+    }
+
     function openCrosswordCategory(catKey) {
       state.activeCwCat = catKey;
       showScreen('crosswordScreen');
@@ -1208,6 +1193,7 @@
         state.cwLocked = false;
         state.cwHintsUsed = state.cwSavedBoards[catKey].hintsUsed || 0;
         document.getElementById('cwFeedback').textContent = '';
+        renderCwHintMessages(lvl, state.cwHintsUsed);
         selectDirection('across', false);
       }
       parrotSpeak(`స్థాయి ${lvlIdx + 1}: అడ్డం 1 మరియు నిలువు 2 సూచనలు చూడండి.`);
@@ -1219,6 +1205,7 @@
       const userGrid = lvl.solution.map(row => row.map(c => (c ? '' : null)));
       state.cwSavedBoards[catKey] = { userGrid, hintsUsed: 0, revealed: false };
       document.getElementById('cwFeedback').textContent = '';
+      renderCwHintMessages(lvl, 0);
       saveState();
       selectDirection('across', false);
     }
@@ -1246,8 +1233,11 @@
       const revealBtn = document.getElementById('cwRevealBtn');
       const hintBtn = document.getElementById('cwHintBtn');
 
-      hintBtn.innerHTML = `💡 సహాయం (${Math.min(state.cwHintsUsed, 2)}/2)<br/><span style="font-size:0.72rem; color:var(--gold);">(-15 పాయింట్లు)</span>`;
-      hintBtn.disabled = state.cwLocked;
+      const shownCount = Math.min(state.cwHintsUsed, 2);
+      hintBtn.innerHTML = shownCount >= 2
+        ? `💡 సహాయం (2/2)<br/><span style="font-size:0.72rem; color:var(--teal);">Hints Shown</span>`
+        : `💡 సహాయం (${shownCount}/2)<br/><span style="font-size:0.72rem; color:var(--gold);">(-15 పాయింట్లు)</span>`;
+      hintBtn.disabled = state.cwLocked || state.cwHintsUsed >= 2;
 
       if (state.cwHintsUsed >= 2 && !state.cwLocked) {
         skipBtn.classList.remove('hidden');
@@ -1357,6 +1347,10 @@
 
     function buyCwHint() {
       if (state.cwLocked || !state.selectedCell) return;
+      if (state.cwHintsUsed >= 2) {
+        renderCwHintMessages(CROSSWORD_CATEGORIES[state.activeCwCat].levels[state.cwIndices[state.activeCwCat] % CROSSWORD_CATEGORIES[state.activeCwCat].levels.length], 2);
+        return;
+      }
       if (state.score < 15) {
         parrotSpeak('సహాయం కోసం కనీసం 15 పాయింట్లు ఉండాలి!');
         return;
@@ -1382,13 +1376,14 @@
       state.cwHintsUsed++;
       boardState.hintsUsed = state.cwHintsUsed;
       updateScore(-15);
+      renderCwHintMessages(lvl, state.cwHintsUsed);
       updateCwButtons();
       renderCrossword(lvl);
 
       if (state.cwHintsUsed === 2) {
-        parrotSpeak('2 హింట్లు పూర్తయ్యాయి — ఇప్పుడు కావాలంటే Skip లేదా Reveal వాడుకోవచ్చు!');
+        parrotSpeak('2 హింట్లు చూపించాను — ఇప్పుడు Skip లేదా Reveal వాడుకోవచ్చు!');
       } else {
-        parrotSpeak('ఒక అక్షరం సహాయం అందించాను!');
+        parrotSpeak('మొదటి హింట్ చూపించాను!');
       }
 
       checkIfCrosswordSelfSolved(lvl, boardState);
@@ -1471,9 +1466,6 @@
       }, 1800);
     }
 
-    // =========================================================
-    // 6. AKSHARA JUMBLE CONTROLLER
-    // =========================================================
     class TileWordController {
       constructor({ slotsId, poolId, fbId, points, onWin }) {
         this.slotsEl = document.getElementById(slotsId);
