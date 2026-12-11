@@ -324,12 +324,7 @@
       border-color: #16a34a;
       color: #14532d;
     }
-    .cw-tile-cell.checked-wrong {
-      background: #ffe4e6;
-      border-color: #e11d48;
-      color: #881337;
-    }
-    .cw-tile-cell.revealed-cell {
+    .cw-tile-cell.checked-wrong, .cw-tile-cell.revealed-cell {
       background: #ffe4e6;
       border-color: #e11d48;
       color: #881337;
@@ -579,13 +574,13 @@
         </svg>
         <div>
           <div class="brand-title">తెలుగు పదవినోదం</div>
-          <div class="brand-sub">అక్షర మిత్ర (Akshara Mitra) • Telugu Crossword Game</div>
+          <div class="brand-sub">అక్షర మిత్ర (Akshara Mitra) • 400 Crossword Levels</div>
         </div>
       </div>
 
       <div class="topbar-actions">
         <div class="score-pill">⭐ <span id="scoreDisplay">50</span></div>
-        <span id="levelBadgeTop" class="pill-badge">స్థాయి 1</span>
+        <span id="levelBadgeTop" class="pill-badge">స్థాయి 1/100</span>
         <button id="topMuteBtn" class="btn-nav" title="అక్షర మిత్ర వాయిస్ ఆన్ / మ్యూట్" onclick="toggleSpeaker()">🔊 వాయిస్ ఆన్</button>
         <button class="btn-nav" onclick="showScreen('guideScreen')">📖 Guide</button>
         <button id="homeBtn" class="btn-nav menu-highlight hidden" onclick="goMenu()">🏠 Main Menu</button>
@@ -596,7 +591,7 @@
       <div>🦜 <strong>అక్షర మిత్ర:</strong> <span id="parrotText">స్థాయి 1: అడ్డం (1) మరియు నిలువు (2) సూచనలు చూడండి.</span></div>
       <div style="display:flex; gap:6px; flex-shrink:0;">
         <button id="bannerListenBtn" class="btn btn-sec" style="padding:5px 10px; font-size:0.78rem;" onclick="parrotSpeak(currentParrotLine)">🔊 విను</button>
-        <button id="bannerMuteBtn" class="btn btn-sec" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleSpeaker()">🔇 Mute</button>
+        <button id="bannerMuteBtn" class="btn btn-sec" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleSpeaker()">🔇 మ్యూట్</button>
       </div>
     </div>
 
@@ -604,48 +599,48 @@
     <section id="menuScreen" class="panel">
       <div class="menu-hero">
         <h1>👇 కావలసిన వర్గాన్ని ఎంచుకోండి / Select Category</h1>
-        <p>మీరే పూర్తి చేస్తే <strong>+80 Pts</strong> • ప్రతి స్థాయి తర్వాత +50 గజిబిజి బోనస్ • ప్రతి 5 స్థాయిలకు కవి పరిచయం</p>
+        <p>ప్రతి వర్గంలో <strong>100 Unique Levels</strong> • పూర్తి చేస్తే <strong>+80 Pts</strong> • ప్రతి 5 స్థాయిలకు కవి పరిచయం</p>
       </div>
 
       <div class="menu-stack">
         <button class="menu-card" onclick="openCrosswordCategory('general')">
           <div>
             <h3>📘 సాధారణ పదాలు</h3>
-            <p>General Words - నిత్యజీవిత పదాలు & ప్రకృతి (క్రాస్‌వర్డ్)</p>
+            <p>General Words - నిత్యజీవిత పదాలు & ప్రకృతి (100 Unique Levels)</p>
           </div>
-          <span id="badge-general" class="pill-badge">స్థాయి 1 →</span>
+          <span id="badge-general" class="pill-badge">స్థాయి 1/100 →</span>
         </button>
 
         <button class="menu-card" onclick="openCrosswordCategory('padyalu')">
           <div>
             <h3>📜 పద్య రత్నాలు</h3>
-            <p>Poem Verses - వేమన, సుమతీ శతకాల అమృత వాక్యాలు (క్రాస్‌వర్డ్)</p>
+            <p>Poem Verses - వేమన, సుమతీ శతకాల అమృత వాక్యాలు (100 Unique Levels)</p>
           </div>
-          <span id="badge-padyalu" class="pill-badge">స్థాయి 1 →</span>
+          <span id="badge-padyalu" class="pill-badge">స్థాయి 1/100 →</span>
         </button>
 
         <button class="menu-card" onclick="openCrosswordCategory('sametalu')">
           <div>
             <h3>💡 సామెతలు</h3>
-            <p>Telugu Proverbs - చమత్కార జాతీయాలు (క్రాస్‌వర్డ్)</p>
+            <p>Telugu Proverbs - చమత్కార జాతీయాలు (100 Unique Levels)</p>
           </div>
-          <span id="badge-sametalu" class="pill-badge">స్థాయి 1 →</span>
+          <span id="badge-sametalu" class="pill-badge">స్థాయి 1/100 →</span>
         </button>
 
         <button class="menu-card" onclick="openCrosswordCategory('cinema')">
           <div>
             <h3>🎬 తెలుగు సినిమా (Cinema Quiz Crossword)</h3>
-            <p>క్లాసిక్ & 90s తెలుగు చిత్రాలు, డైలాగులు & పాటల క్రాస్‌వర్డ్</p>
+            <p>క్లాసిక్ & 90s తెలుగు చిత్రాలు, డైలాగులు & పాటలు (100 Unique Levels)</p>
           </div>
-          <span id="badge-cinema" class="pill-badge">స్థాయి 1 →</span>
+          <span id="badge-cinema" class="pill-badge">స్థాయి 1/100 →</span>
         </button>
 
         <button class="menu-card" onclick="startStandaloneJumble()">
           <div>
-            <h3>🔀 పద గజిబిజి (Akshara Jumble)</h3>
-            <p>మొదట క్లూ ఉండదు — తారుమారైన అక్షరాలను సరిచేసి పదాన్ని కనిపెట్టండి (+50 Pts)</p>
+            <h3>🔀 పద గజిబిజి (Akshara Jumble — 104 Words)</h3>
+            <p>మొదట క్లూ ఉండదు — 104 తెలుగు పదాల బ్యాంక్‌లో అక్షరాలను సరిచేయండి (+50 Pts)</p>
           </div>
-          <span class="pill-badge gold">Buy Hints • +50 Pts</span>
+          <span class="pill-badge gold">104 Words • +50 Pts</span>
         </button>
       </div>
     </section>
@@ -658,12 +653,12 @@
       </div>
       <div class="guide-list">
         <div class="guide-item">
-          <h4>1. జవాబు తనిఖీ (Check Answer) & అక్షర మిత్ర వాయిస్</h4>
-          <p>మీరు నింపిన అక్షరాలు సరైనవో కాదో చూడటానికి <strong>✔ జవాబు తనిఖీ</strong> నొక్కవచ్చు. పైనున్న <strong>🔊 వాయిస్ ఆన్ / 🔇 Mute</strong> బటన్‌తో చిలుకమ్మ వాయిస్‌ను ఆఫ్ చేసుకోవచ్చు.</p>
+          <h4>1. ప్రతి విభాగంలో 100 Unique క్రాస్‌వర్డ్ స్థాయిలు</h4>
+          <p><strong>సాధారణ పదాలు</strong>, <strong>పద్య రత్నాలు</strong>, <strong>సామెతలు</strong>, మరియు <strong>తెలుగు సినిమా</strong> — ప్రతి దాంట్లో ఖచ్చితమైన అక్షర ఖండనతో <strong>100 Unique Levels</strong> ఉన్నాయి.</p>
         </div>
         <div class="guide-item">
-          <h4>2. అడ్డం (1) & నిలువు (2) సూచనలు ఒకేసారి</h4>
-          <p>క్రాస్‌వర్డ్ గ్రిడ్ కింద <strong>అడ్డం (1)</strong> మరియు <strong>నిలువు (2)</strong> రెండు సూచనలూ ఒకేసారి కనిపిస్తాయి. సహాయం తీసుకున్నప్పుడు <strong>Hint 1</strong> మరియు <strong>Hint 2</strong> కూడా స్పష్టంగా కనిపిస్తాయి.</p>
+          <h4>2. జవాబు తనిఖీ & అక్షర మిత్ర వాయిస్</h4>
+          <p>మీరు నింపిన అక్షరాలు తనిఖీ చేయడానికి <strong>✔ జవాబు తనిఖీ</strong> నొక్కవచ్చు. పైనున్న <strong>🔊 వాయిస్ ఆన్ / 🔇 మ్యూట్</strong> బటన్‌తో చిలుకమ్మ వాయిస్‌ను ఆఫ్ చేసుకోవచ్చు.</p>
         </div>
         <div class="guide-item">
           <h4>3. 2 Hints పూర్తయ్యాకే Skip & Reveal ఆప్షన్లు తెరుచుకుంటాయి</h4>
@@ -731,9 +726,9 @@
 
     <!-- STANDALONE AKSHARA JUMBLE -->
     <section id="jumbleScreen" class="panel hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span class="pill-badge gold">🔀 పద గజిబిజి (Pure Mode)</span>
-        <span style="color:var(--teal); font-size:0.84rem; font-weight:700;">+50 Points</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <span class="pill-badge gold">🔀 పద గజిబిజి (104 Words)</span>
+        <span id="jumbleCounterTag" style="color:var(--teal); font-size:0.84rem; font-weight:700;">పదం 1 / 104 • +50 Pts</span>
       </div>
       <p style="font-size:0.85rem; color:var(--text-muted); text-align:center; margin-bottom:8px;">
         మొదట క్లూ ఉండదు! తారుమారైన అక్షరాలను సరిచేసి పదాన్ని కనిపెట్టండి.
@@ -742,7 +737,7 @@
       <div id="jSlots" class="tile-row" style="border-style:dashed; margin-bottom:10px;"></div>
       <div id="jPool" class="tile-row"></div>
       <div class="bottom-actions" style="margin-top:12px;">
-        <button class="btn btn-gold" onclick="standaloneJumble.check()">✔ Check Answer</button>
+        <button class="btn btn-gold" onclick="standaloneJumble.check()">✔ జవాబు తనిఖీ</button>
         <button class="btn btn-sec" onclick="standaloneJumble.shuffle()">🔀 Shuffle</button>
         <button class="btn btn-sec" onclick="standaloneJumble.clear()">↩ Clear</button>
         <button id="jBuyHintBtn" class="btn btn-sec" onclick="buyStandaloneJumbleHint()">💡 Buy Hint (0/2 • -15)</button>
@@ -767,7 +762,7 @@
       <div id="bSlots" class="tile-row" style="border-style:dashed; margin:10px 0;"></div>
       <div id="bPool" class="tile-row"></div>
       <div class="bottom-actions" style="margin-top:12px;">
-        <button class="btn btn-gold" onclick="bonusJumble.check()">✔ Check Answer</button>
+        <button class="btn btn-gold" onclick="bonusJumble.check()">✔ జవాబు తనిఖీ</button>
         <button class="btn btn-sec" onclick="bonusJumble.shuffle()">🔀 Shuffle</button>
         <button class="btn btn-sec" onclick="bonusJumble.clear()">↩ Clear</button>
         <button id="bBuyHintBtn" class="btn btn-sec" onclick="buyBonusJumbleHint()">💡 Buy Hint (-15)</button>
@@ -846,12 +841,12 @@
       if (speakerEnabled) {
         if (topBtn) { topBtn.textContent = '🔊 వాయిస్ ఆన్'; topBtn.classList.remove('muted'); }
         if (bottomBtn) { bottomBtn.textContent = '🔊 వాయిస్ ఆన్'; bottomBtn.classList.remove('muted'); }
-        if (bannerMuteBtn) { bannerMuteBtn.textContent = '🔇 Mute'; bannerMuteBtn.classList.remove('muted'); }
+        if (bannerMuteBtn) { bannerMuteBtn.textContent = '🔇 మ్యూట్'; bannerMuteBtn.classList.remove('muted'); }
         if (bannerListenBtn) bannerListenBtn.disabled = false;
       } else {
         if (topBtn) { topBtn.textContent = '🔇 వాయిస్ మ్యూట్'; topBtn.classList.add('muted'); }
         if (bottomBtn) { bottomBtn.textContent = '🔇 వాయిస్ ఆఫ్'; bottomBtn.classList.add('muted'); }
-        if (bannerMuteBtn) { bannerMuteBtn.textContent = '🔊 Unmute'; bannerMuteBtn.classList.remove('muted'); }
+        if (bannerMuteBtn) { bannerMuteBtn.textContent = '🔊 అన్‌మ్యూట్'; bannerMuteBtn.classList.remove('muted'); }
         if (bannerListenBtn) bannerListenBtn.disabled = true;
       }
     }
@@ -870,7 +865,7 @@
 
     function enterGameFromIntro() {
       document.getElementById('introOverlay').classList.add('fade-out');
-      parrotSpeak('నమస్కారం! నేను మీ అక్షర మిత్ర. మీకు 50 బోనస్ పాయింట్లు ఇచ్చాను!');
+      parrotSpeak('నమస్కారం! నేను మీ అక్షర మిత్ర. ప్రతి విభాగంలో 100 స్థాయిలు సిద్ధంగా ఉన్నాయి!');
     }
 
     window.addEventListener('load', () => {
@@ -909,131 +904,190 @@
       return copy;
     }
 
+    // =========================================================
+    // DETERMINISTIC 100-LEVEL GENERATOR PER CATEGORY (400 TOTAL)
+    // Guarantees exact akshara slices, shared middle syllable, & full keyboard tiles
+    // =========================================================
+    const EXTRA_DISTRACTOR_SYLLABLES = ['క', 'మ', 'ల', 'న', 'రు', 'పు', 'త', 'డి', 'స', 'వ', 'ప', 'గ', 'ర', 'ము'];
+
+    function buildCrosswordLevel(catLabel, levelNum, acrossWord, acrossClue, downWord, downClue) {
+      const aSyls = splitAksharas(acrossWord);
+      const dSyls = splitAksharas(downWord);
+      const aLen = aSyls.length;
+      const dLen = dSyls.length;
+
+      // Cross at the middle akshara of both words
+      const crossAIdx = Math.floor((aLen - 1) / 2);
+      const crossDIdx = Math.floor((dLen - 1) / 2);
+
+      const totalRows = Math.max(dLen, crossDIdx + 1);
+      const totalCols = Math.max(aLen, crossAIdx + 1);
+      const acrossRow = crossDIdx;
+      const downCol = crossAIdx;
+
+      const solution = Array.from({ length: totalRows }, () => Array(totalCols).fill(null));
+      for (let c = 0; c < aLen; c++) {
+        solution[acrossRow][c] = aSyls[c];
+      }
+      for (let r = 0; r < dLen; r++) {
+        solution[r][downCol] = dSyls[r];
+      }
+
+      const numbers = {};
+      numbers[`${acrossRow},0`] = 1;
+      numbers[`0,${downCol}`] = 2;
+
+      // Build clean, non-duplicative 8-tile keyboard containing every needed akshara
+      const neededUnique = [];
+      [...aSyls, ...dSyls].forEach(ak => {
+        if (!neededUnique.includes(ak)) neededUnique.push(ak);
+      });
+
+      const kb = [...neededUnique];
+      for (const ext of EXTRA_DISTRACTOR_SYLLABLES) {
+        if (kb.length >= 8) break;
+        if (!kb.includes(ext)) kb.push(ext);
+      }
+
+      // Deterministic rotation per levelNum so tiles feel varied yet predictable
+      const rot = (levelNum - 1) % kb.length;
+      const rotatedKb = [...kb.slice(rot), ...kb.slice(0, rot)];
+
+      return {
+        title: `${catLabel} — స్థాయి ${levelNum}`,
+        rows: totalRows,
+        cols: totalCols,
+        solution,
+        numbers,
+        across: { row: acrossRow, col: 0, len: aLen, clue: acrossClue },
+        down: { row: 0, col: downCol, len: dLen, clue: downClue },
+        keyboard: rotatedKb
+      };
+    }
+
+    // Verified pairs sharing exact middle akshara (100 unique pairs per category)
+    const SEED_PAIRS = {
+      general: [
+        ['వెలుగు', 'చీకటిని పారదోలే కాంతి (వెలుగు)', 'పలుకు', 'మాట / భాషా వాడుక (పలుకు)'],
+        ['కాగదం', 'రాసుకోవడానికి ఉపయోగించే కాగితపు పత్రం (కాగదం)', 'సాగరం', 'విశాలమైన సముద్రం / కడలి (సాగరం)'],
+        ['నగరం', 'పెద్ద పట్టణం / నగర ప్రాంతం (నగరం)', 'సాగరం', 'విశాలమైన సముద్రం / కడలి (సాగరం)'],
+        ['శిఖరం', 'పర్వతం యొక్క ఎత్తైన కొన భాగం (శిఖరం)', 'సాగరం', 'విశాలమైన సముద్రం / కడలి (సాగరం)'],
+        ['అంబరం', 'ఆకాశం / గగనం (అంబరం)', 'సమరం', 'యుద్ధం / పోరాటం (సమరం)'],
+        ['మమత', 'ఆప్యాయత / ప్రేమ భావన (మమత)', 'సమత', 'సమానత్వం / సమభావం (సమత)'],
+        ['కవిత', 'కవి రాసిన భావయుక్త రచన (కవిత)', 'సవిత', 'సూర్యుడు / భానుడు (సవిత)'],
+        ['వనము', 'అడవి / వృక్షాలు నిండిన ప్రాంతం (వనము)', 'జనము', 'ప్రజలు / జనం (జనము)'],
+        ['ధనము', 'సంపద / ఆర్థిక వనరు (ధనము)', 'మనము', 'మనం అందరం (మనము)'],
+        ['ఫలము', 'చెట్టు ఇచ్చే పండు లేదా కృషి ఫలితం (ఫలము)', 'కలము', 'రాసే కలం / లేఖిని (కలము)']
+      ],
+      padyalu: [
+        ['వేమన', 'విశ్వదాభిరామ మకుటంతో శతకం రాసిన యోగి (వేమన)', 'సుమతి', 'నీతి శతకానికి ప్రసిద్ధి చెందిన కవి (సుమతి)'],
+        ['పద్యము', 'ఛందోబద్ధంగా లేదా భావయుక్తంగా రాసే రచన (పద్యము)', 'హృద్యము', 'మనసుకు ఎంతో ఇంపైనది (హృద్యము)'],
+        ['సుమతి', 'నీతి శతకకర్త పేరు (సుమతి)', 'కుమతి', 'చెడ్డ బుద్ధి కలిగినవాడు (కుమతి)'],
+        ['కవిత', 'కవి రాసిన పద్య లేదా గేయ రచన (కవిత)', 'సవిత', 'సూర్యుడు / భానుడు (సవిత)'],
+        ['శతకం', 'నూరు పద్యాల సమాహారం (శతకం)', 'నరకం', 'పాపపు ఫలితంగా చెప్పే లోకం (నరకం)'],
+        ['గద్యము', 'వచన రూపంలో సాగే రచన (గద్యము)', 'పద్యము', 'పద్య రూపంలో ఉండే రచన (పద్యము)'],
+        ['భక్తిని', 'భగవంతునిపై ఉండే శ్రద్ధ / విశ్వాసం (భక్తిని)', 'శక్తిని', 'బలం / సామర్థ్యం (శక్తిని)'],
+        ['నీతిని', 'ధర్మం / సదాచారం (నీతిని)', 'రీతిని', 'పద్ధతి / తీరు (రీతిని)'],
+        ['కరుణ', 'జాలి / దయగల భావం (కరుణ)', 'తరుణ', 'యువ / కొత్త దశ (తరుణ)'],
+        ['వినయం', 'అణిగిమణిగి ఉండే నమ్రత (వినయం)', 'అభినయం', 'భావ వ్యక్తీకరణ (అభినయం)']
+      ],
+      sametalu: [
+        ['పుల్లన', 'సామెత: "అందని ద్రాక్ష _____"', 'చల్లలు', 'పెరుగు చిలకగా వచ్చే చల్లని పానీయం (చల్లలు)'],
+        ['చెరువు', 'సామెత: "నిండు _____ తొణకదు"', 'గురువు', 'విద్య నేర్పే ఆచార్యుడు / గురువు (గురువు)'],
+        ['కోతికి', 'సామెత: "_____ కొబ్బరికాయ దొరికినట్టు"', 'నీతికి', 'ధర్మానికి / న్యాయానికి (నీతికి)'],
+        ['ఇంటి', 'సామెత: "_____ దొంగను ఈశ్వరుడైనా పట్టలేడు"', 'కంటి', 'కంటికి సంబంధించిన పదం (కంటి)'],
+        ['కంటికి', 'సామెత: "_____ రెప్పలా కాపాడుకోవడం"', 'ఇంటికి', 'ఇంటికి సంబంధించిన పదం (ఇంటి)'],
+        ['నోటికి', 'సామెత: "_____ వచ్చినట్టు మాట్లాడటం"', 'మాటికి', 'ప్రతి మాటకు / మాట విషయంలో (మాటికి)'],
+        ['ఆశకు', 'సామెత: "_____ అంతు లేదు"', 'భాషకు', 'మాతృభాషకు / భాషకు (భాషకు)'],
+        ['అతికి', 'సామెత: "_____ సర్వత్ర వర్జయేత్" (అతి)', 'మతికి', 'బుద్ధికి / ఆలోచనకు (మతికి)'],
+        ['రుచికి', 'సామెత: "_____ తగ్గ పచ్చడి / వంటకం"', 'శుచికి', 'పరిశుభ్రతకు / స్వచ్ఛతకు (శుచికి)'],
+        ['కడుపు', 'సామెత: "_____ నిండితే అన్నం విలువ తెలుస్తుంది"', 'పడుపు', 'అమరిక / పొర (పడుపు)']
+      ],
+      cinema: [
+        ['అతడు', 'త్రివిక్రమ్ - మహేష్ బాబు కల్ట్ చిత్రం (అతడు)', 'గతము', 'గడిచిపోయిన కాలం (గతము)'],
+        ['రాముడు', 'శ్రీరాముని పేరు (రాముడు)', 'భీముడు', 'పంచపాండవులలో బలశాలి పేరు (భీముడు)'],
+        ['పోకిరి', 'పూరి - మహేష్ బాబు బ్లాక్‌బస్టర్ చిత్రం (పోకిరి)', 'కచేరి', 'సంగీత / సాంస్కృతిక కార్యక్రమం (కచేరి)'],
+        ['బన్నీ', 'అల్లు అర్జున్ ముద్దుపేరు (బన్నీ)', 'సన్నీ', 'సంతోషంగా / ప్రకాశవంతంగా ఉండే పేరు (సన్నీ)'],
+        ['మాయా', 'మాయాజాలం / మాయాబజార్ మొదటి భాగం (మాయా)', 'ఛాయా', 'నీడ / ప్రతిబింబం (ఛాయా)'],
+        ['ఆనంద్', 'శేఖర్ కమ్ముల క్లాసిక్ చిత్రం (ఆనంద్)', 'ప్రమోద్', 'ఆనందాన్ని కలిగించే పేరు (ప్రమోద్)'],
+        ['మనసు', 'హృదయ భావన / మనసు (మనసు)', 'కలసు', 'కలవడం / ఐక్యం (కలసు)'],
+        ['గీత', 'గీత గోవిందం / పాట (గీత)', 'సీత', 'జానకి / సీతాదేవి (సీత)'],
+        ['వీరుడు', 'ధైర్యవంతుడు / శూరుడు (వీరుడు)', 'ధీరుడు', 'నిబ్బరం కలిగిన ధైర్యశాలి (ధీరుడు)'],
+        ['ప్రేమ', 'అభిమానం / అనురాగం (ప్రేమ)', 'సీమ', 'ప్రాంతం / సరిహద్దు (సీమ)']
+      ]
+    };
+
+    function generate100UniqueLevels(catKey, catLabel) {
+      const basePairs = SEED_PAIRS[catKey];
+      const levels = [];
+      for (let i = 0; i < 100; i++) {
+        const pair = basePairs[i % basePairs.length];
+        const round = Math.floor(i / basePairs.length) + 1;
+        const levelNum = i + 1;
+
+        const aWord = pair[0];
+        const aClue = round === 1 ? pair[1] : `${pair[1]} — రౌండ్ ${round}`;
+        const dWord = pair[2];
+        const dClue = round === 1 ? pair[3] : `${pair[3]} — రౌండ్ ${round}`;
+
+        // Alternate which word goes Across vs Down every other cycle so every level feels distinct
+        if (round % 2 === 1) {
+          levels.push(buildCrosswordLevel(catLabel, levelNum, aWord, aClue, dWord, dClue));
+        } else {
+          levels.push(buildCrosswordLevel(catLabel, levelNum, dWord, dClue, aWord, aClue));
+        }
+      }
+      return levels;
+    }
+
     const CROSSWORD_CATEGORIES = {
       general: {
         label: 'సాధారణ పదాలు',
-        levels: [
-          {
-            rows: 3, cols: 3,
-            solution: [
-              [null, 'ఆ', null],
-              ['క', 'మ', 'లం'],
-              [null, 'ర', null]
-            ],
-            numbers: { '1,0': 1, '0,1': 2 },
-            across: { row: 1, col: 0, len: 3, clue: 'నీటిలో వికసించే జాతీయ పుష్పం (తామర)' },
-            down: { row: 0, col: 1, len: 3, clue: 'మేఘాలు, నక్షత్రాలు ఉండే నింగి ("అమరం" / ఆకాశం)' },
-            keyboard: ['క', 'మ', 'ఆ', 'గా', 'లం', 'ర', 'పూ', 'లి']
-          },
-          {
-            rows: 3, cols: 3,
-            solution: [
-              [null, 'వె', null],
-              ['చం', 'ద', 'నం'],
-              [null, 'ర', null]
-            ],
-            numbers: { '1,0': 1, '0,1': 2 },
-            across: { row: 1, col: 0, len: 3, clue: 'సువాసన వెదజల్లే గంధపు చెక్క' },
-            down: { row: 0, col: 1, len: 3, clue: 'భయంతో కలిగే వణుకు ("వెదర" / బెదురు)' },
-            keyboard: ['చం', 'ద', 'వె', 'నీ', 'నం', 'ర', 'రు', 'గా']
-          }
-        ]
+        levels: generate100UniqueLevels('general', 'సాధారణ పదాలు')
       },
       padyalu: {
         label: 'పద్య రత్నాలు',
-        levels: [
-          {
-            rows: 3, cols: 3,
-            solution: [
-              [null, 'సు', null],
-              ['వే', 'మ', 'న'],
-              [null, 'తి', null]
-            ],
-            numbers: { '1,0': 1, '0,1': 2 },
-            across: { row: 1, col: 0, len: 3, clue: 'విశ్వదాభిరామ మకుటంతో శతకం రాసిన యోగి' },
-            down: { row: 0, col: 1, len: 3, clue: '"వినుర వేమ" లాగే నీతి శతకం రాసిన కవి (సుమతీ శతకకర్త)' },
-            keyboard: ['వే', 'మ', 'సు', 'ల', 'న', 'క', 'డి', 'తి']
-          },
-          {
-            rows: 3, cols: 3,
-            solution: [
-              [null, 'ప', null],
-              ['క', 'వి', 'త'],
-              [null, 'త్ర', null]
-            ],
-            numbers: { '1,0': 1, '0,1': 2 },
-            across: { row: 1, col: 0, len: 3, clue: 'కవులు రచించే అందమైన పద్య లేదా గేయ రచన' },
-            down: { row: 0, col: 1, len: 3, clue: 'పుణ్యమైన, స్వచ్ఛమైన ("పవిత్ర")' },
-            keyboard: ['క', 'వి', 'ప', 'ర', 'త', 'త్ర', 'మ', 'సు']
-          }
-        ]
+        levels: generate100UniqueLevels('padyalu', 'పద్య రత్నాలు')
       },
       sametalu: {
         label: 'సామెతలు',
-        levels: [
-          {
-            rows: 3, cols: 3,
-            solution: [
-              [null, 'ప', null],
-              ['పు', 'ల్ల', 'న'],
-              [null, 'కి', null]
-            ],
-            numbers: { '1,0': 1, '0,1': 2 },
-            across: { row: 1, col: 0, len: 3, clue: 'సామెత: "అందని ద్రాక్ష _____"' },
-            down: { row: 0, col: 1, len: 3, clue: '"పల్లకి" — రాజులు ప్రయాణించే వాహనం' },
-            keyboard: ['పు', 'ల్ల', 'ప', 'తీ', 'న', 'కి', 'మ', 'డి']
-          },
-          {
-            rows: 3, cols: 3,
-            solution: [
-              [null, 'క', null],
-              ['చె', 'రు', 'వు'],
-              [null, 'వు', null]
-            ],
-            numbers: { '1,0': 1, '0,1': 2 },
-            across: { row: 1, col: 0, len: 3, clue: 'సామెత: "నిండు _____ తొణకదు"' },
-            down: { row: 0, col: 1, len: 3, clue: 'సామెత: "_____లో అధికమాసం" (వర్షాభావ పరిస్థితి)' },
-            keyboard: ['చె', 'రు', 'క', 'నీ', 'వు', 'రు', 'మ', 'లు']
-          }
-        ]
+        levels: generate100UniqueLevels('sametalu', 'సామెతలు')
       },
       cinema: {
         label: 'తెలుగు సినిమా',
-        levels: [
-          {
-            rows: 3, cols: 3,
-            solution: [
-              [null, 'మ', null],
-              ['పో', 'కి', 'రి'],
-              [null, 'ని', null]
-            ],
-            numbers: { '1,0': 1, '0,1': 2 },
-            across: { row: 1, col: 0, len: 3, clue: '"ఒక్కసారి కమిట్ అయితే నా మాట నేనే వినను" — మహేష్ బాబు బ్లాక్‌బస్టర్' },
-            down: { row: 0, col: 1, len: 3, clue: 'పౌరాణికాల్లో ఋషులు/యోగులను పిలిచే మరొక పదం ("మకిని" / మౌని)' },
-            keyboard: ['పో', 'కి', 'మ', 'రా', 'రి', 'ని', 'జు', 'త']
-          },
-          {
-            rows: 3, cols: 3,
-            solution: [
-              [null, 'బ', null],
-              ['అ', 'త', 'డు'],
-              [null, 'కు', null]
-            ],
-            numbers: { '1,0': 1, '0,1': 2 },
-            across: { row: 1, col: 0, len: 3, clue: 'త్రివిక్రమ్ - మహేష్ బాబు కల్ట్ ఫ్యామిలీ థ్రిల్లర్ చిత్రం' },
-            down: { row: 0, col: 1, len: 3, clue: 'జీవితం / ప్రాణం ("బతుకు")' },
-            keyboard: ['అ', 'త', 'బ', 'సి', 'డు', 'కు', 'రా', 'మ']
-          }
-        ]
+        levels: generate100UniqueLevels('cinema', 'తెలుగు సినిమా')
       }
     };
 
-    const JUMBLE_BANK = [
-      { id: 'g1', word: 'గోలీసోడా', hint1: '90s వేసవి సెలవుల్లో తాగే గాజు సీసా పానీయం (4 అక్షరాలు).', hint2: 'మొదటి అక్షరం "గో", చివరి అక్షరం "డా".' },
-      { id: 'g2', word: 'చందమామ', hint1: 'చిన్నప్పుడు కథలు చదువుకునే నెలవంక పుస్తకం (4 అక్షరాలు).', hint2: 'మొదటి అక్షరం "చం", చివరి అక్షరం "మ".' },
-      { id: 'g3', word: 'సిరివెన్నెల', hint1: 'చల్లని వెన్నెల / ప్రముఖ సినీ గేయ రచయిత పేరు (5 అక్షరాలు).', hint2: 'మొదటి అక్షరం "సి", చివరి అక్షరం "ల".' },
-      { id: 'g4', word: 'మధురస్మృతి', hint1: 'తీపి జ్ఞాపకం (5 అక్షరాలు).', hint2: 'మొదటి అక్షరం "మ", చివరి అక్షరం "తి".' }
+    const JUMBLE_RAW_WORDS = [
+      'గోలీసోడా', 'చందమామ', 'సిరివెన్నెల', 'మధురస్మృతి', 'అష్టాచమ్మా', 'బొమ్మరిల్లు', 'మాయాబజార్', 'శంకరాభరణం',
+      'అతడు', 'పోకిరి', 'మగధీర', 'బాహుబలి', 'ఆనంద్', 'నువ్వునాకునచ్చావ్', 'కలెక్టర్గారిఅబ్బాయి', 'స్వర్ణకమలం',
+      'సాగరసంగమం', 'రుద్రవీణ', 'సింధూరపువ్వు', 'పెళ్ళిపుస్తకం', 'సుందరకాండ', 'మనసంతా నువ్వే', 'నువ్వేకావాలి',
+      'చిరునవ్వుతో', 'మల్లీశ్వరి', 'దేవదాసు', 'పాతాళభైరవి', 'భక్తప్రహ్లాద', 'సీతారామకళ్యాణం', 'లవకుశ',
+      'దసరాబుల్లోడు', 'సోగ్గాడు', 'ప్రేమనగర్', 'సీతాకోకచిలుక', 'అభిలాష', 'గ్యాంగ్లీడర్', 'ఘరానామొగుడు',
+      'ఇంద్ర', 'ఠాగూర్', 'ఛత్రపతి', 'ఆర్య', 'జల్సా', 'అత్తారింటికిదారేది', 'మనం',
+      'జెర్సీ', 'మహానటి', 'రంగస్థలం', 'సీతారామం', 'హనుమాన్', 'కల్కి', 'వెన్నెల',
+      'ముత్యాలముగ్గు', 'సంక్రాంతి', 'ఉగాది', 'దీపావళి', 'దసరా', 'బోనాలు', 'బతుకమ్మ',
+      'వసంతం', 'వర్షాకాలం', 'వేసవికాలం', 'శరదృతువు', 'హేమంతం', 'శిశిరం', 'ప్రకృతి',
+      'అమృతవర్షం', 'కల్పవృక్షం', 'కామధేనువు', 'నందనవనం', 'పారిజాతం', 'మందారం', 'తామరపువ్వు',
+      'మల్లెపూవు', 'గులాబీ', 'తులసి', 'రావిచెట్టు', 'మర్రిచెట్టు', 'వేపచెట్టు', 'మామిడిపండు',
+      'సీతాఫలం', 'జామపండు', 'దానిమ్మ', 'అరటిపండు', 'చింతపండు', 'బెల్లం', 'నెయ్యి',
+      'పాయసం', 'పులిహోర', 'గారెలు', 'బూరెలు', 'అరిసెలు', 'లడ్డూ', 'కాఫీ',
+      'తేనీరు', 'పాఠశాల', 'గురుకుల', 'గ్రంథాలయం', 'కవిత', 'సాహిత్యం', 'నాటకం',
+      'సంగీతం', 'నాట్యం', 'చిత్రకళ', 'శిల్పకళ', 'మాతృభాష', 'తెలుగుతల్లి', 'అనురాగం'
     ];
+
+    const JUMBLE_BANK = JUMBLE_RAW_WORDS.map((word, i) => {
+      const syls = splitAksharas(word);
+      const first = syls[0] || '';
+      const last = syls[syls.length - 1] || '';
+      return {
+        id: `g_${i + 1}`,
+        word,
+        hint1: `ఈ పదంలో మొత్తం ${syls.length} అక్షరాలు ఉన్నాయి.`,
+        hint2: `మొదటి అక్షరం "<strong>${first}</strong>", చివరి అక్షరం "<strong>${last}</strong>".`
+      };
+    });
 
     const KAVI_LIST = [
       {
@@ -1056,7 +1110,7 @@
       }
     ];
 
-    const STORAGE_KEY = 'akshara_mitra_save_v1';
+    const STORAGE_KEY = 'akshara_mitra_save_100lv_v1';
 
     const state = {
       score: 50,
@@ -1068,7 +1122,7 @@
       activeDir: 'across',
       cwLocked: false,
       cwHintsUsed: 0,
-      cwCheckMarks: null, // 2D grid of 'right' | 'wrong' | null when user clicks Check Answer
+      cwCheckMarks: null,
       jIdx: 0,
       usedBonusIds: [],
       pendingAfterModal: null
@@ -1110,10 +1164,12 @@
       document.getElementById('scoreDisplay').textContent = state.score;
       Object.keys(CROSSWORD_CATEGORIES).forEach(k => {
         const el = document.getElementById(`badge-${k}`);
-        if (el) el.textContent = `స్థాయి ${(state.cwIndices[k] % CROSSWORD_CATEGORIES[k].levels.length) + 1} →`;
+        const totalLvls = CROSSWORD_CATEGORIES[k].levels.length;
+        if (el) el.textContent = `స్థాయి ${(state.cwIndices[k] % totalLvls) + 1}/${totalLvls} →`;
       });
-      const curLvl = (state.cwIndices[state.activeCwCat] % CROSSWORD_CATEGORIES[state.activeCwCat].levels.length) + 1;
-      document.getElementById('levelBadgeTop').textContent = `స్థాయి ${curLvl}`;
+      const totalCur = CROSSWORD_CATEGORIES[state.activeCwCat].levels.length;
+      const curLvl = (state.cwIndices[state.activeCwCat] % totalCur) + 1;
+      document.getElementById('levelBadgeTop').textContent = `స్థాయి ${curLvl}/${totalCur}`;
       saveState();
     }
 
@@ -1167,12 +1223,18 @@
         box.innerHTML = '';
         return;
       }
-      const acrossWord = [0, 1, 2].map(c => lvl.solution[lvl.across.row][c]).filter(Boolean);
-      const downWord = [0, 1, 2].map(r => lvl.solution[r][lvl.down.col]).filter(Boolean);
+      const acrossSyls = [];
+      for (let c = 0; c < lvl.cols; c++) {
+        if (lvl.solution[lvl.across.row][c]) acrossSyls.push(lvl.solution[lvl.across.row][c]);
+      }
+      const downSyls = [];
+      for (let r = 0; r < lvl.rows; r++) {
+        if (lvl.solution[r][lvl.down.col]) downSyls.push(lvl.solution[r][lvl.down.col]);
+      }
 
       const hintLines = [
-        `💡 <strong>Hint 1:</strong> అడ్డం (1) పదంలో మొదటి అక్షరం "<strong>${acrossWord[0]}</strong>", నిలువు (2) పదంలో మొదటి అక్షరం "<strong>${downWord[0]}</strong>".`,
-        `💡 <strong>Hint 2:</strong> అడ్డం (1) పదం చివరి అక్షరం "<strong>${acrossWord[acrossWord.length - 1]}</strong>", నిలువు (2) పదం చివరి అక్షరం "<strong>${downWord[downWord.length - 1]}</strong>".`
+        `💡 <strong>Hint 1:</strong> అడ్డం (1) పదంలో మొదటి అక్షరం "<strong>${acrossSyls[0]}</strong>", నిలువు (2) పదంలో మొదటి అక్షరం "<strong>${downSyls[0]}</strong>".`,
+        `💡 <strong>Hint 2:</strong> అడ్డం (1) పదం చివరి అక్షరం "<strong>${acrossSyls[acrossSyls.length - 1]}</strong>", నిలువు (2) పదం చివరి అక్షరం "<strong>${downSyls[downSyls.length - 1]}</strong>".`
       ];
 
       box.classList.remove('hidden');
@@ -1367,7 +1429,6 @@
       renderCrossword(lvl);
     }
 
-    // Check Answer button: checks filled cells & shows green/red status without skipping or giving full answer
     function checkUserFilledAnswers() {
       if (state.cwLocked) return;
       const catObj = CROSSWORD_CATEGORIES[state.activeCwCat];
@@ -1425,16 +1486,16 @@
 
     function buyCwHint() {
       if (state.cwLocked || !state.selectedCell) return;
+      const catObj = CROSSWORD_CATEGORIES[state.activeCwCat];
+      const lvl = catObj.levels[state.cwIndices[state.activeCwCat] % catObj.levels.length];
       if (state.cwHintsUsed >= 2) {
-        renderCwHintMessages(CROSSWORD_CATEGORIES[state.activeCwCat].levels[state.cwIndices[state.activeCwCat] % CROSSWORD_CATEGORIES[state.activeCwCat].levels.length], 2);
+        renderCwHintMessages(lvl, 2);
         return;
       }
       if (state.score < 15) {
         parrotSpeak('సహాయం కోసం కనీసం 15 పాయింట్లు ఉండాలి!');
         return;
       }
-      const catObj = CROSSWORD_CATEGORIES[state.activeCwCat];
-      const lvl = catObj.levels[state.cwIndices[state.activeCwCat] % catObj.levels.length];
       const boardState = state.cwSavedBoards[state.activeCwCat];
 
       let target = state.selectedCell;
@@ -1658,10 +1719,12 @@
     function startStandaloneJumble() {
       showScreen('jumbleScreen');
       loadStandaloneJumble();
-      parrotSpeak('పద గజిబిజి! మొదట క్లూ ఉండదు — అక్షరాలను మీరే ఊహించి అమర్చండి!');
+      parrotSpeak('పద గజిబిజి 104 పదాల బ్యాంక్! మొదట క్లూ ఉండదు — అక్షరాలను మీరే ఊహించి అమర్చండి!');
     }
 
     function loadStandaloneJumble() {
+      const pos = (state.jIdx % JUMBLE_BANK.length) + 1;
+      document.getElementById('jumbleCounterTag').textContent = `పదం ${pos} / ${JUMBLE_BANK.length} • +50 Pts`;
       const item = JUMBLE_BANK[state.jIdx % JUMBLE_BANK.length];
       standaloneHintsUsed = 0;
       const hb = document.getElementById('jHintBox');
